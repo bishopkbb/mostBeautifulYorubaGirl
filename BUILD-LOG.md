@@ -25,4 +25,4 @@ PostgreSQL 18 on port 5433 and Redis (Memurai) on port 6380, started by `C:\User
 
 | Step | Commit | Note |
 |---|---|---|
-| F1.1 Security headers | see git log | Content policy with a per-request nonce, HSTS on https, frame denial, referrer and permissions policies, secure session cookies. Deferred: the policy report address (needs a route), the bot challenge exception (D-44, vendor not chosen), cache control (F1.8) |
+| F1.1 Security headers | 0374c04 | Content policy with a per-request nonce, HSTS on https, frame denial, referrer and permissions policies, secure session cookies. Deferred: the policy report address (needs a route), the bot challenge exception (D-44, vendor not chosen), cache control (F1.8) |
