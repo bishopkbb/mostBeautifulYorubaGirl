@@ -4,6 +4,7 @@ namespace App\Http;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
@@ -16,6 +17,7 @@ final class ErrorResponse
         404 => 'not_found',
         405 => 'method_not_allowed',
         419 => 'page_expired',
+        422 => 'validation_failed',
         429 => 'too_many_requests',
         503 => 'unavailable',
     ];
@@ -24,7 +26,7 @@ final class ErrorResponse
     {
         $status = $response->getStatusCode();
 
-        if ($status < 400 || $status === 422 || (config('app.debug') && $status >= 500)) {
+        if ($status < 400 || (config('app.debug') && $status >= 500)) {
             return $response;
         }
 
@@ -38,11 +40,17 @@ final class ErrorResponse
         $headers = Arr::only($response->headers->all(), ['retry-after', 'allow']);
 
         if ($request->expectsJson()) {
-            return response()->json([
+            $body = [
                 'code' => $code,
                 'message' => ['en' => trans("errors.$code", [], 'en'), 'yo' => trans("errors.$code", [], 'yo')],
                 'request_id' => $requestId,
-            ], $status, $headers);
+            ];
+
+            if ($e instanceof ValidationException) {
+                $body['errors'] = $e->errors();
+            }
+
+            return response()->json($body, $status, $headers);
         }
 
         return response()->view('errors.page', [

@@ -2,7 +2,6 @@
 
 use App\Http\ErrorResponse;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Lang;
 use Symfony\Component\Finder\Finder;
 
 /** @return array<string, string> Every string of a language, keyed as `file.key` */
@@ -13,7 +12,8 @@ function stringsOf(string $locale): array
     foreach ((new Finder)->files()->in(lang_path($locale))->name('*.php') as $file) {
         $name = $file->getBasename('.php');
 
-        foreach (Arr::dot(Arr::wrap(Lang::get($name, [], $locale, false))) as $key => $text) {
+        // Read the project's own file: the translator also merges the framework's bundled English messages.
+        foreach (Arr::dot(Arr::wrap(require $file->getPathname())) as $key => $text) {
             $strings["$name.$key"] = is_string($text) ? $text : '';
         }
     }

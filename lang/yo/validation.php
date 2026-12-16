@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'accepted' => 'Ó pọn dandan láti gbà :attribute.',
+    'after' => ':attribute gbọ́dọ̀ jẹ́ déètì lẹ́yìn :date.',
+    'array' => ':attribute gbọ́dọ̀ jẹ́ àtòjọ.',
+    'before' => ':attribute gbọ́dọ̀ jẹ́ déètì ṣáájú :date.',
+    'confirmed' => 'Ìmúdájú :attribute kò báramu.',
+    'date' => ':attribute gbọ́dọ̀ jẹ́ déètì tó tọ́.',
+    'digits' => ':attribute gbọ́dọ̀ jẹ́ nọ́ńbà oní díjítì :digits.',
+    'email' => ':attribute gbọ́dọ̀ jẹ́ àdírẹ́sì í-meèlì tó tọ́.',
+    'exists' => 'Ohun tí o yàn fún :attribute kò tọ́.',
+    'file' => ':attribute gbọ́dọ̀ jẹ́ fáìlì.',
+    'image' => ':attribute gbọ́dọ̀ jẹ́ àwòrán.',
+    'in' => 'Ohun tí o yàn fún :attribute kò tọ́.',
+    'integer' => ':attribute gbọ́dọ̀ jẹ́ nọ́ńbà odidi.',
+    'max' => [
+        'array' => ':attribute kò gbọ́dọ̀ ní ju nǹkan :max lọ.',
+        'file' => ':attribute kò gbọ́dọ̀ tóbi ju kílóbáìtì :max lọ.',
+        'numeric' => ':attribute kò gbọ́dọ̀ ju :max lọ.',
+        'string' => ':attribute kò gbọ́dọ̀ ju àmì :max lọ.',
+    ],
+    'mimes' => ':attribute gbọ́dọ̀ jẹ́ fáìlì ní irú: :values.',
+    'min' => [
+        'array' => ':attribute gbọ́dọ̀ ní nǹkan :min ó kéré jù.',
+        'file' => ':attribute kò gbọ́dọ̀ kéré ju kílóbáìtì :min lọ.',
+        'numeric' => ':attribute kò gbọ́dọ̀ kéré ju :min lọ.',
+        'string' => ':attribute kò gbọ́dọ̀ dín ní àmì :min.',
+    ],
+    'numeric' => ':attribute gbọ́dọ̀ jẹ́ nọ́ńbà.',
+    'regex' => 'Ìrísí :attribute kò tọ́.',
+    'required' => 'Àyè :attribute pọn dandan.',
+    'string' => ':attribute gbọ́dọ̀ jẹ́ ọ̀rọ̀.',
+    'unique' => ':attribute ti wà ní lílò.',
+    'uploaded' => ':attribute kò lè gbé sókè.',
+];

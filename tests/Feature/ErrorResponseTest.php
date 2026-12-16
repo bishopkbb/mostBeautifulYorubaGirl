@@ -45,10 +45,13 @@ it('keeps the headers that clients need', function () {
     postJson('/only-get')->assertStatus(405)->assertHeader('Allow')->assertJsonPath('code', 'method_not_allowed');
 });
 
-it('leaves validation errors to the framework', function () {
+it('answers validation failures in the same shape with the fields that failed', function () {
     Route::post('/validate', fn () => request()->validate(['name' => 'required']));
 
-    postJson('/validate')->assertStatus(422)->assertJsonStructure(['message', 'errors' => ['name']]);
+    postJson('/validate')
+        ->assertStatus(422)
+        ->assertJsonPath('code', 'validation_failed')
+        ->assertJsonStructure(['code', 'message' => ['en', 'yo'], 'request_id', 'errors' => ['name']]);
 });
 
 it('shows one error page with the message in the visitor language and the reference', function () {
