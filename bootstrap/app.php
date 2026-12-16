@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->throttleWithRedis();
         $middleware->prepend(RequestId::class);
         $middleware->append(SecurityHeaders::class);
     })
