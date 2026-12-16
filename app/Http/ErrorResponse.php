@@ -9,7 +9,7 @@ use Throwable;
 
 final class ErrorResponse
 {
-    private const CODES = [
+    public const CODES = [
         400 => 'bad_request',
         401 => 'unauthenticated',
         403 => 'forbidden',
