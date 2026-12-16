@@ -23,6 +23,7 @@ final class Grants
         'standard' => ['web' => self::READ_WRITE, 'worker' => self::READ_WRITE, 'reports' => 'SELECT', 'backup' => 'SELECT'],
         'append_only' => ['web' => 'SELECT, INSERT', 'worker' => 'SELECT, INSERT', 'reports' => 'SELECT', 'backup' => 'SELECT'],
         'worker_only' => ['worker' => self::READ_WRITE, 'backup' => 'SELECT'],
+        'reference' => ['web' => 'SELECT', 'worker' => 'SELECT', 'reports' => 'SELECT', 'backup' => 'SELECT'],
         'internal' => ['backup' => 'SELECT'],
     ];
 
@@ -31,6 +32,10 @@ final class Grants
         'migrations' => 'internal',
         'users' => 'standard',
         'failed_jobs' => 'standard',
+        'editions' => 'standard',
+        'stages' => 'standard',
+        'events' => 'standard',
+        'state_codes' => 'reference',
     ];
 
     /** @param array<string, string> $extra Rows for tables that are not in the policy, used by tests */

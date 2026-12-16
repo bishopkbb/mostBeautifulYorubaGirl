@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 use function Pest\Laravel\artisan;
 
-const PROBES = ['grant_probe_standard' => 'standard', 'grant_probe_append' => 'append_only', 'grant_probe_worker' => 'worker_only', 'grant_probe_internal' => 'internal'];
+const PROBES = ['grant_probe_standard' => 'standard', 'grant_probe_append' => 'append_only', 'grant_probe_worker' => 'worker_only', 'grant_probe_internal' => 'internal', 'grant_probe_reference' => 'reference'];
 
 beforeEach(function () {
     artisan('migrate');
@@ -56,21 +56,24 @@ it('lets the web role read and write ordinary tables and only add to append-only
     expect(canDo('mbyg_web', 'grant_probe_standard'))->toBe(['select', 'insert', 'update', 'delete'])
         ->and(canDo('mbyg_web', 'grant_probe_append'))->toBe(['select', 'insert'])
         ->and(canDo('mbyg_web', 'grant_probe_worker'))->toBe([])
-        ->and(canDo('mbyg_web', 'grant_probe_internal'))->toBe([]);
+        ->and(canDo('mbyg_web', 'grant_probe_internal'))->toBe([])
+        ->and(canDo('mbyg_web', 'grant_probe_reference'))->toBe(['select']);
 });
 
 it('gives the worker role the web rights and the worker-only tables', function () {
     expect(canDo('mbyg_worker', 'grant_probe_standard'))->toBe(['select', 'insert', 'update', 'delete'])
         ->and(canDo('mbyg_worker', 'grant_probe_append'))->toBe(['select', 'insert'])
         ->and(canDo('mbyg_worker', 'grant_probe_worker'))->toBe(['select', 'insert', 'update', 'delete'])
-        ->and(canDo('mbyg_worker', 'grant_probe_internal'))->toBe([]);
+        ->and(canDo('mbyg_worker', 'grant_probe_internal'))->toBe([])
+        ->and(canDo('mbyg_worker', 'grant_probe_reference'))->toBe(['select']);
 });
 
 it('keeps the reports role read-only and away from worker and internal tables', function () {
     expect(canDo('mbyg_admin_reports', 'grant_probe_standard'))->toBe(['select'])
         ->and(canDo('mbyg_admin_reports', 'grant_probe_append'))->toBe(['select'])
         ->and(canDo('mbyg_admin_reports', 'grant_probe_worker'))->toBe([])
-        ->and(canDo('mbyg_admin_reports', 'grant_probe_internal'))->toBe([]);
+        ->and(canDo('mbyg_admin_reports', 'grant_probe_internal'))->toBe([])
+        ->and(canDo('mbyg_admin_reports', 'grant_probe_reference'))->toBe(['select']);
 });
 
 it('keeps the backup role read-only on every table', function () {
