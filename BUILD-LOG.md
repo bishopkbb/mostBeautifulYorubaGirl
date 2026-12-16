@@ -10,7 +10,7 @@ One line per finished step of `BUILD-PLAN.md`, with the commit that finished it.
 | 0.2 Laravel base | 9acf881 | Laravel 13 on PHP 8.3, PostgreSQL, Redis through Predis |
 | 0.3 Gate command | 82ff022 | `composer gate`: Pint, Larastan max, Rector dead code, Pest, audit |
 | 0.4 Architecture tests | 022ca4c | Debug calls, unsafe functions, controllers and the database |
-| 0.5 CI | 149ffd8 | Workflow written. Not yet run on GitHub: it runs on the first push |
+| 0.5 CI | 149ffd8, then the gitleaks fix | Green on GitHub: gate plus a full-history secret scan |
 | 0.6 Commit hook | 149ffd8 | `.githooks/commit-msg`, enabled by `composer hooks` |
 | 0.7 Clock | 2d83842 | Laravel `now()` with `Carbon::setTestNow` is the clock. An arch test bans raw time functions |
 | 0.8 Paystack simulator | 54caca2 | `tests/Support/PaystackSimulator.php`. Field names to confirm against Paystack (A-02) |
