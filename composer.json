@@ -40,7 +40,7 @@
             "@composer hooks",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
-            "@php artisan migrate --force",
+            "@php artisan migrate --database=migrator --force",
             "npm install --ignore-scripts",
             "npm run build"
         ],
@@ -70,7 +70,8 @@
             "pest",
             "@composer audit"
         ],
-        "hooks": "git config core.hooksPath .githooks"
+        "hooks": "git config core.hooksPath .githooks",
+        "migrate": "@php artisan migrate --database=migrator"
     },
     "extra": {
         "laravel": {
