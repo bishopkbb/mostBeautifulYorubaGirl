@@ -1,0 +1,5 @@
+#!/bin/sh
+if grep -qiE 'co-authored-by|claude|anthropic|generated with|\bAI\b' "$1"; then
+    echo "Commit message refused: it names an AI tool or carries a trailer." >&2
+    exit 1
+fi

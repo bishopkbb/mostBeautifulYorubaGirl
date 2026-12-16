@@ -37,6 +37,7 @@
     "scripts": {
         "setup": [
             "composer install",
+            "@composer hooks",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
             "@php artisan migrate --force",
@@ -68,7 +69,8 @@
             "rector --dry-run --no-progress-bar",
             "pest",
             "@composer audit"
-        ]
+        ],
+        "hooks": "git config core.hooksPath .githooks"
     },
     "extra": {
         "laravel": {
