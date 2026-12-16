@@ -17,6 +17,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 final class Stage extends Model
 {
+    use StoresTimestamptz;
+
     protected $fillable = ['edition_id', 'kind', 'name', 'position'];
 
     protected function casts(): array

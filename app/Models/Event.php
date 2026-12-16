@@ -18,6 +18,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 final class Event extends Model
 {
+    use StoresTimestamptz;
+
     protected $fillable = ['stage_id', 'name', 'venue', 'starts_at', 'ends_at'];
 
     protected function casts(): array

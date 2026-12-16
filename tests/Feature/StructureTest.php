@@ -86,10 +86,17 @@ it('refuses an event that ends before it starts', function () {
     makeEvent(makeStage(makeEdition()), ['ends_at' => '2027-12-18 16:00:00+00']);
 })->throws(QueryException::class, 'events_ends_after_start');
 
-it('keeps times in UTC', function () {
+it('keeps the instant whatever offset it is written with', function (string $zone) {
+    DB::statement("SET TIME ZONE '$zone'");
+
     $event = makeEvent(makeStage(makeEdition()), ['starts_at' => '2027-12-18 18:00:00+01', 'ends_at' => '2027-12-18 22:00:00+01']);
 
-    expect(Event::findOrFail($event->id)->starts_at->utc()->format('H:i'))->toBe('17:00');
+    expect(Event::findOrFail($event->id)->starts_at->utc()->format('H:i'))->toBe('17:00')
+        ->and(DB::table('events')->whereRaw("starts_at = '2027-12-18 17:00:00+00'")->count())->toBe(1);
+})->with(['UTC', 'Africa/Lagos', 'Asia/Tokyo', 'America/Los_Angeles']);
+
+it('opens every connection in UTC', function () {
+    expect(DB::scalar('SHOW TIME ZONE'))->toBe('UTC');
 });
 
 it('does not let a structure be deleted while something is built on it', function () {

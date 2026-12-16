@@ -19,6 +19,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 final class Edition extends Model
 {
+    use StoresTimestamptz;
+
     protected $fillable = ['slug', 'name', 'year', 'status', 'starts_on', 'ends_on'];
 
     protected function casts(): array
