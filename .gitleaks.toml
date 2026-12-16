@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake provider keys planted on purpose in the log redaction test"
+regexes = ['''abc123XYZ''']
