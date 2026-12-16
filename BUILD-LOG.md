@@ -20,3 +20,9 @@ One line per finished step of `BUILD-PLAN.md`, with the commit that finished it.
 ## Local environment
 
 PostgreSQL 18 on port 5433 and Redis (Memurai) on port 6380, started by `C:\Users\USER\dev\mbyg\start.cmd`. Databases `mbyg` and `mbyg_test`.
+
+## M1 Foundation
+
+| Step | Commit | Note |
+|---|---|---|
+| F1.1 Security headers | see git log | Content policy with a per-request nonce, HSTS on https, frame denial, referrer and permissions policies, secure session cookies. Deferred: the policy report address (needs a route), the bot challenge exception (D-44, vendor not chosen), cache control (F1.8) |
