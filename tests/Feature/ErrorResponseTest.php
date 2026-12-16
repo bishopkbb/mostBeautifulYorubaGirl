@@ -1,9 +1,6 @@
 <?php
 
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Testing\TestResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 use function Pest\Laravel\get;
 use function Pest\Laravel\getJson;
@@ -11,12 +8,6 @@ use function Pest\Laravel\post;
 use function Pest\Laravel\postJson;
 
 beforeEach(fn () => config(['app.debug' => false]));
-
-/** @param TestResponse<Response> $response */
-function requestIdOf(TestResponse $response): string
-{
-    return Arr::string($response->headers->all(), 'x-request-id.0');
-}
 
 it('gives every response a request id that differs per request', function () {
     $first = requestIdOf(get('/'));
