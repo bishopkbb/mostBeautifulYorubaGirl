@@ -1,0 +1,21 @@
+<?php
+
+namespace Tests\Support;
+
+/**
+ * Every route of the application, as in 4.1. A route cannot exist without a row here, and a row cannot
+ * outlive its route. `limit` names a limiter of App\Http\RateLimits, or is null with a `why`.
+ * `cache` is `public` (shared cache, needs cache.headers:public) or `private`.
+ */
+final class RouteCatalogue
+{
+    /** @return array<string, array{limit: string|null, cache: string, why?: string}> */
+    public static function rows(): array
+    {
+        return [
+            'GET /' => ['limit' => 'pages', 'cache' => 'public'],
+            'GET /health' => ['limit' => null, 'why' => 'It must answer when Redis is down', 'cache' => 'private'],
+            'GET /health/scheduler' => ['limit' => null, 'why' => 'It must answer when Redis is down', 'cache' => 'private'],
+        ];
+    }
+}

@@ -12,6 +12,10 @@ use function Pest\Laravel\call;
 beforeEach(function () {
     Redis::flushdb();
     config(['app.debug' => false]);
+
+    foreach (['code-send', 'checkout-start', 'scanner', 'forms'] as $limiter) {
+        Route::post("/probe/$limiter", fn () => 'ok')->middleware("throttle:$limiter");
+    }
 });
 
 /**
@@ -31,8 +35,6 @@ function limitsOf(string $limiter, array $input = ['contact' => 'a@b.c', 'email'
 /** @param array<string, string> $input */
 function hit(string $limiter, array $input = [], ?string $device = null, string $ip = '10.0.0.1', ?string $token = null): int
 {
-    Route::post("/probe/$limiter", fn () => 'ok')->middleware("throttle:$limiter");
-
     return call('POST', "/probe/$limiter", $input, $device === null ? [] : ['device' => $device], [], array_filter([
         'REMOTE_ADDR' => $ip,
         'HTTP_ACCEPT' => 'application/json',
