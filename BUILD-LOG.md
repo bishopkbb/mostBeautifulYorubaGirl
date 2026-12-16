@@ -26,4 +26,4 @@ PostgreSQL 18 on port 5433 and Redis (Memurai) on port 6380, started by `C:\User
 | Step | Commit | Note |
 |---|---|---|
 | F1.1 Security headers | 0374c04 | Content policy with a per-request nonce, HSTS on https, frame denial, referrer and permissions policies, secure session cookies. Deferred: the policy report address (needs a route), the bot challenge exception (D-44, vendor not chosen), cache control (F1.8) |
-| F1.2 Errors | see git log | `X-Request-Id` on every response and in the log context, one JSON shape (code, message en and yo, request id), one HTML error page. Yoruba strings are machine translation pending the human check (D-65). 422 stays with the framework until F3.4. The page markup is bare until the layout in F2.4 |
+| F1.2 Errors | 0665d7b | `X-Request-Id` on every response and in the log context, one JSON shape (code, message en and yo, request id), one HTML error page. Yoruba strings are machine translation pending the human check (D-65). 422 stays with the framework until F3.4. The page markup is bare until the layout in F2.4 |
