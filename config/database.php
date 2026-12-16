@@ -21,6 +21,11 @@ $pgsql = [
 return [
 
     /*
+    | Directory of pg_dump and pg_restore. Empty means they are on the PATH.
+    */
+    'pg_bin' => env('PG_BIN', ''),
+
+    /*
     |--------------------------------------------------------------------------
     | Default Database Connection Name
     |--------------------------------------------------------------------------
@@ -111,6 +116,12 @@ return [
             ...$pgsql,
             'username' => env('DB_REPORTS_USERNAME', 'mbyg_admin_reports'),
             'password' => env('DB_REPORTS_PASSWORD', ''),
+        ],
+
+        'backup' => [
+            ...$pgsql,
+            'username' => env('DB_BACKUP_USERNAME', 'mbyg_backup'),
+            'password' => env('DB_BACKUP_PASSWORD', ''),
         ],
 
         'sqlsrv' => [

@@ -58,6 +58,7 @@ final class Grants
         }
 
         $statements[] = 'GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO '.self::ROLES['web'].', '.self::ROLES['worker'];
+        $statements[] = 'GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO '.self::ROLES['backup'];
 
         DB::transaction(function () use ($statements) {
             array_map(DB::statement(...), $statements);

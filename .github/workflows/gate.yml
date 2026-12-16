@@ -26,6 +26,7 @@ jobs:
     env:
       DB_HOST: 127.0.0.1
       DB_USERNAME: postgres
+      PG_BIN: /usr/lib/postgresql/18/bin
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +36,10 @@ jobs:
           php-version: '8.3'
           extensions: mbstring, intl, pdo_pgsql, zip
           coverage: none
+      - name: Install the PostgreSQL 18 client for dumps
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-18
       - run: cp .env.example .env
       - run: composer install --no-interaction --prefer-dist
       - run: php artisan key:generate
