@@ -11,3 +11,8 @@ arch('no unsafe functions are used', function () {
 arch('controllers do not query the database directly', function () {
     expect('App\Http\Controllers')->not->toUse('Illuminate\Support\Facades\DB');
 });
+
+arch('time is read through now() only', function () {
+    expect(['time', 'date', 'strtotime', 'microtime', 'gmdate', 'DateTime', 'DateTimeImmutable'])
+        ->not->toBeUsed();
+});
