@@ -1,0 +1,22 @@
+# Build log
+
+One line per finished step of `BUILD-PLAN.md`, with the commit that finished it.
+
+## M0 Build folder and pipeline
+
+| Step | Commit | Note |
+|---|---|---|
+| 0.1 Repository | 9acf881 | Cloned from the GitHub origin, branch `main` |
+| 0.2 Laravel base | 9acf881 | Laravel 13 on PHP 8.3, PostgreSQL, Redis through Predis |
+| 0.3 Gate command | 82ff022 | `composer gate`: Pint, Larastan max, Rector dead code, Pest, audit |
+| 0.4 Architecture tests | 022ca4c | Debug calls, unsafe functions, controllers and the database |
+| 0.5 CI | 149ffd8 | Workflow written. Not yet run on GitHub: it runs on the first push |
+| 0.6 Commit hook | 149ffd8 | `.githooks/commit-msg`, enabled by `composer hooks` |
+| 0.7 Clock | 2d83842 | Laravel `now()` with `Carbon::setTestNow` is the clock. An arch test bans raw time functions |
+| 0.8 Paystack simulator | 54caca2 | `tests/Support/PaystackSimulator.php`. Field names to confirm against Paystack (A-02) |
+| 0.9 Staging | blocked | Waits for the hosting vendor (8.7) |
+| 0.10 Log and README | this file | |
+
+## Local environment
+
+PostgreSQL 18 on port 5433 and Redis (Memurai) on port 6380, started by `C:\Users\USER\dev\mbyg\start.cmd`. Databases `mbyg` and `mbyg_test`.
