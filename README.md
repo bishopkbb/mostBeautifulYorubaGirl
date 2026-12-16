@@ -11,3 +11,7 @@ Queues are `critical`, `messages`, `default` and `low` (7.5). Critical has its o
     php artisan queue:work redis --queue=critical
     php artisan queue:work redis --queue=messages
     php artisan queue:work redis --queue=default,low
+
+## Scheduler
+
+One instance runs `php artisan schedule:work` (or cron calls `php artisan schedule:run` every minute). An uptime probe should call `/health/scheduler` every minute: it returns 503 when the last heartbeat is older than 90 seconds.
