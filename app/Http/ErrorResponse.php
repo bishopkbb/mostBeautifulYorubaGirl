@@ -28,6 +28,11 @@ final class ErrorResponse
             return $response;
         }
 
+        $segment = $request->segment(1);
+        if (is_string($segment) && in_array($segment, config()->array('app.locales'), true)) {
+            app()->setLocale($segment);
+        }
+
         $code = self::CODES[$status] ?? ($status >= 500 ? 'server_error' : 'bad_request');
         $requestId = $request->attributes->getString('request_id');
         $headers = Arr::only($response->headers->all(), ['retry-after', 'allow']);
