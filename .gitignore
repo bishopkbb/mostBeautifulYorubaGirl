@@ -25,3 +25,12 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Planning documents, kept outside the code
+/CONTEXT.md
+/BUILD-PLAN.md
+/architecture/
+/docs/
+/docbuild/
+/output/
+/reference/
