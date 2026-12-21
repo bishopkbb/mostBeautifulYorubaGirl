@@ -8,9 +8,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-page text-ink">
+    <x-topbar />
     <main class="p-6">
         <h1 class="text-heading text-3xl">{{ config('app.name') }}</h1>
-        <div class="mt-4"><x-theme-switch /></div>
     </main>
 </body>
 </html>

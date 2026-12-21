@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright-core';
 
 const PORT = 8123;
@@ -48,4 +49,11 @@ export async function openPage(browser, path, options = {}) {
     await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
 
     return { context, page, problems };
+}
+
+/** The accessibility rules the page breaks, as short lines. Empty when the page is clean (D-64). */
+export async function accessibilityIssues(page) {
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+
+    return violations.map((violation) => `${violation.id}: ${violation.help} (${violation.nodes.length})`);
 }

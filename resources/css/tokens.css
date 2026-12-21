@@ -34,6 +34,10 @@
     --color-badge: light-dark(#c4bdb0, #3d291d);
     --color-badge-ink: light-dark(#5e4710, #e3c890);
     --color-focus: light-dark(#523b0e, #f7e4b1);
+    --color-topbar: light-dark(#3d291d, #0a0603);
+    --color-on-topbar: light-dark(#f3edde, #f8f5f0);
+    --color-topbar-accent: #e1c687;
+    --color-topbar-focus: #f7e4b1;
     --color-danger: light-dark(#8a1f11, #ffb4a8);
     --color-success: light-dark(#1f5c2e, #9be3ae);
 }

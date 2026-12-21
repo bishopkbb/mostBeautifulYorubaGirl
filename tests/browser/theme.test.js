@@ -94,7 +94,9 @@ describe('theme', () => {
     it('works from the keyboard', async () => {
         const { page, context } = await openPage(browser, '/en', { colorScheme: 'light' });
 
-        await page.keyboard.press('Tab');
+        for (let step = 0; step < 3; step++) {
+            await page.keyboard.press('Tab'); // the two language links, then the switch
+        }
         assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute('data-to-dark')), true);
 
         await page.keyboard.press('Enter');
