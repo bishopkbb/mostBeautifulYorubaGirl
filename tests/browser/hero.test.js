@@ -157,6 +157,7 @@ describe('hero', () => {
 
         await pause(page).click();
         await page.waitForFunction(() => !document.querySelector('section video').paused);
+        await page.waitForFunction(() => document.querySelector('section video').closest('section').querySelector('button[aria-label="Pause the background video"]'));
         assert.equal(await pause(page).getAttribute('aria-label'), 'Pause the background video');
         assert.deepEqual(problems, []);
         await context.close();
