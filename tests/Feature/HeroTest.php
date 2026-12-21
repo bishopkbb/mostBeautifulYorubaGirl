@@ -20,7 +20,7 @@ it('opens with one heading that names the pageant, in the language of the page',
     $html = (string) get($path)->assertOk()->getContent();
 
     expect(substr_count($html, '<h1'))->toBe(1);
-    preg_match('/<h1>(.*?)<\/h1>/s', $html, $heading);
+    preg_match('/<h1[^>]*>(.*?)<\/h1>/s', $html, $heading);
     $text = trim((string) preg_replace('/\s+/', ' ', strip_tags($heading[1] ?? '')));
 
     expect($text)->toContain($eyebrow)->toContain($headline);
