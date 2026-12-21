@@ -8,21 +8,26 @@ export const base = `http://127.0.0.1:${PORT}`;
 export async function startServer() {
     // PHP's own server, started from the public folder as `artisan serve` does, so stopping it leaves no second process behind.
     const router = '../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php';
-    const server = spawn('php', ['-S', `127.0.0.1:${PORT}`, router], { cwd: 'public', stdio: 'ignore' });
+    // The same database and Redis slot as the PHP tests, so the health check passes wherever those do.
+    const env = { ...process.env, DB_DATABASE: 'mbyg_test', REDIS_DB: '9' };
+    const server = spawn('php', ['-S', `127.0.0.1:${PORT}`, router], { cwd: 'public', env, stdio: 'ignore' });
+    let last = 'no answer';
 
     for (let attempt = 0; attempt < 50; attempt++) {
         try {
-            if ((await fetch(`${base}/health`)).ok) {
+            const response = await fetch(`${base}/health`);
+            if (response.ok) {
                 return () => server.kill();
             }
-        } catch {
-            // the server is not up yet
+            last = `${response.status} ${await response.text()}`;
+        } catch (error) {
+            last = String(error);
         }
         await new Promise((resolve) => setTimeout(resolve, 200));
     }
 
     server.kill();
-    throw new Error('The application did not start');
+    throw new Error(`The application did not start. Last answer from /health: ${last}`);
 }
 
 export const launch = () => chromium.launch({ channel: 'chrome' });
