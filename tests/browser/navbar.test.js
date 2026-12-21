@@ -86,6 +86,7 @@ describe('navigation bar', () => {
 
         await group.focus();
         await page.keyboard.press('Enter');
+        await nav(page).getByRole('link', { name: 'Our Story', exact: true }).waitFor({ state: 'visible' });
         assert.equal(await group.getAttribute('aria-expanded'), 'true');
 
         await page.keyboard.press('Tab');
@@ -96,6 +97,7 @@ describe('navigation bar', () => {
         assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'About');
 
         await page.keyboard.press('Enter');
+        await nav(page).getByRole('link', { name: 'Our Story', exact: true }).waitFor({ state: 'visible' });
         for (let step = 0; step < 4; step++) {
             await page.keyboard.press('Tab'); // three pages, then out of the group
         }
