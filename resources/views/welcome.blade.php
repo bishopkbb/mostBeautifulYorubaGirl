@@ -14,6 +14,7 @@
     <main>
         <x-hero />
         <x-welcome />
+        <x-convener />
         <section class="min-h-screen p-6"></section>
     </main>
 </body>

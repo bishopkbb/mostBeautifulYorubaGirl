@@ -43,6 +43,10 @@
     </div>
     </div>
 
+    <a href="#welcome" data-breathe aria-label="{{ __('ui.scroll_down') }}" class="absolute bottom-5 left-1/2 z-30 inline-flex size-11 -translate-x-1/2 items-center justify-center rounded-full text-on-media focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">
+        <x-icon name="chevron" class="size-8" />
+    </a>
+
     <div x-show="active" x-cloak class="absolute bottom-6 right-6 z-30 flex gap-3">
         <button
             type="button"

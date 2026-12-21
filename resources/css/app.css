@@ -28,6 +28,19 @@ body:has(dialog[open]) {
     }
 }
 
+/* A slow, small float for the welcome heading and the scroll arrow, the same 4 second loop as the reference page. */
+@media (prefers-reduced-motion: no-preference) {
+    [data-breathe] {
+        animation: breathe 4s ease-in-out infinite;
+    }
+}
+
+@keyframes breathe {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
 [x-cloak] {
     display: none !important;
 }

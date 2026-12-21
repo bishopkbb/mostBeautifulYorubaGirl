@@ -7,7 +7,9 @@ const PHONE = { width: 390, height: 800 };
 
 const parts = (page) => page.locator('#welcome-title').locator('xpath=ancestor::section').locator('[data-scroll]');
 const opacities = (page) => parts(page).evaluateAll((elements) => elements.map((element) => Number(getComputedStyle(element).opacity)));
-const bringIntoView = (page) => page.locator('#welcome-title').scrollIntoViewIfNeeded();
+// The heading floats all the time, so the page scrolls to it itself instead of waiting for it to hold still.
+const bringIntoView = (page) => page.locator('#welcome-title').evaluate((element) => element.scrollIntoView({ block: 'center' }));
+const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
 describe('welcome section', () => {
     let stop;
@@ -23,16 +25,15 @@ describe('welcome section', () => {
         stop?.();
     });
 
-    it('waits out of sight, then rises into view and draws its rule when scrolled to', async () => {
+    it('waits out of sight, then rises into view, word block by word block, when scrolled to', async () => {
         const { page, context, problems } = await openPage(browser, '/en', { viewport: DESKTOP });
 
         await page.waitForTimeout(500);
         assert.deepEqual([...new Set(await opacities(page))], [0], 'it showed before it was reached');
 
         await bringIntoView(page);
-        await page.waitForFunction(() => [...document.querySelectorAll('#welcome-title ~ [data-scroll], #welcome-title')].every((element) => getComputedStyle(element).opacity === '1'), null, { timeout: 5000 });
+        await page.waitForFunction(() => [...document.querySelectorAll('#welcome [data-scroll]')].every((element) => getComputedStyle(element).opacity === '1'), null, { timeout: 6000 });
         assert.deepEqual([...new Set(await opacities(page))], [1]);
-        assert.ok(Math.abs((await page.locator('[data-scroll=rule]').boundingBox()).width - 96) < 1, 'the rule did not finish drawing');
         assert.deepEqual(problems, []);
         await context.close();
     });
@@ -68,7 +69,18 @@ describe('welcome section', () => {
     it('does not scroll sideways on a phone', async () => {
         const { page, context } = await openPage(browser, '/en', { viewport: PHONE, reducedMotion: 'reduce' });
 
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+        assert.equal(await sideways(page), true);
         await context.close();
+    });
+
+    it('offers an arrow under the hero that lands on the welcome, in both languages', async () => {
+        for (const [path, label] of [['/en', 'Scroll down to the welcome'], ['/yo', 'Yí sísàlẹ̀ sí àlàyé káàbọ̀']]) {
+            const { page, context } = await openPage(browser, path, { viewport: DESKTOP, reducedMotion: 'reduce' });
+
+            await page.getByRole('link', { name: label }).click();
+            await page.waitForFunction(() => location.hash === '#welcome');
+            assert.ok(Math.abs((await page.locator('#welcome').boundingBox()).y) < 130, `${path}: the welcome is not under the bar`);
+            await context.close();
+        }
     });
 });

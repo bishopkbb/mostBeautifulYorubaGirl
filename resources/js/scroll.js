@@ -5,10 +5,11 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const from = {
     rise: { opacity: 0, y: 36 },
     rule: { opacity: 1, scaleX: 0, transformOrigin: 'left center' },
+    glide: { opacity: 1, xPercent: -100 },
 };
 
 /**
- * Anything marked data-scroll plays once, the first time it is mostly in view: it rises, or for a rule it draws across.
+ * Anything marked data-scroll plays once, the first time it is mostly in view: it rises, a rule draws across, and a block of text glides in from the left edge, as on the reference page.
  * data-delay (seconds) staggers neighbours. Without motion, or without the observer, everything simply shows.
  */
 export default () => {
@@ -32,9 +33,10 @@ export default () => {
                     opacity: 1,
                     y: 0,
                     scaleX: 1,
-                    duration: target.dataset.scroll === 'rule' ? 1.2 : 0.9,
+                    duration: target.dataset.scroll === 'rise' || !target.dataset.scroll ? 0.9 : 1.2,
                     delay: Number(target.dataset.delay ?? 0),
-                    ease: 'power3.out',
+                    ease: target.dataset.scroll === 'glide' ? 'power3.inOut' : 'power3.out',
+                    xPercent: 0,
                     clearProps: 'transform',
                 });
             });
