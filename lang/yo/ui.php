@@ -23,7 +23,7 @@ return [
     'hero_eyebrow' => 'Ọmọbìnrin Yorùbá Tó Lẹ́wà Jùlọ',
     'hero_headline' => 'Gbòǹgbò nínú àṣà.',
     'hero_accent' => 'Adé nínú ògo.',
-    'hero_register' => 'Forúkọ báyìí',
+    'hero_register' => 'Forúkọ sílẹ̀ báyìí',
     'hero_contestants' => 'Pàdé àwọn olùdíje',
     'hero_pause' => 'Dá fídíò ẹ̀yìn dúró',
     'hero_play' => 'Mú fídíò ẹ̀yìn ṣiṣẹ́',

@@ -145,7 +145,7 @@ describe('navigation bar', () => {
     it('still fits at the narrowest desktop width', async () => {
         const { page, context } = await openPage(browser, '/yo', { viewport: TABLET });
 
-        assert.equal(await page.getByRole('navigation', { name: 'Àtòjọ pàtàkì' }).getByRole('link', { name: 'Forúkọ báyìí' }).isVisible(), true);
+        assert.equal(await page.getByRole('navigation', { name: 'Àtòjọ pàtàkì' }).getByRole('link', { name: 'Kàn sí wa' }).isVisible(), true);
         assert.ok((await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 0, 'the page scrolls sideways');
         await context.close();
     });
