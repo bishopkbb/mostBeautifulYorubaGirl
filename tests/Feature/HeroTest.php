@@ -16,24 +16,27 @@ function withHeroFile(string $name, callable $test): void
     }
 }
 
-it('names the pageant in a heading that only assistive tools and search engines see', function (string $path, string $name) {
+it('opens with one heading that names the pageant, in the language of the page', function (string $path, string $eyebrow, string $headline) {
     $html = (string) get($path)->assertOk()->getContent();
 
-    preg_match('/<h1 class="sr-only">(.*?)<\/h1>/s', $html, $heading);
+    expect(substr_count($html, '<h1'))->toBe(1);
+    preg_match('/<h1>(.*?)<\/h1>/s', $html, $heading);
+    $text = trim((string) preg_replace('/\s+/', ' ', strip_tags($heading[1] ?? '')));
 
-    expect(trim((string) preg_replace('/\s+/', ' ', $heading[1] ?? '')))->toBe($name);
+    expect($text)->toContain($eyebrow)->toContain($headline);
 })->with([
-    'English' => ['/en', 'The Most Beautiful Yoruba Girl'],
-    'Yoruba' => ['/yo', 'Ọmọbìnrin Yorùbá Tó Lẹ́wà Jùlọ'],
+    'English' => ['/en', 'The Most Beautiful Yoruba Girl', 'Crowned in glory.'],
+    'Yoruba' => ['/yo', 'Ọmọbìnrin Yorùbá Tó Lẹ́wà Jùlọ', 'Adé nínú ògo.'],
 ]);
 
-it('puts nothing over the video but the buttons and a light fade at the top', function () {
+it('puts only a light fade at the top and one rising from the bottom over the video', function () {
     $html = (string) get('/en')->getContent();
 
-    foreach (['data-overlay="base"', 'data-overlay="halo"', 'A celebration of our culture'] as $absent) {
+    foreach (['data-overlay="base"', 'data-overlay="halo"'] as $absent) {
         expect($html)->not->toContain($absent);
     }
-    expect(substr_count($html, 'bg-linear-to-b from-scrim/60 to-transparent'))->toBe(1);
+    expect(substr_count($html, 'bg-linear-to-b from-scrim/60 to-transparent'))->toBe(1)
+        ->and(substr_count($html, 'data-fade="bottom"'))->toBe(1);
 });
 
 it('offers to register and to meet the contestants, in the language of the page', function () {

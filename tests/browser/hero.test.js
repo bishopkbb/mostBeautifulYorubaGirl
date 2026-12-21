@@ -28,17 +28,17 @@ describe('hero', () => {
         stop?.();
     });
 
-    it('fills the screen with the video and offers the two buttons, which fade in, under a heading only assistive tools see', async () => {
+    it('fills the screen with the video and offers the two buttons, which fade in, under a heading and a line of text', async () => {
         const { page, context, problems } = await openPage(browser, '/en', { viewport: DESKTOP });
 
-        assert.equal((await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim(), 'The Most Beautiful Yoruba Girl');
+        const heading = (await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim();
+        assert.equal(heading, 'The Most Beautiful Yoruba Girl Rooted in culture. Crowned in glory.');
         assert.equal(await page.locator('h1').isVisible(), true);
         assert.ok((await page.locator('section').first().boundingBox()).height >= DESKTOP.height, 'the hero is shorter than the screen');
 
         await page.waitForFunction(() => [...document.querySelectorAll('[data-reveal]')].every((element) => getComputedStyle(element).opacity === '1'), null, { timeout: 5000 });
         assert.equal(await page.getByRole('link', { name: 'Register now' }).last().getAttribute('href'), `${base}/account/register`);
         assert.equal(await page.getByRole('link', { name: 'Meet the contestants' }).getAttribute('href'), `${base}/en/contestants`);
-        assert.equal(await page.locator('section').first().getByText('A celebration of our culture').count(), 0);
         assert.deepEqual(problems, []);
         await context.close();
     });
@@ -128,7 +128,7 @@ describe('hero', () => {
     it('names the pageant in Yoruba, with the dotted letters and tone marks, and the buttons too', async () => {
         const { page, context } = await openPage(browser, '/yo', { viewport: DESKTOP });
 
-        assert.equal((await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim(), 'Ọmọbìnrin Yorùbá Tó Lẹ́wà Jùlọ');
+        assert.equal((await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim(), 'Ọmọbìnrin Yorùbá Tó Lẹ́wà Jùlọ Gbòǹgbò nínú àṣà. Adé nínú ògo.');
         assert.equal(await page.getByRole('link', { name: 'Pàdé àwọn olùdíje' }).isVisible(), true);
         await context.close();
     });

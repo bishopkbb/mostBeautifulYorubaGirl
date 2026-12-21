@@ -20,7 +20,8 @@
 
 @theme static {
     --color-page: light-dark(#fffdd0, #160f09);
-    --color-header: light-dark(#fffee8, #000000);
+    --color-header: #000000;
+    --color-header-line: #6d6658;
     --color-surface: light-dark(#f2ecb0, #231810);
     --color-ink: light-dark(#060400, #f8f5f0);
     --color-ink-muted: light-dark(#4d3f22, #d2c6ae);

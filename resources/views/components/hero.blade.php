@@ -25,15 +25,23 @@
         tabindex="-1"
         class="absolute inset-0 z-10 size-full object-cover"
     ></video>
-    {{-- Nothing covers the video except a light fade at the very top, which keeps the menu readable on a bright frame. --}}
+    {{-- Only two fades touch the video: a light one at the top for the menu, and one rising from the bottom that sits behind the words and buttons. The middle of the picture stays untouched. --}}
     <div class="absolute inset-x-0 top-0 z-20 h-36 bg-linear-to-b from-scrim/60 to-transparent"></div>
+    <div data-fade="bottom" class="absolute inset-x-0 bottom-0 z-20 h-3/4 bg-linear-to-t from-scrim/90 via-scrim/75 via-80% to-transparent"></div>
 
-    <h1 class="sr-only">{{ __('ui.hero_name_top') }} {{ __('ui.hero_name_main') }}</h1>
+    <div class="relative z-30 mx-auto flex max-w-4xl flex-col items-center px-6 pb-20 text-center">
+        <h1>
+            <span data-reveal class="block text-[clamp(0.75rem,1.4vw,1rem)] font-bold uppercase tracking-[0.3em] text-gold-bright">{{ __('ui.hero_eyebrow') }}</span>
+            <span data-reveal class="mt-4 block text-balance text-[clamp(2rem,5.6vw,4.75rem)] font-extrabold uppercase leading-[1.05] tracking-tight">{{ __('ui.hero_headline') }}</span>
+            <span data-reveal class="block font-serif text-[clamp(1.75rem,4.6vw,3.75rem)] italic leading-tight text-gold-bright">{{ __('ui.hero_accent') }}</span>
+        </h1>
+        <p data-reveal class="mt-5 max-w-2xl text-balance text-[clamp(0.95rem,1.5vw,1.2rem)] leading-relaxed text-on-media/90">{{ __('ui.hero_text') }}</p>
 
     {{-- The filled look follows the pointer or the keyboard focus: Register is filled until the other button is pointed at or focused, then they swap. --}}
-    <div data-reveal class="group/cta relative z-30 flex flex-wrap items-center justify-center gap-4 px-6 pb-20">
+    <div data-reveal class="group/cta mt-9 flex flex-wrap items-center justify-center gap-4">
         <a href="{{ $register }}" class="{{ $button }} text-on-gold before:opacity-100 group-has-[[data-cta=second]:hover]/cta:text-on-media group-has-[[data-cta=second]:hover]/cta:before:opacity-0 group-has-[[data-cta=second]:focus-visible]/cta:text-on-media group-has-[[data-cta=second]:focus-visible]/cta:before:opacity-0 hover:brightness-110">{{ __('ui.hero_register') }}</a>
         <a href="{{ $contestants }}" data-cta="second" class="{{ $button }} text-on-media before:opacity-0 hover:text-on-gold hover:before:opacity-100 focus-visible:text-on-gold focus-visible:before:opacity-100">{{ __('ui.hero_contestants') }}</a>
+    </div>
     </div>
 
     <div x-show="active" x-cloak class="absolute bottom-6 right-6 z-30 flex gap-3">

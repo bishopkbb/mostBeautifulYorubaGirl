@@ -54,7 +54,7 @@ it('keeps text readable in both themes (4.5 to 1)', function (string $text, stri
             ->toBeGreaterThanOrEqual(4.5, "$text on $background, $theme theme");
     }
 })->with([
-    ['ink', 'page'], ['ink', 'header'], ['ink', 'surface'],
+    ['ink', 'page'], ['ink', 'surface'], ['on-media', 'header'], ['gold', 'header'],
     ['ink-muted', 'page'], ['ink-muted', 'surface'],
     ['heading', 'page'], ['heading', 'surface'],
     ['accent', 'page'], ['accent', 'surface'],
@@ -70,7 +70,7 @@ it('keeps outlines and focus rings visible in both themes (3 to 1)', function (s
         expect(contrast(tokens()[$line][$theme], tokens()[$background][$theme]))
             ->toBeGreaterThanOrEqual(3.0, "$line on $background, $theme theme");
     }
-})->with([['outline', 'page'], ['focus', 'page'], ['focus', 'surface'], ['media-focus', 'scrim']]);
+})->with([['outline', 'page'], ['focus', 'page'], ['focus', 'surface'], ['media-focus', 'scrim'], ['media-focus', 'header']]);
 
 it('has colour values in the token file and nowhere else', function () {
     $finder = (new Finder)->files()->in([resource_path('css'), resource_path('views'), resource_path('js')])->notName('tokens.css');
