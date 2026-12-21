@@ -13,9 +13,10 @@ body:has(dialog[open]) {
     overflow: hidden;
 }
 
-/* The hero words start hidden only where scripts run and reveal themselves. If the script never starts, they appear after a moment. */
+/* The hero words and the sections below start hidden only where scripts run and reveal themselves. If the script never starts, they appear after a moment. */
 @media (scripting: enabled) {
-    [data-reveal] {
+    [data-reveal],
+    [data-scroll] {
         opacity: 0;
         animation: reveal-fallback 0.01s 2.5s forwards;
     }

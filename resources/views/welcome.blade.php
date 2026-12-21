@@ -13,6 +13,7 @@
     {{-- The sections after the hero come in the next steps. The empty block lets the bar turn solid as the page scrolls. --}}
     <main>
         <x-hero />
+        <x-welcome />
         <section class="min-h-screen p-6"></section>
     </main>
 </body>
