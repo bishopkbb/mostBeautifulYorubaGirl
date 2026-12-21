@@ -4,9 +4,14 @@ use function Pest\Laravel\get;
 
 it('shows the three parts of the pageant in order, in the language of the page', function (string $path, array $titles) {
     $html = (string) get($path)->assertOk()->assertSee('id="parts-title"', false)->getContent();
-    $at = array_map(fn (string $title) => strpos($html, $title), $titles);
+    $at = [];
 
-    expect($at)->each->not->toBeFalse()
+    /** @var list<string> $titles */
+    foreach ($titles as $title) {
+        $at[] = strpos($html, $title);
+    }
+
+    expect($at)->each->toBeInt()
         ->and($at)->toBe(collect($at)->sort()->values()->all());
 })->with([
     'English' => ['/en', ['Register and Audition', 'Camp and Culture', 'The Grand Finale']],
