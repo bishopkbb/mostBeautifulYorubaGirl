@@ -2,3 +2,7 @@
 @import './tokens.css';
 
 @source '../../storage/framework/views/*.php';
+
+[x-cloak] {
+    display: none !important;
+}

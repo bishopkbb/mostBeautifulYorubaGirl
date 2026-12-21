@@ -63,12 +63,14 @@
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ],
         "gate": [
+            "npm run build -- --bypass-lock",
             "@php artisan config:clear --ansi",
             "pint --test",
             "phpstan analyse --memory-limit=1G",
             "rector --dry-run --no-progress-bar",
             "pest",
-            "@composer audit"
+            "@composer audit",
+            "npm run test:browser"
         ],
         "hooks": "git config core.hooksPath .githooks",
         "migrate": "@php artisan migrate --database=migrator"
