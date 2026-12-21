@@ -28,6 +28,39 @@ final class Window extends Model
         return ['opens_at' => 'immutable_datetime', 'closes_at' => 'immutable_datetime', 'manual_at' => 'immutable_datetime'];
     }
 
+    /** The last instant new orders were or will be accepted, as an exclusive end: a manual early close shortens it. */
+    public function endsAt(): CarbonImmutable
+    {
+        return $this->manual_status === 'closed_early' && $this->manual_at !== null
+            ? $this->manual_at->min($this->closes_at)
+            : $this->closes_at;
+    }
+
+    /** Opening and closing are half-open: open from `opens_at` up to, not including, the end. */
+    public function stateAt(CarbonImmutable $at): WindowState
+    {
+        $end = $this->endsAt();
+
+        if ($at < $end) {
+            return $at < $this->opens_at ? WindowState::Scheduled : WindowState::Open;
+        }
+
+        $neverOpened = $end <= $this->opens_at;
+
+        return ! $neverOpened && $at < $end->addSeconds($this->grace_seconds) ? WindowState::Grace : WindowState::Closed;
+    }
+
+    public function acceptsNewOrdersAt(CarbonImmutable $at): bool
+    {
+        return $this->stateAt($at) === WindowState::Open;
+    }
+
+    /** D-33: an order started while open counts if the payment is confirmed before the grace ends. */
+    public function countsPayment(CarbonImmutable $startedAt, CarbonImmutable $confirmedAt): bool
+    {
+        return $this->acceptsNewOrdersAt($startedAt) && $confirmedAt < $this->endsAt()->addSeconds($this->grace_seconds);
+    }
+
     /** @return BelongsTo<Stage, $this> */
     public function stage(): BelongsTo
     {
