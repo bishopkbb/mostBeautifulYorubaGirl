@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
-import { launch, openPage, startServer } from './server.js';
+import { base, launch, openPage, startServer } from './server.js';
 
 // Yoruba letters with their dots and tone marks, the naira sign and plain English.
 const SPECIMEN = 'Ẹ̀ṣọ́ ọmọ Yorùbá ₦5,000 ẹ̀ṣẹ̀ Ọ̀yọ́ Èkó Àbújá ìmọ́lẹ̀ The Most Beautiful';
@@ -54,9 +54,11 @@ describe('fonts', () => {
     }
 
     it('loads fonts from our own site only', async () => {
-        const { page, context } = await openPage(browser, '/yo');
+        const context = await browser.newContext();
+        const page = await context.newPage();
         const requested = [];
         page.on('request', (request) => requested.push(request.url()));
+        await page.goto(`${base}/yo`, { waitUntil: 'domcontentloaded' });
 
         await page.evaluate(async () => {
             const paragraph = document.createElement('p');

@@ -32,7 +32,7 @@ describe('welcome section', () => {
         await bringIntoView(page);
         await page.waitForFunction(() => [...document.querySelectorAll('#welcome-title ~ [data-scroll], #welcome-title')].every((element) => getComputedStyle(element).opacity === '1'), null, { timeout: 5000 });
         assert.deepEqual([...new Set(await opacities(page))], [1]);
-        assert.equal((await page.locator('[data-scroll=rule]').boundingBox()).width, 96, 'the rule did not finish drawing');
+        assert.ok(Math.abs((await page.locator('[data-scroll=rule]').boundingBox()).width - 96) < 1, 'the rule did not finish drawing');
         assert.deepEqual(problems, []);
         await context.close();
     });

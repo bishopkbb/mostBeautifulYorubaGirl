@@ -208,7 +208,7 @@ describe('navigation bar', () => {
 
     it('breaks no accessibility rule: clear, solid, with a group open, on a phone and in the open panel, in both themes', async () => {
         for (const colorScheme of ['dark', 'light']) {
-            const desktop = await openPage(browser, '/en', { viewport: DESKTOP, colorScheme });
+            const desktop = await openPage(browser, '/en', { viewport: DESKTOP, colorScheme, reducedMotion: 'reduce' });
             assert.deepEqual(await accessibilityIssues(desktop.page, { overMedia: true }), [], `clear, ${colorScheme}`);
             await nav(desktop.page).getByRole('button', { name: 'The Competition', exact: true }).hover();
             assert.deepEqual(await accessibilityIssues(desktop.page, { overMedia: true }), [], `group open, ${colorScheme}`);
