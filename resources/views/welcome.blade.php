@@ -9,11 +9,9 @@
 </head>
 <body class="bg-page text-ink">
     <x-navbar overlay />
-    {{-- PLACEHOLDER for the video hero (FE-3): a dark full-screen block, then more page so the bar can be seen turning solid. --}}
+    {{-- The sections after the hero come in the next steps. The empty block lets the bar turn solid as the page scrolls. --}}
     <main>
-        <section class="flex min-h-screen items-center justify-center bg-scrim px-6 text-center text-on-media">
-            <h1 class="font-serif text-4xl font-bold uppercase tracking-wide">{{ config('app.name') }}</h1>
-        </section>
+        <x-hero />
         <section class="min-h-screen p-6"></section>
     </main>
 </body>

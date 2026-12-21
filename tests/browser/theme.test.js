@@ -107,7 +107,7 @@ describe('theme', () => {
         const { page, context, problems } = await openPage(browser, '/en');
 
         await switchButton(page).click();
-        await page.waitForLoadState('networkidle');
+        await page.waitForTimeout(800); // the page streams a video, so the network never goes quiet
 
         assert.deepEqual(problems.filter((text) => /Content Security Policy|Refused to/i.test(text)), []);
         await context.close();

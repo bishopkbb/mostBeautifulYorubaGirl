@@ -60,7 +60,7 @@ it('keeps text readable in both themes (4.5 to 1)', function (string $text, stri
     ['accent', 'page'], ['accent', 'surface'],
     ['badge-ink', 'badge'],
     ['on-gold', 'gold'], ['on-gold', 'gold-deep'],
-    ['on-media', 'scrim'], ['gold', 'scrim'],
+    ['on-media', 'scrim'], ['gold', 'scrim'], ['gold-bright', 'scrim'],
     ['danger', 'page'], ['danger', 'surface'],
     ['success', 'page'], ['success', 'surface'],
 ]);
@@ -101,4 +101,20 @@ it('has no colour literal in Tailwind classes of the views', function () {
     }
 
     expect($found)->toBe([]);
+});
+
+it('keeps the hero buttons readable over the brightest frame of any video', function () {
+    $hero = (string) file_get_contents(resource_path('views/components/hero.blade.php'));
+    preg_match("/button = '[^']*?bg-scrim\/(\d+)/", $hero, $backing);
+    $strength = ((int) ($backing[1] ?? 0)) / 100;
+    $scrim = tokens()['scrim']['dark'];
+
+    // The brightest possible frame, white, under the dark backing of the button.
+    $behind = '#'.implode('', array_map(
+        fn (int $channel) => str_pad(dechex((int) round(255 * (1 - $strength) + hexdec(substr($scrim, 1 + $channel * 2, 2)) * $strength)), 2, '0', STR_PAD_LEFT),
+        [0, 1, 2],
+    ));
+
+    expect($strength)->toBeGreaterThan(0)
+        ->and(contrast(tokens()['on-media']['dark'], $behind))->toBeGreaterThanOrEqual(4.5);
 });

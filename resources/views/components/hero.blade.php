@@ -1,0 +1,61 @@
+@php
+    $button = 'relative isolate overflow-hidden rounded-full border border-gold bg-scrim/60 px-8 py-3 text-[0.8rem] font-bold uppercase tracking-[0.14em] backdrop-blur-sm transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:bg-linear-to-b before:from-gold before:to-gold-deep before:transition-opacity before:duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus';
+@endphp
+<section
+    x-data="heroVideo"
+    data-pause="{{ __('ui.hero_pause') }}"
+    data-play="{{ __('ui.hero_play') }}"
+    data-sound-on="{{ __('ui.hero_sound_on') }}"
+    data-sound-off="{{ __('ui.hero_sound_off') }}"
+    class="relative isolate flex min-h-svh items-end justify-center overflow-hidden bg-scrim text-on-media"
+>
+    <img src="{{ $poster }}" alt="" width="1280" height="720" fetchpriority="high" class="absolute inset-0 size-full object-cover">
+    <video
+        x-ref="video"
+        x-on:play="started"
+        x-on:pause="stopped"
+        x-on:error="failed"
+        x-on:volumechange="volumeChanged"
+        @if ($video) data-src="{{ $video }}" @endif
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+        class="absolute inset-0 z-10 size-full object-cover"
+    ></video>
+    {{-- Nothing covers the video except a light fade at the very top, which keeps the menu readable on a bright frame. --}}
+    <div class="absolute inset-x-0 top-0 z-20 h-36 bg-linear-to-b from-scrim/60 to-transparent"></div>
+
+    <h1 class="sr-only">{{ __('ui.hero_name_top') }} {{ __('ui.hero_name_main') }}</h1>
+
+    {{-- The filled look follows the pointer or the keyboard focus: Register is filled until the other button is pointed at or focused, then they swap. --}}
+    <div data-reveal class="group/cta relative z-30 flex flex-wrap items-center justify-center gap-4 px-6 pb-20">
+        <a href="{{ $register }}" class="{{ $button }} text-on-gold before:opacity-100 group-has-[[data-cta=second]:hover]/cta:text-on-media group-has-[[data-cta=second]:hover]/cta:before:opacity-0 group-has-[[data-cta=second]:focus-visible]/cta:text-on-media group-has-[[data-cta=second]:focus-visible]/cta:before:opacity-0 hover:brightness-110">{{ __('ui.hero_register') }}</a>
+        <a href="{{ $contestants }}" data-cta="second" class="{{ $button }} text-on-media before:opacity-0 hover:text-on-gold hover:before:opacity-100 focus-visible:text-on-gold focus-visible:before:opacity-100">{{ __('ui.hero_contestants') }}</a>
+    </div>
+
+    <div x-show="active" x-cloak class="absolute bottom-6 right-6 z-30 flex gap-3">
+        <button
+            type="button"
+            x-on:click="toggleSound"
+            x-bind:aria-label="soundLabel"
+            aria-label="{{ __('ui.hero_sound_on') }}"
+            class="inline-flex size-11 items-center justify-center rounded-full border border-on-media/60 bg-scrim/50 text-on-media hover:bg-scrim/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus"
+        >
+            <x-icon name="volume-off" x-show="muted" class="size-5" />
+            <x-icon name="volume" x-show="unmuted" class="size-5" />
+        </button>
+        <button
+            type="button"
+            x-on:click="toggle"
+            x-bind:aria-label="label"
+            aria-label="{{ __('ui.hero_pause') }}"
+            class="inline-flex size-11 items-center justify-center rounded-full border border-on-media/60 bg-scrim/50 text-on-media hover:bg-scrim/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus"
+        >
+            <x-icon name="pause" x-show="playing" class="size-5" />
+            <x-icon name="play" x-show="notPlaying" class="size-5" />
+        </button>
+    </div>
+</section>
