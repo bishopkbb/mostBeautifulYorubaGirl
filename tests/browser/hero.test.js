@@ -28,11 +28,11 @@ describe('hero', () => {
         stop?.();
     });
 
-    it('fills the screen with the video and offers the two buttons, which fade in, under a heading and a line of text', async () => {
+    it('fills the screen with the video and offers the two buttons, which fade in, under a two-line heading', async () => {
         const { page, context, problems } = await openPage(browser, '/en', { viewport: DESKTOP });
 
         const heading = (await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim();
-        assert.equal(heading, 'The Most Beautiful Yoruba Girl Rooted in culture. Crowned in glory.');
+        assert.equal(heading, 'The Most Beautiful Yoruba Girl. Rooted in culture. Crowned in glory.');
         assert.equal(await page.locator('h1').isVisible(), true);
         assert.ok((await page.locator('section').first().boundingBox()).height >= DESKTOP.height, 'the hero is shorter than the screen');
 
@@ -128,7 +128,7 @@ describe('hero', () => {
     it('names the pageant in Yoruba, with the dotted letters and tone marks, and the buttons too', async () => {
         const { page, context } = await openPage(browser, '/yo', { viewport: DESKTOP });
 
-        assert.equal((await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim(), 'Ọmọbìnrin Yorùbá Tó Lẹ́wà Jùlọ Gbòǹgbò nínú àṣà. Adé nínú ògo.');
+        assert.equal((await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim(), 'Ọmọbìnrin Yorùbá Tó Lẹ́wà Jùlọ. Gbòǹgbò nínú àṣà. Adé nínú ògo.');
         assert.equal(await page.getByRole('link', { name: 'Pàdé àwọn olùdíje' }).isVisible(), true);
         await context.close();
     });

@@ -23,7 +23,6 @@ return [
     'hero_eyebrow' => 'The Most Beautiful Yoruba Girl',
     'hero_headline' => 'Rooted in culture.',
     'hero_accent' => 'Crowned in glory.',
-    'hero_text' => 'Step into the celebration where the finest daughters of Yorubaland are discovered, honoured and crowned.',
     'hero_register' => 'Register now',
     'hero_contestants' => 'Meet the contestants',
     'hero_pause' => 'Pause the background video',
