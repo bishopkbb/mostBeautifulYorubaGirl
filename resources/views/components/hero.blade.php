@@ -9,7 +9,7 @@
     data-sound-off="{{ __('ui.hero_sound_off') }}"
     class="relative isolate flex min-h-svh items-end justify-center overflow-hidden bg-scrim text-on-media"
 >
-    <img src="{{ $poster }}" alt="" width="1280" height="720" fetchpriority="high" class="absolute inset-0 size-full object-cover">
+    <img src="{{ $poster }}" alt="" width="1272" height="716" fetchpriority="high" class="absolute inset-0 size-full object-cover">
     <video
         x-ref="video"
         x-on:play="started"
