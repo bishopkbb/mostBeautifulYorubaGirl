@@ -19,9 +19,9 @@
 }
 
 @theme static {
-    --color-page: light-dark(#f5eedc, #160f09);
-    --color-header: light-dark(#f3edde, #000000);
-    --color-surface: light-dark(#ece3cc, #231810);
+    --color-page: light-dark(#f1e4c3, #160f09);
+    --color-header: light-dark(#f8f1de, #000000);
+    --color-surface: light-dark(#e6d6ae, #231810);
     --color-ink: light-dark(#060400, #f8f5f0);
     --color-ink-muted: light-dark(#4d3f22, #d2c6ae);
     --color-heading: light-dark(#523b0e, #ffffff);
@@ -29,7 +29,7 @@
     --color-gold: light-dark(#c19f5b, #c7ab6a);
     --color-gold-deep: light-dark(#bc9a57, #af8b51);
     --color-on-gold: #160f09;
-    --color-rule: light-dark(#e6dcbe, #6d6658);
+    --color-rule: light-dark(#d6c395, #6d6658);
     --color-outline: light-dark(#8f6f2c, #f7e4b1);
     --color-badge: light-dark(#c4bdb0, #3d291d);
     --color-badge-ink: light-dark(#5e4710, #e3c890);
