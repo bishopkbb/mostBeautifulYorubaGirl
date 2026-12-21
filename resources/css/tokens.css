@@ -23,6 +23,7 @@
     --color-header: #000000;
     --color-header-line: #6d6658;
     --color-surface: light-dark(#f2ecb0, #231810);
+    --color-panel: light-dark(#d9c590, #33241a);
     --color-ink: light-dark(#060400, #f8f5f0);
     --color-ink-muted: light-dark(#4d3f22, #d2c6ae);
     --color-heading: light-dark(#523b0e, #ffffff);

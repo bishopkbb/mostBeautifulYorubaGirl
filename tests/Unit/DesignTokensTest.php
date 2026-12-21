@@ -54,7 +54,7 @@ it('keeps text readable in both themes (4.5 to 1)', function (string $text, stri
             ->toBeGreaterThanOrEqual(4.5, "$text on $background, $theme theme");
     }
 })->with([
-    ['ink', 'page'], ['ink', 'surface'], ['on-media', 'header'], ['gold', 'header'],
+    ['ink', 'page'], ['ink', 'surface'], ['ink', 'panel'], ['ink-muted', 'panel'], ['heading', 'panel'], ['accent', 'panel'], ['on-media', 'header'], ['gold', 'header'],
     ['ink-muted', 'page'], ['ink-muted', 'surface'],
     ['heading', 'page'], ['heading', 'surface'],
     ['accent', 'page'], ['accent', 'surface'],
