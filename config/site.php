@@ -1,13 +1,13 @@
 <?php
 
 /*
- * PLACEHOLDERS until the organisers send the real details. Contact details and social links become
- * editable settings in the content management step (F6.1) and these values then move there.
+ * The official contact details and social links, supplied by the owner. They become editable
+ * settings in the content management step (F6.1) and these values then move there.
  */
 return [
     'contact' => [
-        'email' => 'info@example.com',
-        'phone' => '+234 800 000 0000',
+        'email' => 'mostbeautifulyorubagirl@gmail.com',
+        'phone' => '+234 806 398 3721',
     ],
     'social' => [
         'instagram' => 'https://www.instagram.com/mostbeautifulyorubagirl/',

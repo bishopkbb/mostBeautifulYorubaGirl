@@ -159,7 +159,7 @@ describe('navigation bar', () => {
 
         await button.click();
         const dialog = panel(page);
-        for (const name of ['Our Story', 'Rules', 'Past Editions', 'Current Edition', 'Contestants', 'Tickets', 'Apply', 'Sponsorship', 'Services', 'Blog', 'Contact', 'Login', 'Sign up', 'info@example.com', '+234 800 000 0000']) {
+        for (const name of ['Our Story', 'Rules', 'Past Editions', 'Current Edition', 'Contestants', 'Tickets', 'Apply', 'Sponsorship', 'Services', 'Blog', 'Contact', 'Login', 'Sign up', 'mostbeautifulyorubagirl@gmail.com', '+234 806 398 3721']) {
             assert.equal(await dialog.getByRole('link', { name, exact: true }).isVisible(), true, name);
         }
         assert.equal(await dialog.getByRole('link', { name: /Instagram/ }).getAttribute('target'), '_blank');
