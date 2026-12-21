@@ -38,6 +38,7 @@ final class Navbar extends Component
                 ['label' => __('ui.nav_sponsorship'), 'path' => 'business'],
                 ['label' => __('ui.nav_services'), 'path' => 'services'],
             ]],
+            ['label' => __('ui.nav_gallery'), 'path' => 'gallery'],
             ['label' => __('ui.nav_blog'), 'path' => 'blog'],
             ['label' => __('ui.nav_contact'), 'path' => 'contact'],
         ]));

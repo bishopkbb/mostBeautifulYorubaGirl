@@ -13,6 +13,7 @@ return [
     'nav_business' => 'Òwò',
     'nav_sponsorship' => 'Ìtìlẹ́yìn',
     'nav_services' => 'Àwọn Iṣẹ́',
+    'nav_gallery' => 'Àwòrán',
     'nav_blog' => 'Ìròyìn',
     'nav_contact' => 'Kàn sí Wa',
     'nav_login' => 'Wọlé',

@@ -13,6 +13,7 @@ return [
     'nav_business' => 'Business',
     'nav_sponsorship' => 'Sponsorship',
     'nav_services' => 'Services',
+    'nav_gallery' => 'Gallery',
     'nav_blog' => 'Blog',
     'nav_contact' => 'Contact',
     'nav_login' => 'Login',

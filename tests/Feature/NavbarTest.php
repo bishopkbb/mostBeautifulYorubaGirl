@@ -14,15 +14,16 @@ function menuAt(string $path, string $locale = 'en'): array
     return (new Navbar)->items();
 }
 
-it('groups the pages like the model: three dropdowns, then Blog and Contact', function () {
+it('groups the pages like the model: three dropdowns, then Gallery, Blog and Contact', function () {
     $menu = menuAt('/en');
 
-    expect(array_column($menu, 'label'))->toBe(['About', 'The Competition', 'Business', 'Blog', 'Contact'])
+    expect(array_column($menu, 'label'))->toBe(['About', 'The Competition', 'Business', 'Gallery', 'Blog', 'Contact'])
         ->and(array_column($menu[0]['children'], 'label'))->toBe(['Our Story', 'Rules', 'Past Editions'])
         ->and(array_column($menu[1]['children'], 'label'))->toBe(['Current Edition', 'Contestants', 'Tickets', 'Apply'])
         ->and(array_column($menu[2]['children'], 'label'))->toBe(['Sponsorship', 'Services'])
         ->and($menu[3]['children'])->toBe([])
-        ->and($menu[4]['children'])->toBe([]);
+        ->and($menu[4]['children'])->toBe([])
+        ->and($menu[5]['children'])->toBe([]);
 });
 
 it('links each page under the language of the visitor, and Apply to the account area', function () {
@@ -30,12 +31,13 @@ it('links each page under the language of the visitor, and Apply to the account 
 
     expect(array_column($menu[0]['children'], 'url'))->toBe([url('/yo/about'), url('/yo/rules'), url('/yo/archive')])
         ->and($menu[1]['children'][3]['url'])->toBe(url('/account/register'))
-        ->and($menu[3]['url'])->toBe(url('/yo/blog'))
-        ->and($menu[4]['url'])->toBe(url('/yo/contact'));
+        ->and($menu[3]['url'])->toBe(url('/yo/gallery'))
+        ->and($menu[4]['url'])->toBe(url('/yo/blog'))
+        ->and($menu[5]['url'])->toBe(url('/yo/contact'));
 });
 
 it('speaks Yoruba on the Yoruba page', function () {
-    expect(array_column(menuAt('/yo', 'yo'), 'label'))->toBe(['Nípa Wa', 'Ìdíje', 'Òwò', 'Ìròyìn', 'Kàn sí Wa']);
+    expect(array_column(menuAt('/yo', 'yo'), 'label'))->toBe(['Nípa Wa', 'Ìdíje', 'Òwò', 'Àwòrán', 'Ìròyìn', 'Kàn sí Wa']);
 });
 
 it('marks the page the visitor is on, and the group that holds it', function (string $path, ?string $group, ?string $page) {
