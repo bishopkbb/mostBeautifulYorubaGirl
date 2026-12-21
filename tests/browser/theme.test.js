@@ -3,7 +3,7 @@ import { after, before, describe, it } from 'node:test';
 import { launch, openPage, startServer } from './server.js';
 
 const DARK_PAGE = 'rgb(22, 15, 9)';
-const LIGHT_PAGE = 'rgb(241, 228, 195)';
+const LIGHT_PAGE = 'rgb(255, 253, 208)';
 
 const background = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const themeAttribute = (page) => page.evaluate(() => document.documentElement.dataset.theme ?? null);
