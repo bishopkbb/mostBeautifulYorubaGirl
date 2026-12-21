@@ -14,6 +14,9 @@ use Illuminate\View\View;
  */
 final class Navbar extends Component
 {
+    /** Each language is named in itself, as the visible text of the link that switches to it. */
+    private const LANGUAGE_NAMES = ['en' => 'English', 'yo' => 'Yorùbá'];
+
     public function __construct(public bool $overlay = false) {}
 
     /** @return list<Entry> */
@@ -73,6 +76,7 @@ final class Navbar extends Component
         return view('components.navbar', [
             'items' => $this->items(),
             'languages' => $this->languageLinks(),
+            'languageNames' => self::LANGUAGE_NAMES,
             'socials' => $this->socials(),
             'home' => url('/'.app()->getLocale()),
             'login' => url('/account/login'),

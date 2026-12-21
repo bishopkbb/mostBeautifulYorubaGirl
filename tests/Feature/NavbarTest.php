@@ -101,10 +101,27 @@ it('names each social link for a screen reader, in both languages', function () 
 
 it('starts clear over a page that has a hero and solid on other pages', function () {
     expect((string) get('/en')->getContent())->toContain('data-overlay="true"')->toContain('data-state="clear"');
-    expect((string) view('components.navbar', ['items' => [], 'languages' => [], 'socials' => [], 'home' => '/', 'login' => '/', 'register' => '/', 'overlay' => false])->render())
+    expect((string) view('components.navbar', ['items' => [], 'languages' => [], 'languageNames' => [], 'socials' => [], 'home' => '/', 'login' => '/', 'register' => '/', 'overlay' => false])->render())
         ->toContain('data-overlay="false"')->toContain('data-state="solid"');
 });
 
 it('names the menu for screen readers and links the brand to the home page of the language', function () {
     expect((string) get('/yo')->getContent())->toContain('aria-label="Àtòjọ pàtàkì"')->toContain('href="'.url('/yo').'"');
+});
+
+it('keeps the bar calm: only the other language, the theme switch and Sign up on the right, and no Login', function (string $path, string $other) {
+    $bar = explode('<dialog', (string) get($path)->getContent())[0];
+
+    expect($bar)->not->toContain('account/login')
+        ->and($bar)->toContain('href="'.url('/account/register').'"')
+        ->and(substr_count($bar, 'hreflang='))->toBe(1)
+        ->and($bar)->toContain("hreflang=\"$other\"");
+})->with([
+    'English' => ['/en', 'yo'],
+    'Yoruba' => ['/yo', 'en'],
+]);
+
+it('shows each language by its own name, so what is seen is also what is spoken', function () {
+    get('/en')->assertSee('>Yorùbá</a>', false);
+    get('/yo')->assertSee('>English</a>', false);
 });

@@ -19,7 +19,7 @@ describe('fonts', () => {
         stop?.();
     });
 
-    for (const [name, family] of [['sans', 'Noto Sans'], ['serif', 'Noto Serif']]) {
+    for (const [name, family] of [['sans', 'Montserrat'], ['serif', 'Noto Serif Display']]) {
         it(`draws every Yoruba letter, tone mark and the naira sign with ${family}, never a system font`, async () => {
             const { page, context } = await openPage(browser, '/yo');
 
@@ -32,8 +32,8 @@ describe('fonts', () => {
                 document.body.append(paragraph);
             }, [SPECIMEN, `--font-${name}`]);
             await page.evaluate(async (text) => {
-                await document.fonts.load('16px "Noto Sans Variable"', text);
-                await document.fonts.load('16px "Noto Serif Variable"', text);
+                await document.fonts.load('16px "Montserrat Variable"', text);
+                await document.fonts.load('16px "Noto Serif Display Variable"', text);
                 await document.fonts.ready;
             }, SPECIMEN);
 
@@ -63,7 +63,7 @@ describe('fonts', () => {
             paragraph.textContent = 'ṣ ₦ ẹ̀';
             paragraph.style.fontFamily = 'var(--font-serif)';
             document.body.append(paragraph);
-            await document.fonts.load('16px "Noto Serif Variable"', 'ṣ ₦ ẹ̀');
+            await document.fonts.load('16px "Noto Serif Display Variable"', 'ṣ ₦ ẹ̀');
         });
 
         const fontFiles = requested.filter((url) => url.endsWith('.woff2'));

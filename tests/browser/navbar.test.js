@@ -29,7 +29,7 @@ describe('navigation bar', () => {
         stop?.();
     });
 
-    it('lists three groups, Blog, Contact, language, theme, Login and Sign up on a desktop, with no menu button', async () => {
+    it('lists three groups, Blog and Contact, then language, theme and Sign up, on a desktop, with no menu button', async () => {
         const { page, context, problems } = await openPage(browser, '/en', { viewport: DESKTOP });
         const bar = nav(page);
 
@@ -38,7 +38,7 @@ describe('navigation bar', () => {
         }
         assert.equal(await bar.getByRole('link', { name: 'Blog', exact: true }).getAttribute('href'), `${base}/en/blog`);
         assert.equal(await bar.getByRole('link', { name: 'Contact', exact: true }).getAttribute('href'), `${base}/en/contact`);
-        assert.equal(await bar.getByRole('link', { name: 'Login', exact: true }).getAttribute('href'), `${base}/account/login`);
+        assert.equal(await bar.getByRole('link', { name: 'Login', exact: true }).isVisible(), false, 'Login is not in the desktop bar');
         assert.equal(await bar.getByRole('link', { name: 'Sign up', exact: true }).getAttribute('href'), `${base}/account/register`);
         assert.equal(await bar.getByRole('button', { name: 'Open the menu' }).isVisible(), false);
         assert.deepEqual(problems, []);
@@ -120,12 +120,12 @@ describe('navigation bar', () => {
         const { page, context } = await openPage(browser, '/en', { viewport: DESKTOP });
         const names = [];
 
-        for (let step = 0; step < 11; step++) {
+        for (let step = 0; step < 9; step++) {
             await page.keyboard.press('Tab');
             names.push(await page.evaluate(() => document.activeElement.textContent.replace(/\s+/g, ' ').trim() || document.activeElement.getAttribute('aria-label')));
         }
 
-        assert.deepEqual(names, ['Most Beautiful Yoruba Girl', 'About', 'The Competition', 'Business', 'Blog', 'Contact', 'en', 'yo', 'Switch to the dark theme', 'Login', 'Sign up']);
+        assert.deepEqual(names, ['Most Beautiful Yoruba Girl', 'About', 'The Competition', 'Business', 'Blog', 'Contact', 'Yorùbá', 'Switch to the dark theme', 'Sign up']);
         await context.close();
     });
 
@@ -135,7 +135,7 @@ describe('navigation bar', () => {
         await nav(page).getByRole('button', { name: 'Switch to the light theme' }).click();
         assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
 
-        await nav(page).getByRole('link', { name: 'yo', exact: true }).click();
+        await nav(page).getByRole('link', { name: 'Yorùbá', exact: true }).click();
         await page.waitForURL('**/yo');
         assert.equal(await page.evaluate(() => document.documentElement.lang), 'yo');
         assert.equal(await page.getByRole('navigation', { name: 'Àtòjọ pàtàkì' }).getByRole('button', { name: 'Nípa Wa', exact: true }).isVisible(), true);

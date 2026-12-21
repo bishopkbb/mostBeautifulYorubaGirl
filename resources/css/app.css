@@ -5,8 +5,8 @@
 @source '../../storage/framework/views/*.php';
 
 @theme static {
-    --font-sans: 'Noto Sans Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Noto Serif Variable', ui-serif, Georgia, serif;
+    --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Noto Serif Display Variable', ui-serif, Georgia, serif;
 }
 
 body:has(dialog[open]) {

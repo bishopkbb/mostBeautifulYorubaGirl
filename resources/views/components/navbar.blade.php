@@ -1,5 +1,5 @@
 @php
-    $link = 'inline-flex items-center gap-1 px-3 py-2 text-[0.78rem] font-bold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current group-data-[state=clear]/header:hover:text-gold group-data-[state=solid]/header:hover:text-accent';
+    $link = 'inline-flex items-center gap-1.5 px-4 py-2 text-[0.75rem] font-bold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current group-data-[state=clear]/header:hover:text-gold group-data-[state=solid]/header:hover:text-accent';
     $cta = 'rounded-full border px-5 py-2 text-[0.75rem] font-bold uppercase tracking-[0.12em] hover:bg-gold hover:text-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current group-data-[state=clear]/header:border-gold group-data-[state=clear]/header:text-gold group-data-[state=solid]/header:border-outline group-data-[state=solid]/header:text-heading';
     $item = 'block px-4 py-2.5 text-[0.75rem] font-bold uppercase tracking-[0.1em] hover:bg-surface hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-[current=page]:text-accent';
 @endphp
@@ -10,7 +10,7 @@
     data-state="{{ $overlay ? 'clear' : 'solid' }}"
     class="group/header fixed inset-x-0 top-0 z-40 transition-colors duration-300 data-[state=clear]:text-on-media data-[state=solid]:border-b data-[state=solid]:border-rule data-[state=solid]:bg-header/90 data-[state=solid]:text-ink data-[state=solid]:backdrop-blur-md"
 >
-    <nav aria-label="{{ __('ui.menu_main') }}" class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4">
+    <nav aria-label="{{ __('ui.menu_main') }}" class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-8 px-6">
         <x-brand :href="$home" />
 
         <ul class="hidden items-center lg:flex">
@@ -52,22 +52,17 @@
             @endforeach
         </ul>
 
-        <div class="hidden items-center gap-3 lg:flex">
-            <ul class="flex items-center" aria-label="{{ __('ui.language') }}">
-                @foreach ($languages as $locale => $url)
-                    <li>
-                        <a
-                            href="{{ $url }}"
-                            lang="{{ $locale }}"
-                            hreflang="{{ $locale }}"
-                            @if ($locale === app()->getLocale()) aria-current="true" @endif
-                            class="rounded px-1.5 py-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] opacity-80 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current aria-[current=true]:underline aria-[current=true]:decoration-gold aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-4 aria-[current=true]:opacity-100"
-                        >{{ $locale }}</a>
-                    </li>
-                @endforeach
-            </ul>
+        <div class="hidden items-center gap-5 lg:flex">
+            @foreach ($languages as $locale => $url)
+                @continue($locale === app()->getLocale())
+                <a
+                    href="{{ $url }}"
+                    lang="{{ $locale }}"
+                    hreflang="{{ $locale }}"
+                    class="rounded px-1.5 py-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] opacity-80 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current"
+                >{{ $languageNames[$locale] }}</a>
+            @endforeach
             <x-theme-switch bar />
-            <a href="{{ $login }}" class="{{ $link }}">{{ __('ui.nav_login') }}</a>
             <a href="{{ $register }}" class="{{ $cta }}">{{ __('ui.nav_register') }}</a>
         </div>
 
@@ -132,7 +127,7 @@
                                     hreflang="{{ $locale }}"
                                     @if ($locale === app()->getLocale()) aria-current="true" @endif
                                     class="rounded px-2 py-1 text-[0.75rem] font-bold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-focus aria-[current=true]:text-accent aria-[current=true]:underline aria-[current=true]:decoration-gold aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-4"
-                                >{{ $locale }}</a>
+                                >{{ $languageNames[$locale] }}</a>
                             </li>
                         @endforeach
                     </ul>
