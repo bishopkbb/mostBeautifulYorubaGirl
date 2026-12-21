@@ -35,6 +35,7 @@ final class Grants
         'editions' => 'standard',
         'stages' => 'standard',
         'events' => 'standard',
+        'windows' => 'standard',
         'state_codes' => 'reference',
     ];
 

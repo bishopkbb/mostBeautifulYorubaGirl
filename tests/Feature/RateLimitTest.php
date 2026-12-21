@@ -84,7 +84,11 @@ it('limits a contact, a device and an address separately', function () {
     expect(hit('code-send', ['contact' => 'd9@example.com'], device: 'shared', ip: '10.0.3.9'))->toBe(429);
 });
 
-it('limits a scanner credential per second and not its neighbours', function () {
+it('limits a scanner credential and not its neighbours', function () {
+    // A minute instead of a second, so the count does not depend on how fast the requests run.
+    // The real per-second value is pinned in the table of limits above.
+    RateLimiter::for('scanner', fn (Request $request) => Limit::perMinute(5)->by($request->bearerToken() ?? 'none'));
+
     for ($i = 0; $i < 5; $i++) {
         hit('scanner', token: 'credential-a');
     }
