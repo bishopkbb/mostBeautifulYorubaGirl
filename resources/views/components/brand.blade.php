@@ -1,6 +1,5 @@
 @props(['href'])
-{{-- PLACEHOLDER wordmark until the logo file arrives. --}}
-<a href="{{ $href }}" {{ $attributes->class(['inline-flex items-center gap-2 text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current']) }}>
-    <x-icon name="crown" class="size-8 text-gold" />
-    <span class="font-serif text-[0.8rem] font-medium uppercase leading-tight tracking-[0.16em]">Most Beautiful <br>Yoruba Girl</span>
+{{-- Interim logo, cut from the owner's screenshot. Replace public/images/logo.webp with the original transparent file. --}}
+<a href="{{ $href }}" {{ $attributes->class(['inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current']) }}>
+    <img src="{{ asset('images/logo.webp') }}" alt="Most Beautiful Yoruba Girl" width="103" height="64" class="h-16 w-auto">
 </a>

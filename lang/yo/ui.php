@@ -16,7 +16,7 @@ return [
     'nav_blog' => 'Ìròyìn',
     'nav_contact' => 'Kàn sí Wa',
     'nav_login' => 'Wọlé',
-    'nav_register' => 'Forúkọ sílẹ̀',
+    'nav_register' => 'Forúkọ báyìí',
     'menu_main' => 'Àtòjọ pàtàkì',
     'menu_open' => 'Ṣí àtòjọ',
     'menu_close' => 'Ti àtòjọ',

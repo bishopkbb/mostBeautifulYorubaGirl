@@ -109,7 +109,7 @@ it('names the menu for screen readers and links the brand to the home page of th
     expect((string) get('/yo')->getContent())->toContain('aria-label="Àtòjọ pàtàkì"')->toContain('href="'.url('/yo').'"');
 });
 
-it('keeps the bar calm: only the other language, the theme switch and Sign up on the right, and no Login', function (string $path, string $other) {
+it('keeps the bar calm: only the other language, the theme switch and Register now on the right, and no Login', function (string $path, string $other) {
     $bar = explode('<dialog', (string) get($path)->getContent())[0];
 
     expect($bar)->not->toContain('account/login')

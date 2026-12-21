@@ -16,7 +16,7 @@ return [
     'nav_blog' => 'Blog',
     'nav_contact' => 'Contact',
     'nav_login' => 'Login',
-    'nav_register' => 'Sign up',
+    'nav_register' => 'Register now',
     'menu_main' => 'Main menu',
     'menu_open' => 'Open the menu',
     'menu_close' => 'Close the menu',
