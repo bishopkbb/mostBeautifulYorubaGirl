@@ -8,7 +8,7 @@
     aria-label="{{ __('ui.theme_to_dark') }}"
     data-to-dark="{{ __('ui.theme_to_dark') }}"
     data-to-light="{{ __('ui.theme_to_light') }}"
-    {{ $attributes->class([$bar ? 'size-8 border-topbar-accent/60 text-topbar-accent hover:bg-topbar-accent/15 focus-visible:outline-topbar-focus' : 'size-10 border-outline bg-surface text-ink focus-visible:outline-focus', 'inline-flex items-center justify-center rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2']) }}
+    {{ $attributes->class([$bar ? 'size-8 border-current/40 text-current hover:bg-current/10 focus-visible:outline-current' : 'size-10 border-outline bg-surface text-ink focus-visible:outline-focus', 'inline-flex items-center justify-center rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2']) }}
 >
     <svg x-show="isLight" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linecap="round" stroke-linejoin="round"/>

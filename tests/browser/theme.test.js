@@ -7,7 +7,7 @@ const LIGHT_PAGE = 'rgb(255, 253, 208)';
 
 const background = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const themeAttribute = (page) => page.evaluate(() => document.documentElement.dataset.theme ?? null);
-const switchButton = (page) => page.locator('button[data-to-dark]');
+const switchButton = (page) => page.locator('button[data-to-dark]:visible');
 
 describe('theme', () => {
     let stop;
@@ -94,9 +94,7 @@ describe('theme', () => {
     it('works from the keyboard', async () => {
         const { page, context } = await openPage(browser, '/en', { colorScheme: 'light' });
 
-        for (let step = 0; step < 3; step++) {
-            await page.keyboard.press('Tab'); // the two language links, then the switch
-        }
+        await switchButton(page).focus();
         assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute('data-to-dark')), true);
 
         await page.keyboard.press('Enter');

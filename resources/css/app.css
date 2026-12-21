@@ -9,6 +9,10 @@
     --font-serif: 'Noto Serif Variable', ui-serif, Georgia, serif;
 }
 
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
 [x-cloak] {
     display: none !important;
 }

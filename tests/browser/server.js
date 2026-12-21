@@ -51,9 +51,14 @@ export async function openPage(browser, path, options = {}) {
     return { context, page, problems };
 }
 
-/** The accessibility rules the page breaks, as short lines. Empty when the page is clean (D-64). */
-export async function accessibilityIssues(page) {
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+/**
+ * The accessibility rules the page breaks, as short lines. Empty when the page is clean (D-64).
+ * `overMedia` skips the colour contrast rule only: a scanner cannot see through a fixed bar to the hero or
+ * video behind it, so it measures the page colour instead. That pair is pinned by the token test (on-media on scrim).
+ */
+export async function accessibilityIssues(page, { overMedia = false } = {}) {
+    const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']);
+    const { violations } = await (overMedia ? builder.disableRules(['color-contrast']) : builder).analyze();
 
     return violations.map((violation) => `${violation.id}: ${violation.help} (${violation.nodes.length})`);
 }

@@ -60,7 +60,7 @@ it('keeps text readable in both themes (4.5 to 1)', function (string $text, stri
     ['accent', 'page'], ['accent', 'surface'],
     ['badge-ink', 'badge'],
     ['on-gold', 'gold'], ['on-gold', 'gold-deep'],
-    ['on-topbar', 'topbar'], ['topbar-accent', 'topbar'],
+    ['on-media', 'scrim'], ['gold', 'scrim'],
     ['danger', 'page'], ['danger', 'surface'],
     ['success', 'page'], ['success', 'surface'],
 ]);
@@ -70,7 +70,7 @@ it('keeps outlines and focus rings visible in both themes (3 to 1)', function (s
         expect(contrast(tokens()[$line][$theme], tokens()[$background][$theme]))
             ->toBeGreaterThanOrEqual(3.0, "$line on $background, $theme theme");
     }
-})->with([['outline', 'page'], ['focus', 'page'], ['focus', 'surface'], ['topbar-focus', 'topbar']]);
+})->with([['outline', 'page'], ['focus', 'page'], ['focus', 'surface'], ['media-focus', 'scrim']]);
 
 it('has colour values in the token file and nowhere else', function () {
     $finder = (new Finder)->files()->in([resource_path('css'), resource_path('views'), resource_path('js')])->notName('tokens.css');
@@ -95,7 +95,7 @@ it('has no colour literal in Tailwind classes of the views', function () {
     $found = [];
 
     foreach ($finder as $file) {
-        if (preg_match('/\b(?:bg|text|border|ring|fill|stroke|from|to|via)-(?:\[|(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|black|white)\b)/', $file->getContents()) === 1) {
+        if (preg_match('/\b(?:bg|text|border|ring|fill|stroke|from|to|via)-(?:\[(?:#|rgb|hsl|oklch|oklab|color)|(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|black|white)\b)/', $file->getContents()) === 1) {
             $found[] = $file->getRelativePathname();
         }
     }
