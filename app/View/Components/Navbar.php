@@ -40,7 +40,6 @@ final class Navbar extends Component
             ]],
             ['label' => __('ui.nav_gallery'), 'path' => 'gallery'],
             ['label' => __('ui.nav_blog'), 'path' => 'blog'],
-            ['label' => __('ui.nav_contact'), 'path' => 'contact'],
         ]));
     }
 
@@ -81,7 +80,7 @@ final class Navbar extends Component
             'socials' => $this->socials(),
             'home' => url('/'.app()->getLocale()),
             'login' => url('/account/login'),
-            'register' => url('/account/register'),
+            'contact' => url('/'.app()->getLocale().'/contact'),
         ]);
     }
 

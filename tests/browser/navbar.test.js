@@ -29,7 +29,7 @@ describe('navigation bar', () => {
         stop?.();
     });
 
-    it('lists three groups, Gallery, Blog and Contact, then language, theme and Register now, on a desktop, with no menu button', async () => {
+    it('lists three groups, Gallery and Blog, then language, theme and Contact us, on a desktop, with no menu button', async () => {
         const { page, context, problems } = await openPage(browser, '/en', { viewport: DESKTOP });
         const bar = nav(page);
 
@@ -38,9 +38,8 @@ describe('navigation bar', () => {
         }
         assert.equal(await bar.getByRole('link', { name: 'Gallery', exact: true }).getAttribute('href'), `${base}/en/gallery`);
         assert.equal(await bar.getByRole('link', { name: 'Blog', exact: true }).getAttribute('href'), `${base}/en/blog`);
-        assert.equal(await bar.getByRole('link', { name: 'Contact', exact: true }).getAttribute('href'), `${base}/en/contact`);
         assert.equal(await bar.getByRole('link', { name: 'Login', exact: true }).isVisible(), false, 'Login is not in the desktop bar');
-        assert.equal(await bar.getByRole('link', { name: 'Register now', exact: true }).getAttribute('href'), `${base}/account/register`);
+        assert.equal(await bar.getByRole('link', { name: 'Contact us', exact: true }).getAttribute('href'), `${base}/en/contact`);
         assert.equal(await bar.getByRole('button', { name: 'Open the menu' }).isVisible(), false);
         assert.deepEqual(problems, []);
         await context.close();
@@ -121,12 +120,12 @@ describe('navigation bar', () => {
         const { page, context } = await openPage(browser, '/en', { viewport: DESKTOP });
         const names = [];
 
-        for (let step = 0; step < 10; step++) {
+        for (let step = 0; step < 9; step++) {
             await page.keyboard.press('Tab');
             names.push(await page.evaluate(() => document.activeElement.textContent.replace(/\s+/g, ' ').trim() || document.activeElement.getAttribute('aria-label') || document.activeElement.querySelector('img')?.alt));
         }
 
-        assert.deepEqual(names, ['Most Beautiful Yoruba Girl', 'About', 'The Competition', 'Business', 'Gallery', 'Blog', 'Contact', 'Yorùbá', 'Switch to the dark theme', 'Register now']);
+        assert.deepEqual(names, ['Most Beautiful Yoruba Girl', 'About', 'The Competition', 'Business', 'Gallery', 'Blog', 'Yorùbá', 'Switch to the dark theme', 'Contact us']);
         await context.close();
     });
 
@@ -160,7 +159,7 @@ describe('navigation bar', () => {
 
         await button.click();
         const dialog = panel(page);
-        for (const name of ['Our Story', 'Rules', 'Past Editions', 'Current Edition', 'Contestants', 'Tickets', 'Apply', 'Sponsorship', 'Services', 'Gallery', 'Blog', 'Contact', 'Login', 'Register now', 'mostbeautifulyorubagirl@gmail.com', '+234 806 398 3721']) {
+        for (const name of ['Our Story', 'Rules', 'Past Editions', 'Current Edition', 'Contestants', 'Tickets', 'Apply', 'Sponsorship', 'Services', 'Gallery', 'Blog', 'Login', 'Contact us', 'mostbeautifulyorubagirl@gmail.com', '+234 806 398 3721']) {
             assert.equal(await dialog.getByRole('link', { name, exact: true }).isVisible(), true, name);
         }
         assert.equal(await dialog.getByRole('link', { name: /Instagram/ }).getAttribute('target'), '_blank');

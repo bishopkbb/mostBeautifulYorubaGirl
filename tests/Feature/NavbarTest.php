@@ -14,16 +14,15 @@ function menuAt(string $path, string $locale = 'en'): array
     return (new Navbar)->items();
 }
 
-it('groups the pages like the model: three dropdowns, then Gallery, Blog and Contact', function () {
+it('groups the pages like the model: three dropdowns, then Gallery and Blog', function () {
     $menu = menuAt('/en');
 
-    expect(array_column($menu, 'label'))->toBe(['About', 'The Competition', 'Business', 'Gallery', 'Blog', 'Contact'])
+    expect(array_column($menu, 'label'))->toBe(['About', 'The Competition', 'Business', 'Gallery', 'Blog'])
         ->and(array_column($menu[0]['children'], 'label'))->toBe(['Our Story', 'Rules', 'Past Editions'])
         ->and(array_column($menu[1]['children'], 'label'))->toBe(['Current Edition', 'Contestants', 'Tickets', 'Apply'])
         ->and(array_column($menu[2]['children'], 'label'))->toBe(['Sponsorship', 'Services'])
         ->and($menu[3]['children'])->toBe([])
-        ->and($menu[4]['children'])->toBe([])
-        ->and($menu[5]['children'])->toBe([]);
+        ->and($menu[4]['children'])->toBe([]);
 });
 
 it('links each page under the language of the visitor, and Apply to the account area', function () {
@@ -32,12 +31,11 @@ it('links each page under the language of the visitor, and Apply to the account 
     expect(array_column($menu[0]['children'], 'url'))->toBe([url('/yo/about'), url('/yo/rules'), url('/yo/archive')])
         ->and($menu[1]['children'][3]['url'])->toBe(url('/account/register'))
         ->and($menu[3]['url'])->toBe(url('/yo/gallery'))
-        ->and($menu[4]['url'])->toBe(url('/yo/blog'))
-        ->and($menu[5]['url'])->toBe(url('/yo/contact'));
+        ->and($menu[4]['url'])->toBe(url('/yo/blog'));
 });
 
 it('speaks Yoruba on the Yoruba page', function () {
-    expect(array_column(menuAt('/yo', 'yo'), 'label'))->toBe(['Nípa Wa', 'Ìdíje', 'Òwò', 'Àwòrán', 'Ìròyìn', 'Kàn sí Wa']);
+    expect(array_column(menuAt('/yo', 'yo'), 'label'))->toBe(['Nípa Wa', 'Ìdíje', 'Òwò', 'Àwòrán', 'Ìròyìn']);
 });
 
 it('marks the page the visitor is on, and the group that holds it', function (string $path, ?string $group, ?string $page) {
@@ -103,7 +101,7 @@ it('names each social link for a screen reader, in both languages', function () 
 
 it('starts clear over a page that has a hero and solid on other pages', function () {
     expect((string) get('/en')->getContent())->toContain('data-overlay="true"')->toContain('data-state="clear"');
-    expect((string) view('components.navbar', ['items' => [], 'languages' => [], 'languageNames' => [], 'socials' => [], 'home' => '/', 'login' => '/', 'register' => '/', 'overlay' => false])->render())
+    expect((string) view('components.navbar', ['items' => [], 'languages' => [], 'languageNames' => [], 'socials' => [], 'home' => '/', 'login' => '/', 'contact' => '/', 'overlay' => false])->render())
         ->toContain('data-overlay="false"')->toContain('data-state="solid"');
 });
 
@@ -111,11 +109,11 @@ it('names the menu for screen readers and links the brand to the home page of th
     expect((string) get('/yo')->getContent())->toContain('aria-label="Àtòjọ pàtàkì"')->toContain('href="'.url('/yo').'"');
 });
 
-it('keeps the bar calm: only the other language, the theme switch and Register now on the right, and no Login', function (string $path, string $other) {
+it('keeps the bar calm: only the other language, the theme switch and Contact us on the right, and no Login', function (string $path, string $other) {
     $bar = explode('<dialog', (string) get($path)->getContent())[0];
 
     expect($bar)->not->toContain('account/login')
-        ->and($bar)->toContain('href="'.url('/account/register').'"')
+        ->and($bar)->toContain('href="'.url("$path/contact").'"')
         ->and(substr_count($bar, 'hreflang='))->toBe(1)
         ->and($bar)->toContain("hreflang=\"$other\"");
 })->with([
