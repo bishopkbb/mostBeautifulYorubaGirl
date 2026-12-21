@@ -27,17 +27,17 @@
     ></video>
     {{-- Only two fades touch the video: a light one at the top for the menu, and one rising from the bottom that sits behind the words and buttons. The middle of the picture stays untouched. --}}
     <div class="absolute inset-x-0 top-0 z-20 h-36 bg-linear-to-b from-scrim/60 to-transparent"></div>
-    <div data-fade="bottom" class="absolute inset-x-0 bottom-0 z-20 h-1/2 bg-linear-to-t from-scrim/70 via-scrim/35 via-60% to-transparent"></div>
+    <div data-fade="bottom" class="absolute inset-x-0 bottom-0 z-20 h-1/2 bg-linear-to-t from-scrim/75 via-scrim/45 via-60% to-transparent"></div>
 
-    <div class="relative z-30 mx-auto flex max-w-4xl flex-col items-center px-6 pb-20 text-center">
-        <h1>
-            <span class="sr-only">{{ __('ui.hero_eyebrow') }}. </span>
-            <span data-reveal class="block text-balance text-[clamp(1.75rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[1.05] tracking-tight">{{ __('ui.hero_headline') }}</span>
-            <span data-reveal class="block font-serif text-[clamp(1.5rem,3.6vw,3rem)] italic leading-tight text-gold-bright">{{ __('ui.hero_accent') }}</span>
+    <div class="relative z-30 mx-auto flex max-w-4xl flex-col items-center px-6 pb-36 text-center">
+        <h1 class="[text-shadow:0_0_3px_var(--color-scrim),0_0_10px_var(--color-scrim),0_2px_24px_var(--color-scrim)]">
+            <span data-reveal class="block text-[clamp(0.75rem,1.3vw,0.95rem)] font-bold uppercase tracking-[0.32em] text-gold-bright">{{ __('ui.hero_eyebrow') }}</span>
+            <span data-reveal class="mt-5 block text-balance text-[clamp(1.75rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[1.05] tracking-tight">{{ __('ui.hero_headline') }}</span>
+            <span data-reveal class="mt-1 block font-serif text-[clamp(1.5rem,3.6vw,3rem)] italic leading-tight text-gold-bright">{{ __('ui.hero_accent') }}</span>
         </h1>
 
     {{-- The filled look follows the pointer or the keyboard focus: Register is filled until the other button is pointed at or focused, then they swap. --}}
-    <div data-reveal class="group/cta mt-8 flex flex-wrap items-center justify-center gap-4">
+    <div data-reveal class="group/cta mt-10 flex flex-wrap items-center justify-center gap-4">
         <a href="{{ $register }}" class="{{ $button }} text-on-gold before:opacity-100 group-has-[[data-cta=second]:hover]/cta:text-on-media group-has-[[data-cta=second]:hover]/cta:before:opacity-0 group-has-[[data-cta=second]:focus-visible]/cta:text-on-media group-has-[[data-cta=second]:focus-visible]/cta:before:opacity-0 hover:brightness-110">{{ __('ui.hero_register') }}</a>
         <a href="{{ $contestants }}" data-cta="second" class="{{ $button }} text-on-media before:opacity-0 hover:text-on-gold hover:before:opacity-100 focus-visible:text-on-gold focus-visible:before:opacity-100">{{ __('ui.hero_contestants') }}</a>
     </div>
