@@ -2,15 +2,22 @@ import { gsap } from 'gsap';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const from = {
-    rise: { opacity: 0, y: 36 },
-    rule: { opacity: 1, scaleX: 0, transformOrigin: 'left center' },
-    glide: { opacity: 1, xPercent: -100 },
+/**
+ * What each data-scroll value does when its element is first mostly in view.
+ * rise: lifts into place. rule: draws across. glide and glide-right: slide in from the left or right edge by their own width,
+ * as the text blocks do on the reference page. zoom: an image that settles from a slight enlargement.
+ */
+const effects = {
+    rise: { from: { opacity: 0, y: 36 }, to: { opacity: 1, y: 0 }, duration: 0.9, ease: 'power3.out' },
+    rule: { from: { opacity: 1, scaleX: 0, transformOrigin: 'left center' }, to: { scaleX: 1 }, duration: 1.2, ease: 'power3.out' },
+    glide: { from: { opacity: 1, xPercent: -100 }, to: { xPercent: 0 }, duration: 1.2, ease: 'power3.inOut' },
+    'glide-right': { from: { opacity: 1, xPercent: 100 }, to: { xPercent: 0 }, duration: 1.2, ease: 'power3.inOut' },
+    zoom: { from: { opacity: 1, scale: 1.2 }, to: { scale: 1 }, duration: 1.8, ease: 'power2.out' },
 };
 
 /**
- * Anything marked data-scroll plays once, the first time it is mostly in view: it rises, a rule draws across, and a block of text glides in from the left edge, as on the reference page.
- * data-delay (seconds) staggers neighbours. Without motion, or without the observer, everything simply shows.
+ * Anything marked data-scroll plays once, the first time it is mostly in view. data-delay (seconds) staggers neighbours.
+ * Without motion, or without the observer, everything simply shows.
  */
 export default () => {
     const items = [...document.querySelectorAll('[data-scroll]')];
@@ -28,17 +35,10 @@ export default () => {
     const seen = new IntersectionObserver(
         (entries) => {
             entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+                const { from, to, duration, ease } = effects[target.dataset.scroll] ?? effects.rise;
+
                 seen.unobserve(target);
-                gsap.fromTo(target, from[target.dataset.scroll] ?? from.rise, {
-                    opacity: 1,
-                    y: 0,
-                    scaleX: 1,
-                    duration: target.dataset.scroll === 'rise' || !target.dataset.scroll ? 0.9 : 1.2,
-                    delay: Number(target.dataset.delay ?? 0),
-                    ease: target.dataset.scroll === 'glide' ? 'power3.inOut' : 'power3.out',
-                    xPercent: 0,
-                    clearProps: 'transform',
-                });
+                gsap.fromTo(target, from, { ...to, duration, ease, delay: Number(target.dataset.delay ?? 0), clearProps: 'transform' });
             });
         },
         { threshold: 0.25 },
