@@ -1,0 +1,103 @@
+<?php
+
+use Symfony\Component\Finder\Finder;
+
+const TOKEN_FILE = 'resources/css/tokens.css';
+
+/** @return array<string, array{light: string, dark: string}> */
+function tokens(): array
+{
+    $css = (string) file_get_contents(base_path(TOKEN_FILE));
+    preg_match_all('/--color-([a-z-]+):([^;]+);/', $css, $declarations, PREG_SET_ORDER);
+
+    $tokens = [];
+    foreach ($declarations as $declaration) {
+        preg_match_all('/#[0-9a-f]{6}/', $declaration[2], $colours);
+        $light = $colours[0][0] ?? '';
+
+        $tokens[$declaration[1]] = ['light' => $light, 'dark' => $colours[0][1] ?? $light];
+    }
+
+    return $tokens;
+}
+
+function luminance(string $hex): float
+{
+    $channels = array_map(function (string $part) {
+        $value = hexdec($part) / 255;
+
+        return $value <= 0.03928 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+    }, str_split(ltrim($hex, '#'), 2));
+
+    return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+}
+
+function contrast(string $first, string $second): float
+{
+    [$lighter, $darker] = [max(luminance($first), luminance($second)), min(luminance($first), luminance($second))];
+
+    return ($lighter + 0.05) / ($darker + 0.05);
+}
+
+it('defines every token for both themes', function () {
+    expect(tokens())->not->toBeEmpty();
+
+    foreach (tokens() as $name => $values) {
+        expect($values['light'])->toMatch('/^#[0-9a-f]{6}$/', $name)
+            ->and($values['dark'])->toMatch('/^#[0-9a-f]{6}$/', $name);
+    }
+});
+
+it('keeps text readable in both themes (4.5 to 1)', function (string $text, string $background) {
+    foreach (['light', 'dark'] as $theme) {
+        expect(contrast(tokens()[$text][$theme], tokens()[$background][$theme]))
+            ->toBeGreaterThanOrEqual(4.5, "$text on $background, $theme theme");
+    }
+})->with([
+    ['ink', 'page'], ['ink', 'header'], ['ink', 'surface'],
+    ['ink-muted', 'page'], ['ink-muted', 'surface'],
+    ['heading', 'page'], ['heading', 'surface'],
+    ['accent', 'page'], ['accent', 'surface'],
+    ['badge-ink', 'badge'],
+    ['on-gold', 'gold'], ['on-gold', 'gold-deep'],
+    ['danger', 'page'], ['danger', 'surface'],
+    ['success', 'page'], ['success', 'surface'],
+]);
+
+it('keeps outlines and focus rings visible in both themes (3 to 1)', function (string $line, string $background) {
+    foreach (['light', 'dark'] as $theme) {
+        expect(contrast(tokens()[$line][$theme], tokens()[$background][$theme]))
+            ->toBeGreaterThanOrEqual(3.0, "$line on $background, $theme theme");
+    }
+})->with([['outline', 'page'], ['focus', 'page'], ['focus', 'surface']]);
+
+it('has colour values in the token file and nowhere else', function () {
+    $finder = (new Finder)->files()->in([resource_path('css'), resource_path('views'), resource_path('js')])->notName('tokens.css');
+    $found = [];
+
+    foreach ($finder as $file) {
+        $isStyle = $file->getExtension() === 'css';
+        $pattern = $isStyle
+            ? '/(?<![&\w\/])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(/'
+            : '/(?<![&\w\/])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6})\b|\b(?:rgba?|hsla?|oklch|oklab)\(/';
+
+        if (preg_match($pattern, $file->getContents()) === 1) {
+            $found[] = $file->getRelativePathname();
+        }
+    }
+
+    expect($found)->toBe([]);
+});
+
+it('has no colour literal in Tailwind classes of the views', function () {
+    $finder = (new Finder)->files()->in(resource_path('views'))->name('*.blade.php');
+    $found = [];
+
+    foreach ($finder as $file) {
+        if (preg_match('/\b(?:bg|text|border|ring|fill|stroke|from|to|via)-(?:\[|(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|black|white)\b)/', $file->getContents()) === 1) {
+            $found[] = $file->getRelativePathname();
+        }
+    }
+
+    expect($found)->toBe([]);
+});
