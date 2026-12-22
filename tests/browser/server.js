@@ -35,7 +35,19 @@ export const launch = () => chromium.launch({ channel: 'chrome' });
 
 /** Opens a page in a fresh browser context and records anything the content policy or the page rejects. */
 export async function openPage(browser, path, options = {}) {
-    const context = await browser.newContext(options);
+    // The light theme is the first for everyone, so a test that wants the dark one has to choose it, as a visitor does:
+    // it is remembered before the page loads. `remember: null` leaves the browser as a first-time visitor's.
+    const { remember = options.colorScheme === 'dark' ? 'dark' : null, ...contextOptions } = options;
+    const context = await browser.newContext(contextOptions);
+
+    if (remember) {
+        await context.addInitScript((theme) => {
+            if (localStorage.getItem('theme') === null) {
+                localStorage.setItem('theme', theme);
+            }
+        }, remember);
+    }
+
     const page = await context.newPage();
     const problems = [];
 

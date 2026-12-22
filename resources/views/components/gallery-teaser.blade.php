@@ -1,5 +1,5 @@
 @if (count($items) > 0)
-    <section aria-labelledby="gallery-title" class="overflow-x-clip pb-24 pt-8 md:pb-36 md:pt-16">
+    <section aria-labelledby="gallery-title" class="overflow-x-clip pb-14 pt-8 md:pb-16 md:pt-16">
         <div class="px-6 text-center">
             <h2 id="gallery-title" data-scroll="focus" class="font-serif text-[clamp(2rem,4.6vw,3.75rem)] font-light leading-tight text-heading">{{ __('ui.gallery_title') }}</h2>
             <p data-scroll data-delay="0.15" class="mx-auto mt-5 max-w-xl text-balance text-[1.0625rem] leading-relaxed text-ink-muted">{{ __('ui.gallery_lead') }}</p>

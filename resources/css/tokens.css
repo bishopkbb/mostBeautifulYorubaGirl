@@ -1,13 +1,16 @@
 /*
  * Every colour of the site lives here and nowhere else. Each token is written once as
  * light-dark(light theme, dark theme), so a theme is a value, not a second stylesheet.
+ * The light theme is the first one everybody sees, whatever their device prefers (owner's decision, 22 December 2026).
+ * The dark theme applies only when the visitor has chosen it with the switch, and the choice is remembered.
  *
  * PROVISIONAL: sampled from the two hero designs in MBYG/reference (brown, cream and gold).
  * The designers' token export (DEP-01) replaces these values in this file only.
  */
 
+
 :root {
-    color-scheme: light dark;
+    color-scheme: light;
 }
 
 :root[data-theme='light'] {

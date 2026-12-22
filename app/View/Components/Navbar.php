@@ -15,7 +15,7 @@ use Illuminate\View\View;
 final class Navbar extends Component
 {
     /** Each language is named in itself, as the visible text of the link that switches to it. */
-    private const LANGUAGE_NAMES = ['en' => 'English', 'yo' => 'Yorùbá'];
+    public const LANGUAGE_NAMES = ['en' => 'English', 'yo' => 'Yorùbá'];
 
     public function __construct(public bool $overlay = false) {}
 

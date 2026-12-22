@@ -1,28 +1,19 @@
 const KEY = 'theme';
-const deviceDark = window.matchMedia('(prefers-color-scheme: dark)');
-
 const remembered = () => {
     try {
         const value = localStorage.getItem(KEY);
 
         return value === 'light' || value === 'dark' ? value : null;
     } catch {
-        return null; // storage can be blocked: the device default still applies
+        return null; // storage can be blocked: the light theme still applies
     }
 };
-
-const device = () => (deviceDark.matches ? 'dark' : 'light');
 
 export default () => ({
     theme: 'light',
 
     init() {
-        this.theme = remembered() ?? device();
-        deviceDark.addEventListener('change', () => {
-            if (remembered() === null) {
-                this.theme = device();
-            }
-        });
+        this.theme = remembered() ?? 'light';
     },
 
     get isDark() {

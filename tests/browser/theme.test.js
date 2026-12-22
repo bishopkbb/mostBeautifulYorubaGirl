@@ -7,7 +7,7 @@ const LIGHT_PAGE = 'rgb(255, 253, 208)';
 
 const background = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const themeAttribute = (page) => page.evaluate(() => document.documentElement.dataset.theme ?? null);
-const switchButton = (page) => page.locator('button[data-to-dark]:visible');
+const switchButton = (page) => page.locator('header button[data-to-dark]:visible');
 
 describe('theme', () => {
     let stop;
@@ -23,14 +23,26 @@ describe('theme', () => {
         stop?.();
     });
 
-    it('follows the device and sets no theme of its own at first', async () => {
-        for (const [colorScheme, expected] of [['dark', DARK_PAGE], ['light', LIGHT_PAGE]]) {
-            const { page, context } = await openPage(browser, '/en', { colorScheme });
+    it('starts light for everyone, whatever the device prefers, and sets no theme of its own at first', async () => {
+        for (const colorScheme of ['dark', 'light']) {
+            const { page, context } = await openPage(browser, '/en', { colorScheme, remember: null });
 
             assert.equal(await themeAttribute(page), null, `${colorScheme} device`);
-            assert.equal(await background(page), expected, `${colorScheme} device`);
+            assert.equal(await background(page), LIGHT_PAGE, `${colorScheme} device`);
+            assert.equal(await switchButton(page).getAttribute('aria-label'), 'Switch to the dark theme', `${colorScheme} device`);
             await context.close();
         }
+    });
+
+    it('lets a first-time visitor on a dark device choose the dark theme, and remembers it', async () => {
+        const { page, context } = await openPage(browser, '/en', { colorScheme: 'dark', remember: null });
+
+        await switchButton(page).click();
+        assert.equal(await background(page), DARK_PAGE);
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        assert.equal(await themeAttribute(page), 'dark');
+        assert.equal(await background(page), DARK_PAGE);
+        await context.close();
     });
 
     it('switches to the other theme and back, with a label that says what a click does', async () => {

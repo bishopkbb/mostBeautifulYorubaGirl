@@ -28,7 +28,7 @@ describe('convener section', () => {
 
         await page.locator('#convener-title').scrollIntoViewIfNeeded();
         await page.waitForTimeout(1500);
-        await page.getByRole('link', { name: 'Our Story' }).scrollIntoViewIfNeeded();
+        await page.getByRole('main').getByRole('link', { name: 'Our Story' }).scrollIntoViewIfNeeded();
         await page.waitForFunction(() => [...document.querySelector('#convener-title').closest('section').querySelectorAll('[data-scroll]')].every((element) => getComputedStyle(element).opacity === '1'), null, { timeout: 6000 });
         assert.equal(await page.locator('section img[src*="convener"]').evaluate((image) => image.complete && image.naturalWidth > 0), true, 'the portrait did not load');
         assert.deepEqual(problems, []);

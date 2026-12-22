@@ -10,7 +10,6 @@
 </head>
 <body class="bg-page text-ink">
     <x-navbar overlay />
-    {{-- The sections after the hero come in the next steps. The empty block lets the bar turn solid as the page scrolls. --}}
     <main>
         <x-hero />
         <x-welcome />
@@ -23,7 +22,7 @@
         <x-testimonials />
         <x-sponsors />
         <x-gallery-teaser />
-        <section class="min-h-screen p-6"></section>
     </main>
+    <x-footer />
 </body>
 </html>
