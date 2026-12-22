@@ -1,12 +1,3 @@
-@php
-    // Placeholders until the contestant tables exist (F6): the number is the state code and a running number, as the real ones will be. No vote counts, ever (D-11).
-    $cards = [
-        ['code' => 'LAG-01', 'image' => 'contestant-lag', 'state' => __('ui.state_lag')],
-        ['code' => 'OYO-01', 'image' => 'contestant-oyo', 'state' => __('ui.state_oyo')],
-        ['code' => 'OSU-01', 'image' => 'contestant-osu', 'state' => __('ui.state_osu')],
-        ['code' => 'EKI-01', 'image' => 'contestant-eki', 'state' => __('ui.state_eki')],
-    ];
-@endphp
 <section aria-labelledby="contestants-title" class="overflow-x-clip px-6 pb-24 pt-8 md:pb-36 md:pt-16">
     <div class="mx-auto max-w-6xl">
         <h2 id="contestants-title" data-scroll="focus" class="text-center font-serif text-[clamp(2rem,4.6vw,3.75rem)] font-light leading-tight text-heading">{{ __('ui.contestants_title') }}</h2>
@@ -20,12 +11,12 @@
                             src="{{ asset('images/'.$card['image'].'.webp') }}"
                             srcset="{{ asset('images/'.$card['image'].'-sm.webp') }} 300w, {{ asset('images/'.$card['image'].'.webp') }} 600w"
                             sizes="(min-width: 768px) 22vw, 46vw"
-                            alt="{{ __('ui.contestants_alt', ['state' => $card['state']]) }}"
+                            alt="{{ $card['alt'] }}"
                             width="600" height="800" loading="lazy"
                             class="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 group-focus-visible:scale-105">
                         <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-scrim/90 via-scrim/75 to-transparent px-4 pb-4 pt-14 text-on-media">
                             <span class="block text-[0.7rem] font-bold uppercase tracking-[0.22em] text-gold-bright">{{ $card['code'] }}</span>
-                            <span class="mt-1 block font-serif text-2xl italic">{{ $card['state'] }}</span>
+                            <span class="mt-1 block font-serif text-2xl italic">{{ $card['state_name'] }}</span>
                         </span>
                     </a>
                 </li>

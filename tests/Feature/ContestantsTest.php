@@ -13,7 +13,7 @@ it('shows four cards with a number and a state, and the states in Yoruba on the 
     $english = (string) get('/en')->getContent();
     $yoruba = (string) get('/yo')->getContent();
 
-    foreach (['LAG-01', 'OYO-01', 'OSU-01', 'EKI-01'] as $number) {
+    foreach (['MBYG-2027-001', 'MBYG-2027-002', 'MBYG-2027-003', 'MBYG-2027-004'] as $number) {
         expect($english)->toContain($number)->and($yoruba)->toContain($number);
     }
     expect($english)->toContain('alt="Miss Lagos in a Yoruba outfit and her state sash"')

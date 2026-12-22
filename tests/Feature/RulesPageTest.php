@@ -6,10 +6,10 @@ it('states the rules the organisers have decided, in English and in Yoruba', fun
     $english = strip_tags((string) get('/en/rules')->getContent());
     $yoruba = strip_tags((string) get('/yo/rules')->getContent());
 
-    foreach (['Yoruba-speaking states of Nigeria', '18 or over', 'LAG-01 and LAG-02', 'Votes are final', 'no live count and no leaderboard', 'refunded only if the event is cancelled', 'deleted 90 days after', 'within 7 days'] as $rule) {
+    foreach (['Yoruba-speaking states of Nigeria', '18 or over', 'MBYG-2027-001', 'Votes are final', 'no live count and no leaderboard', 'refunded only if the event is cancelled', 'deleted 90 days after', 'within 7 days'] as $rule) {
         expect($english)->toContain($rule);
     }
-    foreach (['ìpínlẹ̀ tí wọ́n ń sọ Yorùbá', '18', 'LAG-01', 'Ìbò jẹ́ ìkẹyìn', 'ọjọ́ 90', 'ọjọ́ 7'] as $rule) {
+    foreach (['ìpínlẹ̀ tí wọ́n ń sọ Yorùbá', '18', 'MBYG-2027-001', 'Ìbò jẹ́ ìkẹyìn', 'ọjọ́ 90', 'ọjọ́ 7'] as $rule) {
         expect($yoruba)->toContain($rule);
     }
 });

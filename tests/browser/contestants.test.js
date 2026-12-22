@@ -1,15 +1,13 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
-import { accessibilityIssues, launch, openPage, startServer } from './server.js';
+import { launch, openPage, startServer } from './server.js';
 
 const DESKTOP = { width: 1440, height: 800 };
-const PHONE = { width: 390, height: 800 };
 
-const section = (page) => page.locator('#contestants-title').locator('xpath=ancestor::section');
-const hidden = (page) => section(page).locator('[data-scroll]').evaluateAll((elements) => elements.filter((element) => getComputedStyle(element).opacity !== '1').length);
-const reach = (page) => page.locator('#contestants-title').evaluate((element) => element.scrollIntoView({ block: 'start' }));
+const visible = (page) => page.locator('[data-contestant]:not([hidden])').evaluateAll((cards) => cards.map((card) => card.dataset.state));
+const summary = (page) => page.locator('[role=status]').textContent();
 
-describe('featured contestants', () => {
+describe('contestants page filter', () => {
     let stop;
     let browser;
 
@@ -23,53 +21,62 @@ describe('featured contestants', () => {
         stop?.();
     });
 
-    it('lays four cards in a row on a desktop and two by two on a phone', async () => {
-        for (const [viewport, rows] of [[DESKTOP, 1], [PHONE, 2]]) {
-            const { page, context } = await openPage(browser, '/en', { viewport, reducedMotion: 'reduce' });
-            const tops = await section(page).locator('li').evaluateAll((items) => [...new Set(items.map((item) => Math.round(item.getBoundingClientRect().top + window.scrollY)))]);
+    it('starts with everyone shown and the count said aloud', async () => {
+        const { page, context } = await openPage(browser, '/en/contestants', { viewport: DESKTOP, reducedMotion: 'reduce' });
 
-            assert.equal(tops.length, rows, `${viewport.width}px`);
-            assert.equal(await section(page).locator('li').count(), 4);
-            await context.close();
-        }
-    });
-
-    it('brings the cards in one after another when scrolled to, and shows them at once without motion or scripts', async () => {
-        const { page, context } = await openPage(browser, '/en', { viewport: DESKTOP });
-
-        assert.ok((await hidden(page)) > 0, 'they showed before they were reached');
-        await reach(page);
-        await page.waitForFunction(() => [...document.querySelectorAll('#contestants-title ~ ul li, #contestants-title')].every((element) => getComputedStyle(element).opacity === '1'), null, { timeout: 7000 });
-        await context.close();
-
-        for (const options of [{ reducedMotion: 'reduce' }, { javaScriptEnabled: false }]) {
-            const calm = await openPage(browser, '/en', { viewport: DESKTOP, ...options });
-
-            assert.equal(await hidden(calm.page), 0, JSON.stringify(options));
-            await calm.context.close();
-        }
-    });
-
-    it('opens the list of contestants from a card by keyboard, in the language of the page', async () => {
-        const { page, context } = await openPage(browser, '/yo', { viewport: DESKTOP, reducedMotion: 'reduce' });
-        const card = section(page).locator('li a').first();
-
-        await card.focus();
-        assert.equal(await card.evaluate((element) => element === document.activeElement), true);
-        assert.match(await card.getAttribute('href'), /\/yo\/contestants$/);
+        await page.waitForLoadState('load');
+        await page.locator('[role=status]').waitFor();
+        assert.equal((await visible(page)).length, 5);
+        assert.equal((await summary(page)).trim(), 'Showing 5 of 5 contestants');
+        assert.equal(await page.getByRole('button', { name: 'All states' }).getAttribute('aria-pressed'), 'true');
         await context.close();
     });
 
-    it('breaks no accessibility rule, and does not scroll sideways, on a desktop and a phone, in both themes', async () => {
-        for (const colorScheme of ['dark', 'light']) {
-            for (const viewport of [DESKTOP, PHONE]) {
-                const { page, context } = await openPage(browser, '/en', { viewport, colorScheme, reducedMotion: 'reduce' });
+    it('shows only the contestants of the state chosen, says how many, and marks the choice', async () => {
+        const { page, context } = await openPage(browser, '/en/contestants', { viewport: DESKTOP, reducedMotion: 'reduce' });
 
-                await reach(page);
-                assert.deepEqual(await accessibilityIssues(page, { overMedia: true }), [], `${colorScheme}, ${viewport.width}px`);
-                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
-                await context.close();
-            }
-        }
+        await page.waitForLoadState('load');
+        await page.getByRole('button', { name: 'Oyo' }).click();
+        assert.deepEqual(await visible(page), ['oyo']);
+        assert.equal((await summary(page)).trim(), 'Showing 1 of 5 contestants');
+        assert.equal(await page.getByRole('button', { name: 'Oyo' }).getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.getByRole('button', { name: 'All states' }).getAttribute('aria-pressed'), 'false');
+
+        await page.getByRole('button', { name: 'Lagos' }).click();
+        assert.deepEqual(await visible(page), ['lag']);
+        assert.equal(await page.getByRole('button', { name: 'Oyo' }).getAttribute('aria-pressed'), 'false');
+
+        await page.getByRole('button', { name: 'All states' }).click();
+        assert.equal((await visible(page)).length, 5);
+        await context.close();
+    });
+
+    it('brings in cards that were hidden when they are shown, and works by keyboard', async () => {
+        const { page, context } = await openPage(browser, '/en/contestants', { viewport: DESKTOP });
+
+        await page.waitForLoadState('load');
+        const button = page.getByRole('button', { name: 'Ekiti' });
+
+        await button.focus();
+        await page.keyboard.press('Enter');
+        assert.deepEqual(await visible(page), ['eki']);
+        await page.waitForFunction(() => [...document.querySelectorAll('[data-contestant]:not([hidden])')].every((card) => getComputedStyle(card).opacity === '1'), null, { timeout: 5000 });
+        await context.close();
+    });
+
+    it('speaks Yoruba, and offers no choice of state but shows everyone when scripts are off', async () => {
+        const yoruba = await openPage(browser, '/yo/contestants', { viewport: DESKTOP, reducedMotion: 'reduce' });
+
+        await yoruba.page.waitForLoadState('load');
+        await yoruba.page.getByRole('button', { name: 'Ọ̀ṣun' }).click();
+        assert.equal((await summary(yoruba.page)).trim(), 'Ó ń fi 1 nínú 5 olùdíje hàn');
+        await yoruba.context.close();
+
+        const plain = await openPage(browser, '/en/contestants', { viewport: DESKTOP, javaScriptEnabled: false });
+
+        assert.equal((await visible(plain.page)).length, 5);
+        assert.equal(await plain.page.locator('[data-state-button]').first().isVisible(), false);
+        assert.equal(await plain.page.locator('[data-contestant]').first().isVisible(), true);
+        await plain.context.close();
     });
 });

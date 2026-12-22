@@ -118,6 +118,23 @@ return [
             'winner' => null,
         ],
     ],
+    /*
+     * The contestants on the Contestants page, and the first four on the home page. Each has her running number in the order
+     * of approval (the number people read is made from it by `App\Contestants\EntryNumber`: MBYG, the year below and the
+     * running number, for example MBYG-2027-001, D-79), the state (`lag`, `oyo`, `osu`, `eki` or `kwa`) and a picture in
+     * `public/images` (a 600 and a 300 wide copy ending in `-sm`). `sample` marks a placeholder: these are real contestants of
+     * the 2026 finale with INVENTED numbers and no names, shown until registration for the current edition has closed and its
+     * profiles are approved with the contestants' consent (D-27). The real list comes from the entries table (F6), with the
+     * year of each contestant's own edition.
+     */
+    'contestants_year' => 2027,
+    'contestants' => [
+        ['sequence' => 1, 'state' => 'lag', 'image' => 'contestant-lag', 'sample' => true],
+        ['sequence' => 2, 'state' => 'oyo', 'image' => 'contestant-oyo', 'sample' => true],
+        ['sequence' => 3, 'state' => 'osu', 'image' => 'contestant-osu', 'sample' => true],
+        ['sequence' => 4, 'state' => 'eki', 'image' => 'contestant-eki', 'sample' => true],
+        ['sequence' => 5, 'state' => 'kwa', 'image' => 'contestant-kwa', 'sample' => true],
+    ],
     'social' => [
         'instagram' => 'https://www.instagram.com/mostbeautifulyorubagirl/',
         'facebook' => 'https://www.facebook.com/officialmbygpageant',

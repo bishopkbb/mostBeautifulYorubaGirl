@@ -13,6 +13,7 @@ function innerPages(): array
         'Our Story' => ['about', 'Our Story', 'Ìtàn Wa'],
         'The Rules' => ['rules', 'The Rules', 'Àwọn Òfin'],
         'Past Editions' => ['archive', 'Past Editions', 'Àwọn Ìdíje Àtẹ̀yìnwá'],
+        'Contestants' => ['contestants', 'The contestants', 'Àwọn olùdíje'],
     ];
 }
 

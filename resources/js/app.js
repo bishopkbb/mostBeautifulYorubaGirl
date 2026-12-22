@@ -1,5 +1,6 @@
 import Alpine from '@alpinejs/csp';
 import carousel from './carousel';
+import contestants from './contestants';
 import countdown from './countdown';
 import dropdown from './dropdown';
 import header from './header';
@@ -22,6 +23,7 @@ Alpine.data('carousel', carousel);
 Alpine.data('marquee', marquee);
 Alpine.data('rail', rail);
 Alpine.data('toc', toc);
+Alpine.data('contestantFilter', contestants);
 Alpine.start();
 scroll();
 parallax();
