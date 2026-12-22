@@ -75,6 +75,22 @@ return [
         ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
         ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
     ],
+    /*
+     * The row of photographs and videos on the home page, a taste of the Gallery page. A photograph has a `file` (the name
+     * without extension in `public/images/gallery`, a 640 wide and a 320 wide copy ending in `-sm`), its `year` and a
+     * description in both languages. An entry with a `url` is a video: it shows a still and opens the address in a new tab.
+     */
+    'gallery' => [
+        ['file' => 'g1', 'year' => 2026, 'alt' => ['en' => 'The crowned queen smiling on stage, a hand raised to her crown', 'yo' => 'Ayaba tí a dé ládé tí ó ń rẹ́rìn-ín lórí ìpele, tí ó gbé ọwọ́ sókè sí adé rẹ̀']],
+        ['file' => 'g2', 'year' => 2025, 'alt' => ['en' => 'The 2025 queen seated in her crown, sash and beaded necklace, holding a sceptre', 'yo' => 'Ayaba 2025 tí ó jókòó nínú adé, ọ̀já àti ìlẹ̀kẹ̀ rẹ̀, tí ó di ọ̀pá àṣẹ mú']],
+        ['file' => 'g3', 'year' => 2026, 'alt' => ['en' => 'A contestant in a white veil with a microphone, her sash reading Miss Osun', 'yo' => 'Olùdíje kan nínú ìbòjú funfun pẹ̀lú gbohùngbohùn, ọ̀já rẹ̀ kà Miss Osun']],
+        ['file' => 'video', 'url' => 'https://www.instagram.com/reel/Dg-xBTlCjwe/', 'alt' => ['en' => 'Highlights of the grand finale: the queen crowned with every contestant beside her', 'yo' => 'Àkópọ̀ ayẹyẹ ìkẹyìn ńlá: ayaba tí a dé ládé pẹ̀lú gbogbo àwọn olùdíje lẹ́gbẹ̀ẹ́ rẹ̀']],
+        ['file' => 'g4', 'year' => 2025, 'alt' => ['en' => 'A performer raising a flaming torch in a traditional ceremony on stage', 'yo' => 'Òṣèré kan tí ó gbé ògùṣọ̀ iná sókè nínú ayẹyẹ àṣà lórí ìpele']],
+        ['file' => 'g5', 'year' => 2026, 'alt' => ['en' => 'A performer kneeling in a spotlight, pointing into the crowd', 'yo' => 'Òṣèré kan tí ó kúnlẹ̀ nínú ìmọ́lẹ̀, tí ó ń tọ́ka sí àwùjọ']],
+        ['file' => 'g6', 'year' => 2025, 'alt' => ['en' => 'A contestant in a wide patterned headdress and a matching dress', 'yo' => 'Olùdíje kan nínú ọ̀ṣọ́ orí gbígbòòrò àti aṣọ tó bá a mu']],
+        ['file' => 'g7', 'year' => 2026, 'alt' => ['en' => 'A contestant in a bright print dress with a Miss Tourism sash', 'yo' => 'Olùdíje kan nínú aṣọ aláwọ̀ mèremère pẹ̀lú ọ̀já Miss Tourism']],
+        ['file' => 'g8', 'year' => 2025, 'alt' => ['en' => 'A performer in white robes standing behind a contestant in a Miss sash', 'yo' => 'Òṣèré kan nínú aṣọ funfun tí ó dúró lẹ́yìn olùdíje kan tí ó wọ ọ̀já Miss']],
+    ],
     'social' => [
         'instagram' => 'https://www.instagram.com/mostbeautifulyorubagirl/',
         'facebook' => 'https://www.facebook.com/officialmbygpageant',

@@ -8,6 +8,7 @@ import marquee from './marquee';
 import menu from './menu';
 import parallax from './parallax';
 import scroll from './scroll';
+import rail from './rail';
 import theme from './theme';
 
 Alpine.data('themeSwitch', theme);
@@ -18,6 +19,7 @@ Alpine.data('heroVideo', hero);
 Alpine.data('countdown', countdown);
 Alpine.data('carousel', carousel);
 Alpine.data('marquee', marquee);
+Alpine.data('rail', rail);
 Alpine.start();
 scroll();
 parallax();

@@ -84,7 +84,8 @@ it('links to each language, marks the one in use, and sends visitors to sign in 
 
 it('puts the contact details and every social link in the phone panel, opening in a new tab', function () {
     config(['site.contact.email' => 'hello@pageant.test', 'site.contact.phone' => '+234 801 234 5678']);
-    $html = (string) get('/en')->assertOk()->getContent();
+    // Only the header and its phone panel: the page below has other links that open in a new tab.
+    $html = explode('</dialog>', (string) get('/en')->assertOk()->getContent())[0];
 
     expect($html)->toContain('href="mailto:hello@pageant.test"')->toContain('href="tel:+2348012345678"')
         ->toContain('href="https://www.instagram.com/mostbeautifulyorubagirl/"')

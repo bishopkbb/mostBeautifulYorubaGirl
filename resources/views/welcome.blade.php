@@ -22,6 +22,7 @@
         <x-events />
         <x-testimonials />
         <x-sponsors />
+        <x-gallery-teaser />
         <section class="min-h-screen p-6"></section>
     </main>
 </body>
