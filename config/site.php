@@ -91,6 +91,33 @@ return [
         ['file' => 'g7', 'year' => 2026, 'alt' => ['en' => 'A contestant in a bright print dress with a Miss Tourism sash', 'yo' => 'Olùdíje kan nínú aṣọ aláwọ̀ mèremère pẹ̀lú ọ̀já Miss Tourism']],
         ['file' => 'g8', 'year' => 2025, 'alt' => ['en' => 'A performer in white robes standing behind a contestant in a Miss sash', 'yo' => 'Òṣèré kan nínú aṣọ funfun tí ó dúró lẹ́yìn olùdíje kan tí ó wọ ọ̀já Miss']],
     ],
+    /*
+     * The past editions on the Past Editions page, newest first. `image` is a picture in `public/images` (a 1000 and a 500
+     * wide copy ending in `-sm`), `strip` names four photographs of the gallery list above, and `winner` is null until the
+     * winner has agreed in writing to be named (D-43), then `['name' => '...', 'consent' => true]`: a name without consent is
+     * never shown. Editions one to four are not here yet: the organisers have to supply them with the photograph rights (D-28).
+     * `archive_pending` lists the edition numbers that show as a placeholder card until then. Move a number out of it, and its
+     * entry into `archive`, when its album arrives.
+     */
+    'archive_pending' => [1, 2, 3, 4],
+    'archive' => [
+        [
+            'year' => 2026,
+            'edition' => 6,
+            'image' => 'part-finale',
+            'alt' => ['en' => 'The 2026 queen with the first and second runners-up on the night of the finale', 'yo' => 'Ayaba 2026 pẹ̀lú àwọn tó tẹ̀lé e àkọ́kọ́ àti ìkejì ní òru ayẹyẹ ìkẹyìn'],
+            'strip' => ['g1', 'g3', 'g5', 'g7'],
+            'winner' => null,
+        ],
+        [
+            'year' => 2025,
+            'edition' => 5,
+            'image' => 'archive-2025',
+            'alt' => ['en' => 'The 2025 queen, seated with her crown and sceptre, between the first and second runners-up', 'yo' => 'Ayaba 2025, tí ó jókòó pẹ̀lú adé àti ọ̀pá àṣẹ rẹ̀, láàárín àwọn tó tẹ̀lé e àkọ́kọ́ àti ìkejì'],
+            'strip' => ['g2', 'g4', 'g6', 'g8'],
+            'winner' => null,
+        ],
+    ],
     'social' => [
         'instagram' => 'https://www.instagram.com/mostbeautifulyorubagirl/',
         'facebook' => 'https://www.facebook.com/officialmbygpageant',

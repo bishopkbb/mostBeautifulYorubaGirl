@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\EditionController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\PageController;
@@ -18,6 +19,7 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
         Route::get('/', PageController::class)->defaults('view', 'welcome')->name('home');
         Route::get('/about', PageController::class)->defaults('view', 'about')->name('about');
         Route::get('/rules', PageController::class)->defaults('view', 'rules')->name('rules');
+        Route::get('/archive', ArchiveController::class)->name('archive');
     });
 });
 
