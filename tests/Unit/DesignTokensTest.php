@@ -168,3 +168,20 @@ it('keeps the caption on each contestant card readable over a white photograph',
         ->and(contrast(tokens()['on-media']['dark'], $behind))->toBeGreaterThanOrEqual(4.5)
         ->and(contrast(tokens()['gold-bright']['dark'], $behind))->toBeGreaterThanOrEqual(4.5);
 });
+
+it('keeps the words on the picture of an inner page header readable over the brightest possible photograph', function () {
+    $header = (string) file_get_contents(resource_path('views/components/page-hero.blade.php'));
+    preg_match('/via-scrim\/(\d+)/', $header, $backing);
+    $strength = ((int) ($backing[1] ?? 0)) / 100;
+    $scrim = tokens()['scrim']['dark'];
+
+    // The words sit in the lower half, where the gradient is at least as strong as this middle value.
+    $behind = '#'.implode('', array_map(
+        fn (int $channel) => str_pad(dechex((int) round(255 * (1 - $strength) + hexdec(substr($scrim, 1 + $channel * 2, 2)) * $strength)), 2, '0', STR_PAD_LEFT),
+        [0, 1, 2],
+    ));
+
+    expect($strength)->toBeGreaterThan(0);
+    expect(contrast(tokens()['on-media']['dark'], $behind))->toBeGreaterThanOrEqual(4.5);
+    expect(contrast(tokens()['gold-bright']['dark'], $behind))->toBeGreaterThanOrEqual(3.0);
+});

@@ -19,3 +19,8 @@ it('shows her portrait in two sizes, described, with its dimensions so the page 
     expect(file_exists(public_path('images/convener.webp')))->toBeTrue()
         ->and(file_exists(public_path('images/convener-sm.webp')))->toBeTrue();
 });
+
+it('says she is also known as the Queen Mother, in both languages', function () {
+    get('/en')->assertSee('Also known as the Queen Mother');
+    get('/yo')->assertSee('Tí a tún ń pè ní Queen Mother');
+});

@@ -1,4 +1,4 @@
-<section aria-labelledby="convener-title" class="grid overflow-x-clip md:grid-cols-2">
+<section id="convener" aria-labelledby="convener-title" class="grid overflow-x-clip md:grid-cols-2">
     <div class="order-2 px-6 py-16 md:order-1 md:px-12 md:py-28 lg:px-20">
         <div class="mx-auto max-w-md">
             <h2 id="convener-title" data-scroll class="text-center font-serif text-[clamp(1.5rem,2.6vw,2.25rem)] font-light uppercase tracking-wide text-heading">
@@ -14,6 +14,7 @@
                 <p>
                     {{ __('ui.convener_regards') }}<br>
                     <span class="font-serif text-xl italic text-accent">{{ __('ui.convener_name') }}</span><br>
+                    <span class="text-[0.8rem] text-ink-muted">{{ __('ui.convener_alias') }}</span><br>
                     <span class="text-[0.8rem] italic text-ink-muted">{{ __('ui.convener_title') }}</span>
                 </p>
             </div>
