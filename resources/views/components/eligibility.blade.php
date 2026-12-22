@@ -1,6 +1,6 @@
 <section aria-labelledby="eligibility-title" class="overflow-x-clip px-6 pb-24 pt-8 text-center md:pb-36 md:pt-16">
     <div class="mx-auto max-w-3xl">
-        <h2 id="eligibility-title" data-scroll class="font-serif text-[clamp(2rem,4.6vw,3.75rem)] font-light leading-tight text-heading">{{ __('ui.eligibility_title') }}</h2>
+        <h2 id="eligibility-title" data-scroll="focus" class="font-serif text-[clamp(2rem,4.6vw,3.75rem)] font-light leading-tight text-heading">{{ __('ui.eligibility_title') }}</h2>
         <div data-scroll="rule" data-delay="0.15" class="mx-auto mt-8 h-px w-24 bg-gold"></div>
 
         <p data-scroll="glide" data-delay="0.2" class="mx-auto mt-10 max-w-2xl text-balance font-serif text-[clamp(1.2rem,2.2vw,1.65rem)] font-light leading-snug text-ink">{{ __('ui.eligibility_lead') }}</p>

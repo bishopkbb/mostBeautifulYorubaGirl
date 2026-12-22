@@ -2,11 +2,11 @@
 
 use function Pest\Laravel\get;
 
-it('says who can take part in the language of the page, and sends the reader to the rules', function (string $path, string $title, string $link, string $rules) {
-    get($path)->assertSee($title)->assertSee($link)->assertSee('href="'.url($rules).'"', false)->assertSee('id="eligibility-title"', false);
+it('says who can take part in the language of the page, and sends the reader to the rules', function (string $path, string $title, string $link, string $rules, string $state) {
+    get($path)->assertSee($title)->assertSee($state)->assertSee($link)->assertSee('href="'.url($rules).'"', false)->assertSee('id="eligibility-title"', false);
 })->with([
-    'English' => ['/en', 'Who Can Take Part', 'Read the rules', '/en/rules'],
-    'Yoruba' => ['/yo', 'Ẹni Tó Lè Kópa', 'Ka ìlànà ìdíje', '/yo/rules'],
+    'English' => ['/en', 'Who Can Take Part', 'Read the rules', '/en/rules', 'Yoruba-speaking states of Nigeria'],
+    'Yoruba' => ['/yo', 'Ẹni Tó Lè Kópa', 'Ka ìlànà ìdíje', '/yo/rules', 'ìpínlẹ̀ tí wọ́n ń sọ Yorùbá ní Nàìjíríà'],
 ]);
 
 it('sets no age, date or fee that the owner has not confirmed', function () {

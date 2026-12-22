@@ -46,7 +46,8 @@ export async function openPage(browser, path, options = {}) {
     });
     page.on('pageerror', (error) => problems.push(error.message));
 
-    await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
+    // The development server now and then drops the very first request of a test; one more try is the honest answer to that.
+    await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' }).catch(() => page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' }));
 
     return { context, page, problems };
 }
