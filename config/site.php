@@ -60,6 +60,21 @@ return [
             'placeholder' => true,
         ],
     ],
+    /*
+     * The sponsors and partners in the strip on the home page. A real entry is `['name' => 'Name', 'logo' => 'images/sponsors/name.webp', 'url' => 'https://...', 'placeholder' => false]`,
+     * with the logo file in `public/images/sponsors` and the written permission of the sponsor to show it. The eight
+     * `placeholder` entries stand in until then and show as empty "Sponsor logo" slots, never as a made-up brand.
+     */
+    'sponsors' => [
+        ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
+        ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
+        ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
+        ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
+        ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
+        ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
+        ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
+        ['name' => null, 'logo' => null, 'url' => null, 'placeholder' => true],
+    ],
     'social' => [
         'instagram' => 'https://www.instagram.com/mostbeautifulyorubagirl/',
         'facebook' => 'https://www.facebook.com/officialmbygpageant',

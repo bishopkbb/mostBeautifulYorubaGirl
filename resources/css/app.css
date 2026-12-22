@@ -41,6 +41,38 @@ body:has(dialog[open]) {
     }
 }
 
+/* The sponsors strip: two identical rows side by side slide left by half their width, so it loops without a jump. It stops when pointed at, when something inside it has focus, or when the visitor pauses it. For a visitor who prefers less motion it is a still, wrapped row. */
+.marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+}
+
+.marquee:hover,
+.marquee:focus-within,
+[data-paused='true'] .marquee {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: none;
+    }
+
+    .marquee [data-copy] {
+        display: none;
+    }
+}
+
 [x-cloak] {
     display: none !important;
 }

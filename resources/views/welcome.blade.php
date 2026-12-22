@@ -21,6 +21,7 @@
         <x-contestants />
         <x-events />
         <x-testimonials />
+        <x-sponsors />
         <section class="min-h-screen p-6"></section>
     </main>
 </body>
