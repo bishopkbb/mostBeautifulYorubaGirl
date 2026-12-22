@@ -10,6 +10,7 @@ import parallax from './parallax';
 import scroll from './scroll';
 import rail from './rail';
 import theme from './theme';
+import toc from './toc';
 
 Alpine.data('themeSwitch', theme);
 Alpine.data('mobileMenu', menu);
@@ -20,6 +21,7 @@ Alpine.data('countdown', countdown);
 Alpine.data('carousel', carousel);
 Alpine.data('marquee', marquee);
 Alpine.data('rail', rail);
+Alpine.data('toc', toc);
 Alpine.start();
 scroll();
 parallax();

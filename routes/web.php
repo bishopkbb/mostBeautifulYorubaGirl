@@ -17,6 +17,7 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
     Route::prefix('{locale}')->where(['locale' => collect(config()->array('app.locales'))->join('|')])->group(function () {
         Route::get('/', PageController::class)->defaults('view', 'welcome')->name('home');
         Route::get('/about', PageController::class)->defaults('view', 'about')->name('about');
+        Route::get('/rules', PageController::class)->defaults('view', 'rules')->name('rules');
     });
 });
 

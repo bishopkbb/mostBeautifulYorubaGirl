@@ -11,6 +11,7 @@ function innerPages(): array
 {
     return [
         'Our Story' => ['about', 'Our Story', 'Ìtàn Wa'],
+        'The Rules' => ['rules', 'The Rules', 'Àwọn Òfin'],
     ];
 }
 
