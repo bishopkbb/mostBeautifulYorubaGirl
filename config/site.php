@@ -129,8 +129,8 @@ return [
             'video' => null,
             'placings' => [
                 'consent' => true,
-                'queen' => ['name' => 'Aramide DaSilva', 'title' => ''],
-                'first' => ['name' => 'Ololade Eniola Oduola', 'title' => ''],
+                'queen' => ['name' => 'Aramide DaSilva', 'title' => 'Miss Eko'],
+                'first' => ['name' => 'Ololade Eniola Oduola', 'title' => 'Miss Oyo'],
                 'second' => ['name' => 'Itunu Temilade Owoyomi', 'title' => ''],
                 'others' => [
                     ['name' => 'Glory Johnson', 'title' => 'Miss Culture'],

@@ -61,6 +61,9 @@ it('names the queen and both runners-up of 2025, and the four other titles of th
         expect($html)->toContain($word);
     }
     expect($html)->not->toContain('Miss Ikorodu');
+    // The states they represented, as the 2026 finale shows them: the queen Miss Eko (Lagos), the first runner-up Miss Oyo.
+    expect(strpos($html, 'Aramide DaSilva'))->toBeLessThan((int) strpos($html, 'Miss Eko', (int) strpos($html, 'Aramide DaSilva')));
+    expect(strpos($html, 'Ololade Eniola Oduola'))->toBeLessThan((int) strpos($html, 'Miss Oyo', (int) strpos($html, 'Ololade Eniola Oduola')));
     foreach (['Miss Culture' => 'Glory Johnson', 'Miss Tourism' => 'Omonike Ajasin', 'Top Model' => 'Elufunke Awogoke', '5th Princess' => 'Itunu Aremu'] as $title => $name) {
         expect($html)->toContain($title);
         expect($html)->toContain($name);
@@ -72,7 +75,7 @@ it('names the queen and both runners-up of 2025, and the four other titles of th
 
 it('leaves out an empty title instead of printing an empty line', function () {
     $html = (string) get('/en/archive')->getContent();
-    $block = explode('Ololade Eniola Oduola', $html)[1] ?? '';
+    $block = explode('Itunu Temilade Owoyomi', $html)[1] ?? '';
 
     expect(substr($block, 0, 200))->not->toContain('text-[0.85rem] text-ink-muted"></span>');
 });
