@@ -36,6 +36,7 @@ final class Grants
         'stages' => 'standard',
         'events' => 'standard',
         'windows' => 'standard',
+        'window_transitions' => 'append_only',
         'state_codes' => 'reference',
     ];
 
