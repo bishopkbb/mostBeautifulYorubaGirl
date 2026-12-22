@@ -1,4 +1,5 @@
 import Alpine from '@alpinejs/csp';
+import carousel from './carousel';
 import countdown from './countdown';
 import dropdown from './dropdown';
 import header from './header';
@@ -14,6 +15,7 @@ Alpine.data('siteHeader', header);
 Alpine.data('dropdown', dropdown);
 Alpine.data('heroVideo', hero);
 Alpine.data('countdown', countdown);
+Alpine.data('carousel', carousel);
 Alpine.start();
 scroll();
 parallax();

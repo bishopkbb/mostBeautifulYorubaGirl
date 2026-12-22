@@ -20,6 +20,7 @@
         <x-why />
         <x-contestants />
         <x-events />
+        <x-testimonials />
         <section class="min-h-screen p-6"></section>
     </main>
 </body>

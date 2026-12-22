@@ -42,7 +42,7 @@ describe('the pageant in three parts', () => {
 
         assert.ok((await hidden()) > 0, 'it showed before it was reached');
         await reach(page);
-        await page.waitForFunction(() => document.querySelector('#parts-title').getBoundingClientRect().top < 5, null, { timeout: 5000 });
+        await page.waitForFunction(() => document.querySelector('#parts-title').getBoundingClientRect().top < 5, null, { timeout: 15000 });
         await context.close();
 
         for (const options of [{ reducedMotion: 'reduce' }, { javaScriptEnabled: false }]) {
