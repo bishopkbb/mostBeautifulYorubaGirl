@@ -2,11 +2,16 @@
 
 namespace App\Archive;
 
+use App\Time\Dates;
+use Carbon\CarbonImmutable;
+
 /**
- * The editions on the Past Editions page, from `site.archive`, in the language of the page. A winner is named only when
- * her consent is on record (D-43): a name with no consent, or a consent that is not exactly true, is dropped here.
+ * The editions on the Past Editions page, from `site.archive`, in the language of the page. The queen and the runners-up are
+ * named only when `placings.consent` is exactly true, which stands for the contract each of them signed (D-43): without it
+ * no name is passed to the page at all.
  *
- * @phpstan-type Edition array{year: int, number: int, image: string, alt: string, winner: string|null, strip: list<array{file: string, alt: string}>}
+ * @phpstan-type Person array{name: string, title: string}
+ * @phpstan-type Edition array{year: int, number: int, image: string, alt: string, queen: Person|null, first: Person|null, second: Person|null, finale: string|null, video: string|null, strip: list<array{file: string, alt: string}>}
  */
 final class PastEditions
 {
@@ -61,14 +66,55 @@ final class PastEditions
                 }
             }
 
-            $winner = $entry['winner'] ?? null;
-            $named = is_array($winner) && ($winner['consent'] ?? false) === true && is_string($winner['name'] ?? null) && $winner['name'] !== '' ? $winner['name'] : null;
+            $placings = is_array($entry['placings'] ?? null) && ($entry['placings']['consent'] ?? false) === true ? $entry['placings'] : [];
+            $video = $entry['video'] ?? null;
 
-            $editions[] = ['year' => $entry['year'], 'number' => $entry['edition'], 'image' => $entry['image'], 'alt' => is_string($alt) ? $alt : '', 'winner' => $named, 'strip' => $strip];
+            $editions[] = [
+                'year' => $entry['year'],
+                'number' => $entry['edition'],
+                'image' => $entry['image'],
+                'alt' => is_string($alt) ? $alt : '',
+                'queen' => $this->person($placings['queen'] ?? null),
+                'first' => $this->person($placings['first'] ?? null),
+                'second' => $this->person($placings['second'] ?? null),
+                'finale' => $this->finale($entry['finale'] ?? null),
+                'video' => is_string($video) && str_starts_with($video, 'https://') ? $video : null,
+                'strip' => $strip,
+            ];
         }
 
         usort($editions, fn (array $first, array $second) => $second['year'] <=> $first['year']);
 
         return $editions;
+    }
+
+    /** @return Person|null */
+    private function person(mixed $place): ?array
+    {
+        if (! is_array($place) || ! is_string($place['name'] ?? null) || $place['name'] === '') {
+            return null;
+        }
+
+        return ['name' => $place['name'], 'title' => is_string($place['title'] ?? null) ? $place['title'] : ''];
+    }
+
+    /** The date and the place of the finale as one line, whichever of the two are known. */
+    private function finale(mixed $finale): ?string
+    {
+        if (! is_array($finale)) {
+            return null;
+        }
+
+        $parts = [];
+
+        if (is_string($finale['date'] ?? null)) {
+            $parts[] = Dates::readable(CarbonImmutable::parse($finale['date'], Dates::ZONE), false);
+        }
+
+        if (is_string($finale['venue'] ?? null) && $finale['venue'] !== '') {
+            $parts[] = $finale['venue'];
+        }
+
+        return $parts === [] ? null : implode(' · ', $parts);
     }
 }

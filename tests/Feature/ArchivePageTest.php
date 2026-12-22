@@ -42,18 +42,68 @@ it('takes an edition out of the placeholders once it is in the archive', functio
     expect(substr_count($section, 'Year to be added'))->toBe(4);
 });
 
-it('names a winner only when her consent is on record', function () {
-    config(['site.archive.0.winner' => ['name' => 'Ada Example', 'consent' => false]]);
-    expect((string) get('/en/archive')->getContent())->not->toContain('Ada Example');
+it('names the queen and the runners-up of 2026 with their titles, and the finale date and place', function () {
+    $html = (string) get('/en/archive')->assertOk()->getContent();
 
-    config(['site.archive.0.winner' => ['name' => 'Ada Example', 'consent' => 'yes']]);
-    expect((string) get('/en/archive')->getContent())->not->toContain('Ada Example');
+    expect($html)->toContain('Esther Oluwagbemileke Akinwale')->toContain('Miss Eko');
+    expect($html)->toContain('Oluwatoyin Ilerioluwa Ayoola')->toContain('Miss Ekiti');
+    expect($html)->toContain('Abiodun Ariyike Oyekunle')->toContain('Miss Oyo');
+    expect(strpos($html, 'Esther Oluwagbemileke Akinwale'))->toBeLessThan((int) strpos($html, 'Oluwatoyin Ilerioluwa Ayoola'));
+    expect(strpos($html, 'Oluwatoyin Ilerioluwa Ayoola'))->toBeLessThan((int) strpos($html, 'Abiodun Ariyike Oyekunle'));
+    expect($html)->toContain('First runner-up')->toContain('Second runner-up');
+    expect($html)->toContain('15 November 2026 · De Signature Tower, Jericho, Ibadan');
+});
 
-    config(['site.archive.0.winner' => ['name' => 'Ada Example', 'consent' => true]]);
+it('names the queen of 2025 and says the runners-up will be added, once, because only the queen is known', function () {
     $html = (string) get('/en/archive')->getContent();
 
-    expect($html)->toContain('Ada Example');
-    expect(substr_count($html, 'The winner’s name will be added with her consent.'))->toBe(1);
+    expect($html)->toContain('Da-Silva Aramide Rebecca')->toContain('Miss Ikorodu');
+    expect(substr_count($html, 'The runners-up will be added soon.'))->toBe(1);
+    expect($html)->not->toContain('The winner’s name will be added soon.');
+});
+
+it('names no one unless the consent of the contract is exactly true', function (mixed $consent) {
+    config(['site.archive.0.placings.consent' => $consent, 'site.archive.1.placings.consent' => $consent]);
+
+    $html = (string) get('/en/archive')->getContent();
+
+    foreach (['Esther Oluwagbemileke Akinwale', 'Oluwatoyin Ilerioluwa Ayoola', 'Abiodun Ariyike Oyekunle', 'Da-Silva Aramide Rebecca'] as $name) {
+        expect($html)->not->toContain($name);
+    }
+    expect(substr_count($html, 'The winner’s name will be added soon.'))->toBe(2);
+    expect($html)->not->toContain('The runners-up will be added soon.');
+})->with(['false' => [false], 'the word yes' => ['yes'], 'one' => [1], 'missing' => [null]]);
+
+it('shows a person only when a name is given, and leaves out a place that is not known', function () {
+    config(['site.archive.0.placings.first' => ['name' => ''], 'site.archive.0.placings.second' => null]);
+
+    $html = (string) get('/en/archive')->getContent();
+
+    expect($html)->toContain('Esther Oluwagbemileke Akinwale');
+    expect($html)->not->toContain('First runner-up');
+    expect($html)->not->toContain('Second runner-up');
+    expect(substr_count($html, 'The runners-up will be added soon.'))->toBe(2);
+});
+
+it('links the video of the 2026 results, in a new tab, and only when its address is secure', function () {
+    $html = (string) get('/en/archive')->getContent();
+
+    expect($html)->toContain('href="https://www.facebook.com/watch/?v=1147864077727230" target="_blank" rel="noopener"');
+    expect($html)->toContain('Watch the results')->toContain('opens in a new tab');
+    expect(substr_count($html, 'Watch the results'))->toBe(1);
+
+    config(['site.archive.0.video' => 'http://facebook.example/video']);
+    $after = (string) get('/en/archive')->getContent();
+    expect($after)->not->toContain('facebook.example');
+    expect($after)->not->toContain('Watch the results');
+});
+
+it('writes the labels in Yoruba and keeps the names as they are', function () {
+    $html = (string) get('/yo/archive')->getContent();
+
+    expect($html)->toContain('Esther Oluwagbemileke Akinwale')->toContain('Ẹni àkọ́kọ́ tó tẹ̀lé olùborí')->toContain('Ẹni kejì tó tẹ̀lé olùborí')->toContain('Wo àbájáde');
+    expect($html)->toContain('15 Bélú 2026');
+    expect($html)->not->toContain('15 November');
 });
 
 it('shows four photographs of each finale, from the gallery, with their descriptions, leading to the gallery', function () {

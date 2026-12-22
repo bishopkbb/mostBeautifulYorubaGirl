@@ -42,8 +42,8 @@
                                 <span class="flex items-center gap-3">
                                     <span class="inline-flex size-10 flex-none items-center justify-center rounded-full bg-on-media text-scrim"><x-icon name="play" class="size-4 translate-x-px" /></span>
                                     <span>
-                                        <span class="block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-gold-bright">{{ __('ui.gallery_video') }}</span>
-                                        <span class="block text-[0.72rem] text-on-media/80">{{ __('ui.gallery_video_note') }}</span>
+                                        <span class="block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-gold-bright">{{ $item['label'] === 'results' ? __('ui.gallery_video_results') : __('ui.gallery_video') }}</span>
+                                        <span class="block text-[0.72rem] text-on-media/80">{{ $item['site'] === 'facebook' ? __('ui.gallery_note_facebook') : __('ui.gallery_video_note') }}</span>
                                     </span>
                                 </span>
                             @else

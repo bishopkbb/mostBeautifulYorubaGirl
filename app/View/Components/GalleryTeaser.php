@@ -9,7 +9,7 @@ use Illuminate\View\View;
 final class GalleryTeaser extends Component
 {
     /**
-     * @return list<array{src: string, small: string, alt: string, year: ?int, url: ?string}>
+     * @return list<array{src: string, small: string, alt: string, year: ?int, url: ?string, label: string, site: string}>
      */
     private function items(): array
     {
@@ -24,6 +24,7 @@ final class GalleryTeaser extends Component
             $alt = $entry['alt'][$locale] ?? $entry['alt']['en'] ?? '';
             $url = $entry['url'] ?? null;
             $year = $entry['year'] ?? null;
+            $label = ($entry['label'] ?? 'highlights') === 'results' ? 'results' : 'highlights';
 
             $items[] = [
                 'src' => asset("images/gallery/{$entry['file']}.webp"),
@@ -31,6 +32,8 @@ final class GalleryTeaser extends Component
                 'alt' => is_string($alt) ? $alt : '',
                 'year' => is_int($year) ? $year : null,
                 'url' => is_string($url) && str_starts_with($url, 'https://') ? $url : null,
+                'label' => $label,
+                'site' => is_string($url) && str_contains($url, 'facebook.com') ? 'facebook' : 'instagram',
             ];
         }
 

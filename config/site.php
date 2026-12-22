@@ -82,6 +82,7 @@ return [
      */
     'gallery' => [
         ['file' => 'g1', 'year' => 2026, 'alt' => ['en' => 'The crowned queen smiling on stage, a hand raised to her crown', 'yo' => 'Ayaba tí a dé ládé tí ó ń rẹ́rìn-ín lórí ìpele, tí ó gbé ọwọ́ sókè sí adé rẹ̀']],
+        ['file' => 'video-results', 'url' => 'https://www.facebook.com/watch/?v=1147864077727230', 'label' => 'results', 'alt' => ['en' => 'The 2026 queen and her two runners-up on the night of the finale: watch the results', 'yo' => 'Ayaba 2026 àti àwọn méjì tó tẹ̀lé e ní òru ayẹyẹ ìkẹyìn: wo àbájáde rẹ̀']],
         ['file' => 'g2', 'year' => 2025, 'alt' => ['en' => 'The 2025 queen seated in her crown, sash and beaded necklace, holding a sceptre', 'yo' => 'Ayaba 2025 tí ó jókòó nínú adé, ọ̀já àti ìlẹ̀kẹ̀ rẹ̀, tí ó di ọ̀pá àṣẹ mú']],
         ['file' => 'g3', 'year' => 2026, 'alt' => ['en' => 'A contestant in a white veil with a microphone, her sash reading Miss Osun', 'yo' => 'Olùdíje kan nínú ìbòjú funfun pẹ̀lú gbohùngbohùn, ọ̀já rẹ̀ kà Miss Osun']],
         ['file' => 'video', 'url' => 'https://www.instagram.com/reel/Dg-xBTlCjwe/', 'alt' => ['en' => 'Highlights of the grand finale: the queen crowned with every contestant beside her', 'yo' => 'Àkópọ̀ ayẹyẹ ìkẹyìn ńlá: ayaba tí a dé ládé pẹ̀lú gbogbo àwọn olùdíje lẹ́gbẹ̀ẹ́ rẹ̀']],
@@ -93,9 +94,11 @@ return [
     ],
     /*
      * The past editions on the Past Editions page, newest first. `image` is a picture in `public/images` (a 1000 and a 500
-     * wide copy ending in `-sm`), `strip` names four photographs of the gallery list above, and `winner` is null until the
-     * winner has agreed in writing to be named (D-43), then `['name' => '...', 'consent' => true]`: a name without consent is
-     * never shown. Editions one to four are not here yet: the organisers have to supply them with the photograph rights (D-28).
+     * wide copy ending in `-sm`), `strip` names four photographs of the gallery list above, `finale` the date and the place of
+     * the finale when they are known, `video` an https address of a video of the result, and `placings` the queen and the
+     * runners-up. The placings are shown only when `consent` is exactly true, which stands for the contract each of them
+     * signed, in which being named is agreed (owner, 22 December 2026, and D-43); a name without it is never shown. Each place
+     * is `['name' => '...', 'title' => 'Miss ...']`, and a place that is not known is simply left out. Editions one to four are not here yet: the organisers have to supply them with the photograph rights (D-28).
      * `archive_pending` lists the edition numbers that show as a placeholder card until then. Move a number out of it, and its
      * entry into `archive`, when its album arrives.
      */
@@ -107,7 +110,14 @@ return [
             'image' => 'part-finale',
             'alt' => ['en' => 'The 2026 queen with the first and second runners-up on the night of the finale', 'yo' => 'Ayaba 2026 pẹ̀lú àwọn tó tẹ̀lé e àkọ́kọ́ àti ìkejì ní òru ayẹyẹ ìkẹyìn'],
             'strip' => ['g1', 'g3', 'g5', 'g7'],
-            'winner' => null,
+            'finale' => ['date' => '2026-11-15', 'venue' => 'De Signature Tower, Jericho, Ibadan'],
+            'video' => 'https://www.facebook.com/watch/?v=1147864077727230',
+            'placings' => [
+                'consent' => true,
+                'queen' => ['name' => 'Esther Oluwagbemileke Akinwale', 'title' => 'Miss Eko'],
+                'first' => ['name' => 'Oluwatoyin Ilerioluwa Ayoola', 'title' => 'Miss Ekiti'],
+                'second' => ['name' => 'Abiodun Ariyike Oyekunle', 'title' => 'Miss Oyo'],
+            ],
         ],
         [
             'year' => 2025,
@@ -115,7 +125,12 @@ return [
             'image' => 'archive-2025',
             'alt' => ['en' => 'The 2025 queen, seated with her crown and sceptre, between the first and second runners-up', 'yo' => 'Ayaba 2025, tí ó jókòó pẹ̀lú adé àti ọ̀pá àṣẹ rẹ̀, láàárín àwọn tó tẹ̀lé e àkọ́kọ́ àti ìkejì'],
             'strip' => ['g2', 'g4', 'g6', 'g8'],
-            'winner' => null,
+            'finale' => ['venue' => 'Ibadan'],
+            'video' => null,
+            'placings' => [
+                'consent' => true,
+                'queen' => ['name' => 'Da-Silva Aramide Rebecca', 'title' => 'Miss Ikorodu'],
+            ],
         ],
     ],
     /*

@@ -25,6 +25,8 @@ it('describes every photograph in both languages and has both sizes of each on d
 
 it('opens the video in a new tab on its own address and leads the photographs to the gallery page', function () {
     $html = (string) get('/en')->getContent();
+    expect($html)->toContain('href="https://www.facebook.com/watch/?v=1147864077727230"')->toContain('Watch the results')->toContain('Opens in a new tab on Facebook');
+    expect(substr_count($html, 'target="_blank" rel="noopener"'))->toBe(2);
     expect($html)->toContain('href="https://www.instagram.com/reel/Dg-xBTlCjwe/"')
         ->and($html)->toContain('target="_blank" rel="noopener"')
         ->and(substr_count($html, 'href="'.url('/en/gallery').'"'))->toBeGreaterThanOrEqual(7);

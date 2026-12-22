@@ -26,18 +26,43 @@
                                 <p data-scroll data-delay="0.08" class="mt-4 text-[0.72rem] font-bold uppercase tracking-[0.24em] text-accent">{{ $ordinals[$edition['number']] ?? __('ui.archive_edition_n', ['number' => $edition['number']]) }}</p>
                                 <h2 id="edition-{{ $edition['year'] }}" data-scroll data-delay="0.15" class="mt-2 font-serif text-[clamp(1.75rem,3.2vw,2.5rem)] font-light leading-tight text-heading">{{ __('ui.gallery_finale', ['year' => $edition['year']]) }}</h2>
 
+                                @if ($edition['finale'])
+                                    <p data-scroll data-delay="0.2" class="mt-2 text-[0.95rem] text-ink-muted">{{ $edition['finale'] }}</p>
+                                @endif
+
                                 <dl data-scroll data-delay="0.25" class="mt-7 border-t border-ink-muted/30 pt-5">
                                     <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-ink-muted">{{ __('ui.archive_crown') }}</dt>
                                     <dd class="mt-2 text-[1.0625rem] leading-relaxed text-ink">
-                                        @if ($edition['winner'])
-                                            <span class="font-serif text-2xl italic text-heading">{{ $edition['winner'] }}</span>
+                                        @if ($edition['queen'])
+                                            <span class="block font-serif text-2xl italic leading-snug text-heading">{{ $edition['queen']['name'] }}</span>
+                                            <span class="block text-[0.85rem] text-ink-muted">{{ $edition['queen']['title'] }}</span>
                                         @else
                                             {{ __('ui.archive_winner_tbc') }}
                                         @endif
                                     </dd>
+
+                                    @if ($edition['queen'])
+                                        @foreach ([['first', __('ui.archive_first')], ['second', __('ui.archive_second')]] as [$place, $label])
+                                            @if ($edition[$place])
+                                                <dt class="mt-5 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-ink-muted">{{ $label }}</dt>
+                                                <dd class="mt-1 text-[1.0625rem] leading-relaxed text-ink">
+                                                    <span class="block font-serif text-xl text-heading">{{ $edition[$place]['name'] }}</span>
+                                                    <span class="block text-[0.85rem] text-ink-muted">{{ $edition[$place]['title'] }}</span>
+                                                </dd>
+                                            @endif
+                                        @endforeach
+                                        @if (! $edition['first'] || ! $edition['second'])
+                                            <dd class="mt-5 text-[0.9rem] italic text-ink-muted">{{ __('ui.archive_runners_tbc') }}</dd>
+                                        @endif
+                                    @endif
                                 </dl>
 
-                                <a data-scroll data-delay="0.35" href="{{ url("/$locale/gallery") }}" class="mt-8 inline-flex rounded-sm bg-scrim px-6 py-3 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-on-media hover:bg-gold hover:text-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{{ __('ui.archive_see') }}</a>
+                                <div data-scroll data-delay="0.35" class="mt-8 flex flex-wrap gap-3">
+                                    <a href="{{ url("/$locale/gallery") }}" class="inline-flex rounded-sm bg-scrim px-6 py-3 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-on-media hover:bg-gold hover:text-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{{ __('ui.archive_see') }}</a>
+                                    @if ($edition['video'])
+                                        <a href="{{ $edition['video'] }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-sm border border-outline px-6 py-3 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-heading hover:bg-gold hover:text-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"><x-icon name="play" class="size-3.5" />{{ __('ui.archive_watch') }}<span class="sr-only"> ({{ __('ui.new_tab') }})</span></a>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>

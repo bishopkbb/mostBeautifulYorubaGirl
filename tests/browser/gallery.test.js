@@ -68,9 +68,12 @@ describe('gallery teaser', () => {
         const { page, context } = await openPage(browser, '/en', { viewport: DESKTOP, reducedMotion: 'reduce' });
 
         await reach(page);
-        const video = page.locator('#gallery-track a[target=_blank]');
+        const video = page.locator('#gallery-track a[href*=instagram]');
+        const results = page.locator('#gallery-track a[href*=facebook]');
         assert.equal(await video.getAttribute('href'), 'https://www.instagram.com/reel/Dg-xBTlCjwe/');
         assert.equal(await video.getAttribute('rel'), 'noopener');
+        assert.equal(await results.getAttribute('href'), 'https://www.facebook.com/watch/?v=1147864077727230');
+        assert.equal(await results.getAttribute('target'), '_blank');
         assert.match(await page.locator('#gallery-track a:not([target])').first().getAttribute('href'), /\/en\/gallery$/);
         await context.close();
     });
