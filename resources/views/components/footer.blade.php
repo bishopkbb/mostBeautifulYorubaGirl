@@ -23,9 +23,9 @@
                 @foreach ($groups as $group)
                     <div>
                         <h2 class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-gold-bright">{{ $group['label'] }}</h2>
-                        <ul class="mt-4 space-y-3 text-[0.95rem]">
+                        <ul class="mt-3 text-[0.95rem]">
                             @foreach ($group['links'] as $link)
-                                <li><a href="{{ $link['url'] }}" class="text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ $link['label'] }}</a></li>
+                                <li><a href="{{ $link['url'] }}" class="inline-flex min-h-10 items-center text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ $link['label'] }}</a></li>
                             @endforeach
                         </ul>
                     </div>
@@ -33,22 +33,22 @@
 
                 <div>
                     <h2 class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-gold-bright">{{ __('ui.footer_more') }}</h2>
-                    <ul class="mt-4 space-y-3 text-[0.95rem]">
+                    <ul class="mt-3 text-[0.95rem]">
                         @foreach ($more as $link)
-                            <li><a href="{{ $link['url'] }}" class="text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ $link['label'] }}</a></li>
+                            <li><a href="{{ $link['url'] }}" class="inline-flex min-h-10 items-center text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ $link['label'] }}</a></li>
                         @endforeach
-                        <li><a href="{{ $login }}" class="text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.nav_login') }}</a></li>
+                        <li><a href="{{ $login }}" class="inline-flex min-h-10 items-center text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.nav_login') }}</a></li>
                     </ul>
                 </div>
             </nav>
         </div>
 
-        <div class="mt-14 flex flex-col gap-3 border-t border-on-media/20 pt-8 text-[0.95rem] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-10">
+        <div class="mt-12 flex flex-col gap-1 border-t border-on-media/20 pt-8 text-[0.95rem] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-10">
             <h2 class="sr-only">{{ __('ui.footer_contact') }}</h2>
-            <a href="mailto:{{ $email }}" class="inline-flex items-center gap-2 text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">
-                <x-icon name="mail" class="size-4 text-gold-bright" />{{ $email }}
+            <a href="mailto:{{ $email }}" class="inline-flex min-h-11 max-w-full items-center gap-2 text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">
+                <x-icon name="mail" class="size-4 flex-none text-gold-bright" /><span class="min-w-0 max-[359px]:text-[0.8rem] [overflow-wrap:anywhere]">{{ $email }}</span>
             </a>
-            <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}" class="inline-flex items-center gap-2 text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">
+            <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}" class="inline-flex min-h-11 items-center gap-2 text-on-media/85 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">
                 <x-icon name="phone" class="size-4 text-gold-bright" />{{ $phone }}
             </a>
         </div>
@@ -58,13 +58,13 @@
 
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <ul class="flex items-center gap-5" aria-label="{{ __('ui.footer_legal') }}">
-                    <li><a href="{{ $privacy }}" class="hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.footer_privacy') }}</a></li>
-                    <li><a href="{{ $terms }}" class="hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.footer_terms') }}</a></li>
+                    <li><a href="{{ $privacy }}" class="inline-flex min-h-10 items-center hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.footer_privacy') }}</a></li>
+                    <li><a href="{{ $terms }}" class="inline-flex min-h-10 items-center hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.footer_terms') }}</a></li>
                 </ul>
                 <ul class="flex items-center gap-1" aria-label="{{ __('ui.language') }}">
                     @foreach ($languages as $locale => $url)
                         <li>
-                            <a href="{{ $url }}" lang="{{ $locale }}" hreflang="{{ $locale }}" @if ($locale === app()->getLocale()) aria-current="true" @endif class="rounded px-2 py-1 font-bold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-media-focus aria-[current=true]:text-gold-bright aria-[current=true]:underline aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-4">{{ $languageNames[$locale] }}</a>
+                            <a href="{{ $url }}" lang="{{ $locale }}" hreflang="{{ $locale }}" @if ($locale === app()->getLocale()) aria-current="true" @endif class="inline-flex min-h-10 items-center rounded px-2 font-bold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-media-focus aria-[current=true]:text-gold-bright aria-[current=true]:underline aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-4">{{ $languageNames[$locale] }}</a>
                         </li>
                     @endforeach
                 </ul>

@@ -4,7 +4,7 @@
 
         @if (count($sponsors) > 0)
             <div x-data="marquee" x-bind:data-paused="paused" data-pause="{{ __('ui.sponsors_pause') }}" data-play="{{ __('ui.sponsors_play') }}" data-scroll data-delay="0.15" class="mt-14 md:mt-20">
-                <div class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+                <div class="marquee-frame overflow-hidden">
                     <div class="marquee">
                         @foreach ([false, true] as $copy)
                             <ul @if ($copy) data-copy aria-hidden="true" @else aria-label="{{ __('ui.sponsors_list') }}" @endif class="flex shrink-0 items-center gap-6 pr-6 md:gap-10 md:pr-10">

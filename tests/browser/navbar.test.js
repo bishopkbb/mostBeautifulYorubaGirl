@@ -120,12 +120,12 @@ describe('navigation bar', () => {
         const { page, context } = await openPage(browser, '/en', { viewport: DESKTOP });
         const names = [];
 
-        for (let step = 0; step < 9; step++) {
+        for (let step = 0; step < 10; step++) {
             await page.keyboard.press('Tab');
             names.push(await page.evaluate(() => document.activeElement.textContent.replace(/\s+/g, ' ').trim() || document.activeElement.getAttribute('aria-label') || document.activeElement.querySelector('img')?.alt));
         }
 
-        assert.deepEqual(names, ['Most Beautiful Yoruba Girl', 'About', 'The Competition', 'Business', 'Gallery', 'Blog', 'Yorùbá', 'Switch to the dark theme', 'Contact us']);
+        assert.deepEqual(names, ['Skip to the main content', 'Most Beautiful Yoruba Girl', 'About', 'The Competition', 'Business', 'Gallery', 'Blog', 'Yorùbá', 'Switch to the dark theme', 'Contact us']);
         await context.close();
     });
 

@@ -111,7 +111,8 @@ it('names the menu for screen readers and links the brand to the home page of th
 });
 
 it('keeps the bar calm: only the other language, the theme switch and Contact us on the right, and no Login', function (string $path, string $other) {
-    $bar = explode('<dialog', (string) get($path)->getContent())[0];
+    // From the opening of the header, so the language alternates in the page head are not counted as links in the bar.
+    $bar = explode('<dialog', explode('<header', (string) get($path)->getContent())[1])[0];
 
     expect($bar)->not->toContain('account/login')
         ->and($bar)->toContain('href="'.url("$path/contact").'"')

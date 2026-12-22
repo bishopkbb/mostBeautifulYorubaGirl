@@ -24,7 +24,7 @@
 
     {{-- The portrait stays pinned to the screen while the long message scrolls past it. --}}
     <div class="order-1 md:order-2">
-        <div data-portrait class="aspect-[4/5] overflow-hidden bg-scrim md:sticky md:top-0 md:aspect-auto md:h-screen">
+        <div data-portrait class="aspect-[4/5] max-h-[36rem] overflow-hidden bg-scrim md:sticky md:top-0 md:aspect-auto md:max-h-none md:h-screen">
             <img
                 src="{{ asset('images/convener.webp') }}"
                 srcset="{{ asset('images/convener-sm.webp') }} 480w, {{ asset('images/convener.webp') }} 960w"

@@ -9,6 +9,19 @@
     --font-serif: 'Noto Serif Display Variable', ui-serif, Georgia, serif;
 }
 
+/* Everything is sized in rem, so on a large monitor a larger root size makes the whole page, text and spacing together, grow with the screen. */
+@media (min-width: 1800px) {
+    html {
+        font-size: 18px;
+    }
+}
+
+@media (min-width: 2400px) {
+    html {
+        font-size: 22px;
+    }
+}
+
 body:has(dialog[open]) {
     overflow: hidden;
 }
@@ -42,6 +55,11 @@ body:has(dialog[open]) {
 }
 
 /* The sponsors strip: two identical rows side by side slide left by half their width, so it loops without a jump. It stops when pointed at, when something inside it has focus, or when the visitor pauses it. For a visitor who prefers less motion it is a still, wrapped row. */
+/* The strip fades at both ends while it moves. */
+.marquee-frame {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
 .marquee {
     display: flex;
     width: max-content;
@@ -61,11 +79,22 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .marquee-frame {
+        mask-image: none;
+    }
+
     .marquee {
         width: auto;
         flex-wrap: wrap;
         justify-content: center;
         animation: none;
+    }
+
+    .marquee > ul {
+        flex-shrink: 1;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
     }
 
     .marquee [data-copy] {
