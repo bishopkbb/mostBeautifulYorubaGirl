@@ -3,6 +3,7 @@ import dropdown from './dropdown';
 import header from './header';
 import hero from './hero';
 import menu from './menu';
+import parallax from './parallax';
 import scroll from './scroll';
 import theme from './theme';
 
@@ -13,3 +14,4 @@ Alpine.data('dropdown', dropdown);
 Alpine.data('heroVideo', hero);
 Alpine.start();
 scroll();
+parallax();

@@ -17,6 +17,7 @@
         <x-convener />
         <x-parts />
         <x-eligibility />
+        <x-why />
         <section class="min-h-screen p-6"></section>
     </main>
 </body>

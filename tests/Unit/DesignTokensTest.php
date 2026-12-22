@@ -118,3 +118,36 @@ it('keeps the hero buttons readable over the brightest frame of any video', func
     expect($strength)->toBeGreaterThan(0)
         ->and(contrast(tokens()['on-media']['dark'], $behind))->toBeGreaterThanOrEqual(4.5);
 });
+
+it('keeps the words on the frosted card readable over the brightest part of the real photograph', function () {
+    $card = (string) file_get_contents(resource_path('views/components/why.blade.php'));
+    preg_match('/bg-scrim\/(\d+)/', $card, $backing);
+    $strength = ((int) ($backing[1] ?? 0)) / 100;
+    $scrim = tokens()['scrim']['dark'];
+
+    // What a blurred backdrop shows: the middle of the photograph, averaged into blocks about the size of the blur.
+    $photo = imagecreatefromwebp(public_path('images/why-sm.webp'));
+    expect($photo)->not->toBeFalse();
+    assert($photo !== false);
+    [$width, $height] = [imagesx($photo), imagesy($photo)];
+    $blocks = imagecreatetruecolor(26, 30);
+    imagecopyresampled($blocks, $photo, 0, 0, (int) ($width * 0.28), (int) ($height * 0.05), 26, 30, (int) ($width * 0.44), (int) ($height * 0.9));
+
+    $brightest = [0, 0, 0];
+    for ($x = 0; $x < 26; $x++) {
+        for ($y = 0; $y < 30; $y++) {
+            $at = imagecolorat($blocks, $x, $y);
+            $pixel = [($at >> 16) & 255, ($at >> 8) & 255, $at & 255];
+            $brightest = luminance(sprintf('#%02x%02x%02x', ...$pixel)) > luminance(sprintf('#%02x%02x%02x', ...$brightest)) ? $pixel : $brightest;
+        }
+    }
+
+    $behind = '#'.implode('', array_map(
+        fn (int $channel) => str_pad(dechex((int) round($brightest[$channel] * (1 - $strength) + hexdec(substr($scrim, 1 + $channel * 2, 2)) * $strength)), 2, '0', STR_PAD_LEFT),
+        [0, 1, 2],
+    ));
+
+    expect($strength)->toBeGreaterThan(0)
+        ->and(contrast(tokens()['on-media']['dark'], $behind))->toBeGreaterThanOrEqual(4.5)
+        ->and(contrast(tokens()['gold-bright']['dark'], $behind))->toBeGreaterThanOrEqual(3.0);
+});
