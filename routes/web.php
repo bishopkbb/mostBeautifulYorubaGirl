@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EditionController;
 use App\Http\Controllers\HealthController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
@@ -16,3 +17,10 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
         Route::get('/', fn () => view('welcome'))->name('home');
     });
 });
+
+// A window can open or close at any second, so this page may be shared for 5 seconds only (7.3).
+Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_maxage=5'])
+    ->prefix('{locale}')->where(['locale' => collect(config()->array('app.locales'))->join('|')])
+    ->group(function () {
+        Route::get('/edition', EditionController::class)->name('edition');
+    });

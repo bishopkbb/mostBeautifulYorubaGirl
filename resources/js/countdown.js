@@ -7,6 +7,7 @@ const SECOND = 1000;
 export default () => ({
     left: 0,
     timer: null,
+    counted: false,
 
     init() {
         const { target, now } = this.$root.dataset;
@@ -25,8 +26,15 @@ export default () => ({
     tick() {
         this.left = Math.max(0, Math.floor((this.target - this.clock()) / SECOND));
 
-        if (this.left === 0) {
+        if (this.left > 0) {
+            this.counted = true;
+        } else {
             window.clearInterval(this.timer);
+
+            // Only when the count ran down while the page was open: a page opened after the moment has nothing to wait for.
+            if (this.counted && 'reload' in this.$root.dataset) {
+                window.setTimeout(() => window.location.reload(), 1500 + Math.random() * 3000);
+            }
         }
     },
 

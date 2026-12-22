@@ -4,19 +4,11 @@
         <h2 id="events-title" data-scroll="focus" class="text-center font-serif text-[clamp(2rem,4.6vw,3.75rem)] font-light leading-tight">{{ __('ui.events_title') }}</h2>
 
         @if ($next)
-            <div x-data="countdown" data-target="{{ $next['starts_at'] }}" data-now="{{ $now }}" class="mt-12 text-center md:mt-16">
+            <div class="mt-12 text-center md:mt-16">
                 <p data-scroll data-delay="0.1" class="text-[0.75rem] font-bold uppercase tracking-[0.28em] text-gold-bright">{{ __('ui.events_next') }}</p>
 
                 <p class="sr-only">{{ $next['title'] }}, {{ $next['date'] }}</p>
-                <div data-scroll data-delay="0.2" aria-hidden="true" class="mx-auto mt-8 grid max-w-3xl grid-cols-4 gap-2 min-[400px]:gap-3 md:gap-6">
-                    @foreach (['days' => __('ui.events_days'), 'hours' => __('ui.events_hours'), 'minutes' => __('ui.events_minutes'), 'seconds' => __('ui.events_seconds')] as $unit => $label)
-                        <div class="min-w-0 border border-on-media/25 px-1 py-5 min-[400px]:px-2 md:py-8">
-                            <span x-text="{{ $unit }}" class="block font-serif text-[clamp(1.5rem,6.5vw,4.75rem)] font-light italic leading-none tabular-nums text-gold-bright">--</span>
-                            <span class="mt-3 block text-[0.55rem] font-bold uppercase tracking-[0.08em] [overflow-wrap:anywhere] min-[400px]:text-[0.62rem] min-[400px]:tracking-[0.18em] md:text-[0.7rem]">{{ $label }}</span>
-                        </div>
-                    @endforeach
-                </div>
-                <p x-show="over" x-cloak class="mt-6 font-serif text-xl italic text-gold-bright">{{ __('ui.events_started') }}</p>
+                <x-countdown :target="$next['starts_at']" :now="$now" data-scroll data-delay="0.2" />
 
                 <p data-scroll data-delay="0.3" class="mt-8 font-serif text-[clamp(1.25rem,2.4vw,1.75rem)]">
                     {{ $next['title'] }}<span class="text-on-media/70"> · {{ $next['date'] }}</span>
