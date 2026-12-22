@@ -15,6 +15,20 @@ return [
         'video' => 'media/hero.mp4',
         'poster' => 'images/hero-poster.webp',
     ],
+    /*
+     * The events shown on the home page, each with its own times in Lagos time. `tickets` is only ever `available` or
+     * `sold_out`: how many are left is never shown. `placeholder` marks a SAMPLE entry whose date is not confirmed: the
+     * page tags it as a sample. Replace these with the organisers' dates and remove the flag; they move to the events
+     * table when the content step (F6) is built.
+     */
+    'events' => [
+        [
+            'title' => ['en' => 'Grand Finale 2027', 'yo' => 'Ayẹyẹ Ìkẹyìn Ńlá 2027'],
+            'starts_at' => '2027-11-18 14:00',
+            'tickets' => 'available',
+            'placeholder' => true,
+        ],
+    ],
     'social' => [
         'instagram' => 'https://www.instagram.com/mostbeautifulyorubagirl/',
         'facebook' => 'https://www.facebook.com/officialmbygpageant',
