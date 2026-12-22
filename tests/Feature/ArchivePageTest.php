@@ -54,12 +54,27 @@ it('names the queen and the runners-up of 2026 with their titles, and the finale
     expect($html)->toContain('15 November 2026 · De Signature Tower, Jericho, Ibadan');
 });
 
-it('names the queen of 2025 and says the runners-up will be added, once, because only the queen is known', function () {
+it('names the queen and both runners-up of 2025, and the four other titles of that finale', function () {
     $html = (string) get('/en/archive')->getContent();
 
-    expect($html)->toContain('Da-Silva Aramide Rebecca')->toContain('Miss Ikorodu');
-    expect(substr_count($html, 'The runners-up will be added soon.'))->toBe(1);
-    expect($html)->not->toContain('The winner’s name will be added soon.');
+    foreach (['Aramide DaSilva', 'Ololade Eniola Oduola', 'Itunu Temilade Owoyomi'] as $word) {
+        expect($html)->toContain($word);
+    }
+    expect($html)->not->toContain('Miss Ikorodu');
+    foreach (['Miss Culture' => 'Glory Johnson', 'Miss Tourism' => 'Omonike Ajasin', 'Top Model' => 'Elufunke Awogoke', '5th Princess' => 'Itunu Aremu'] as $title => $name) {
+        expect($html)->toContain($title);
+        expect($html)->toContain($name);
+        expect(strpos($html, $title))->toBeLessThan((int) strpos($html, $name));
+    }
+    expect(substr_count($html, 'Also crowned'))->toBe(1);
+    expect($html)->not->toContain('The runners-up will be added soon.');
+});
+
+it('leaves out an empty title instead of printing an empty line', function () {
+    $html = (string) get('/en/archive')->getContent();
+    $block = explode('Ololade Eniola Oduola', $html)[1] ?? '';
+
+    expect(substr($block, 0, 200))->not->toContain('text-[0.85rem] text-ink-muted"></span>');
 });
 
 it('names no one unless the consent of the contract is exactly true', function (mixed $consent) {
@@ -67,7 +82,7 @@ it('names no one unless the consent of the contract is exactly true', function (
 
     $html = (string) get('/en/archive')->getContent();
 
-    foreach (['Esther Oluwagbemileke Akinwale', 'Oluwatoyin Ilerioluwa Ayoola', 'Abiodun Ariyike Oyekunle', 'Da-Silva Aramide Rebecca'] as $name) {
+    foreach (['Esther Oluwagbemileke Akinwale', 'Oluwatoyin Ilerioluwa Ayoola', 'Abiodun Ariyike Oyekunle', 'Aramide DaSilva', 'Ololade Eniola Oduola', 'Glory Johnson'] as $name) {
         expect($html)->not->toContain($name);
     }
     expect(substr_count($html, 'The winner’s name will be added soon.'))->toBe(2);
@@ -80,9 +95,10 @@ it('shows a person only when a name is given, and leaves out a place that is not
     $html = (string) get('/en/archive')->getContent();
 
     expect($html)->toContain('Esther Oluwagbemileke Akinwale');
-    expect($html)->not->toContain('First runner-up');
-    expect($html)->not->toContain('Second runner-up');
-    expect(substr_count($html, 'The runners-up will be added soon.'))->toBe(2);
+    // Only 2025 still has runners-up to show.
+    expect(substr_count($html, 'First runner-up'))->toBe(1);
+    expect(substr_count($html, 'Second runner-up'))->toBe(1);
+    expect(substr_count($html, 'The runners-up will be added soon.'))->toBe(1);
 });
 
 it('links the video of the 2026 results, in a new tab, and only when its address is secure', function () {

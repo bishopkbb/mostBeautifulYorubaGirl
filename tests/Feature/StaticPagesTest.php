@@ -14,6 +14,7 @@ function innerPages(): array
         'The Rules' => ['rules', 'The Rules', 'Àwọn Òfin'],
         'Past Editions' => ['archive', 'Past Editions', 'Àwọn Ìdíje Àtẹ̀yìnwá'],
         'Contestants' => ['contestants', 'The contestants', 'Àwọn olùdíje'],
+        'Tickets' => ['tickets', 'Tickets', 'Tíkẹ́ẹ̀tì'],
     ];
 }
 

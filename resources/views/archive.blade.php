@@ -35,7 +35,7 @@
                                     <dd class="mt-2 text-[1.0625rem] leading-relaxed text-ink">
                                         @if ($edition['queen'])
                                             <span class="block font-serif text-2xl italic leading-snug text-heading">{{ $edition['queen']['name'] }}</span>
-                                            <span class="block text-[0.85rem] text-ink-muted">{{ $edition['queen']['title'] }}</span>
+                                            @if ($edition['queen']['title'] !== '')<span class="block text-[0.85rem] text-ink-muted">{{ $edition['queen']['title'] }}</span>@endif
                                         @else
                                             {{ __('ui.archive_winner_tbc') }}
                                         @endif
@@ -47,12 +47,18 @@
                                                 <dt class="mt-5 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-ink-muted">{{ $label }}</dt>
                                                 <dd class="mt-1 text-[1.0625rem] leading-relaxed text-ink">
                                                     <span class="block font-serif text-xl text-heading">{{ $edition[$place]['name'] }}</span>
-                                                    <span class="block text-[0.85rem] text-ink-muted">{{ $edition[$place]['title'] }}</span>
+                                                    @if ($edition[$place]['title'] !== '')<span class="block text-[0.85rem] text-ink-muted">{{ $edition[$place]['title'] }}</span>@endif
                                                 </dd>
                                             @endif
                                         @endforeach
                                         @if (! $edition['first'] || ! $edition['second'])
                                             <dd class="mt-5 text-[0.9rem] italic text-ink-muted">{{ __('ui.archive_runners_tbc') }}</dd>
+                                        @endif
+                                        @if ($edition['others'] !== [])
+                                            <dt class="mt-5 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-ink-muted">{{ __('ui.archive_also') }}</dt>
+                                            @foreach ($edition['others'] as $other)
+                                                <dd class="mt-1 flex flex-wrap justify-between gap-x-4 text-[0.95rem] leading-relaxed text-ink"><span class="text-ink-muted">{{ $other['title'] }}</span><span class="font-serif text-heading">{{ $other['name'] }}</span></dd>
+                                            @endforeach
                                         @endif
                                     @endif
                                 </dl>

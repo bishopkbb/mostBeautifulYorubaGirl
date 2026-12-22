@@ -11,7 +11,7 @@ use Carbon\CarbonImmutable;
  * no name is passed to the page at all.
  *
  * @phpstan-type Person array{name: string, title: string}
- * @phpstan-type Edition array{year: int, number: int, image: string, alt: string, queen: Person|null, first: Person|null, second: Person|null, finale: string|null, video: string|null, strip: list<array{file: string, alt: string}>}
+ * @phpstan-type Edition array{year: int, number: int, image: string, alt: string, queen: Person|null, first: Person|null, second: Person|null, others: list<Person>, finale: string|null, video: string|null, strip: list<array{file: string, alt: string}>}
  */
 final class PastEditions
 {
@@ -77,6 +77,7 @@ final class PastEditions
                 'queen' => $this->person($placings['queen'] ?? null),
                 'first' => $this->person($placings['first'] ?? null),
                 'second' => $this->person($placings['second'] ?? null),
+                'others' => $this->others($placings['others'] ?? null),
                 'finale' => $this->finale($entry['finale'] ?? null),
                 'video' => is_string($video) && str_starts_with($video, 'https://') ? $video : null,
                 'strip' => $strip,
@@ -96,6 +97,26 @@ final class PastEditions
         }
 
         return ['name' => $place['name'], 'title' => is_string($place['title'] ?? null) ? $place['title'] : ''];
+    }
+
+    /**
+     * The other titles of a finale, in the order given, each only if it has a name.
+     *
+     * @return list<Person>
+     */
+    private function others(mixed $others): array
+    {
+        $people = [];
+
+        foreach (is_array($others) ? $others : [] as $place) {
+            $person = $this->person($place);
+
+            if ($person !== null) {
+                $people[] = $person;
+            }
+        }
+
+        return $people;
     }
 
     /** The date and the place of the finale as one line, whichever of the two are known. */

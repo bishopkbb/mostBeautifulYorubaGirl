@@ -98,7 +98,7 @@ return [
      * the finale when they are known, `video` an https address of a video of the result, and `placings` the queen and the
      * runners-up. The placings are shown only when `consent` is exactly true, which stands for the contract each of them
      * signed, in which being named is agreed (owner, 22 December 2026, and D-43); a name without it is never shown. Each place
-     * is `['name' => '...', 'title' => 'Miss ...']`, and a place that is not known is simply left out. Editions one to four are not here yet: the organisers have to supply them with the photograph rights (D-28).
+     * is `['name' => '...', 'title' => 'Miss ...']` (the title may be empty), `others` lists the other titles of the finale in the same form, and a place that is not known is simply left out. Editions one to four are not here yet: the organisers have to supply them with the photograph rights (D-28).
      * `archive_pending` lists the edition numbers that show as a placeholder card until then. Move a number out of it, and its
      * entry into `archive`, when its album arrives.
      */
@@ -129,7 +129,15 @@ return [
             'video' => null,
             'placings' => [
                 'consent' => true,
-                'queen' => ['name' => 'Da-Silva Aramide Rebecca', 'title' => 'Miss Ikorodu'],
+                'queen' => ['name' => 'Aramide DaSilva', 'title' => ''],
+                'first' => ['name' => 'Ololade Eniola Oduola', 'title' => ''],
+                'second' => ['name' => 'Itunu Temilade Owoyomi', 'title' => ''],
+                'others' => [
+                    ['name' => 'Glory Johnson', 'title' => 'Miss Culture'],
+                    ['name' => 'Omonike Ajasin', 'title' => 'Miss Tourism'],
+                    ['name' => 'Elufunke Awogoke', 'title' => 'Top Model'],
+                    ['name' => 'Itunu Aremu', 'title' => '5th Princess'],
+                ],
             ],
         ],
     ],

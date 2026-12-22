@@ -19,6 +19,7 @@ final class RouteCatalogue
             'GET /{locale}/rules' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/archive' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/contestants' => ['limit' => 'pages', 'cache' => 'public'],
+            'GET /{locale}/tickets' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/edition' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /health' => ['limit' => null, 'why' => 'It must answer when Redis is down', 'cache' => 'private'],
             'GET /health/scheduler' => ['limit' => null, 'why' => 'It must answer when Redis is down', 'cache' => 'private'],

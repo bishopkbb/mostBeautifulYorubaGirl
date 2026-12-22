@@ -5,6 +5,7 @@ use App\Http\Controllers\ContestantsController;
 use App\Http\Controllers\EditionController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\TicketsController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,7 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
         Route::get('/rules', PageController::class)->defaults('view', 'rules')->name('rules');
         Route::get('/archive', ArchiveController::class)->name('archive');
         Route::get('/contestants', ContestantsController::class)->name('contestants');
+        Route::get('/tickets', TicketsController::class)->name('tickets');
     });
 });
 
