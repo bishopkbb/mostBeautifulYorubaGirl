@@ -18,6 +18,7 @@
         <x-parts />
         <x-eligibility />
         <x-why />
+        <x-contestants />
         <section class="min-h-screen p-6"></section>
     </main>
 </body>

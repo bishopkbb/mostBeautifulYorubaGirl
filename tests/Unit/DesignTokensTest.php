@@ -151,3 +151,20 @@ it('keeps the words on the frosted card readable over the brightest part of the 
         ->and(contrast(tokens()['on-media']['dark'], $behind))->toBeGreaterThanOrEqual(4.5)
         ->and(contrast(tokens()['gold-bright']['dark'], $behind))->toBeGreaterThanOrEqual(3.0);
 });
+
+it('keeps the caption on each contestant card readable over a white photograph', function () {
+    $cards = (string) file_get_contents(resource_path('views/components/contestants.blade.php'));
+    preg_match('/via-scrim\/(\d+)/', $cards, $backing);
+    $strength = ((int) ($backing[1] ?? 0)) / 100;
+    $scrim = tokens()['scrim']['dark'];
+
+    // The weakest part of the gradient that still has words on it, over the brightest possible picture.
+    $behind = '#'.implode('', array_map(
+        fn (int $channel) => str_pad(dechex((int) round(255 * (1 - $strength) + hexdec(substr($scrim, 1 + $channel * 2, 2)) * $strength)), 2, '0', STR_PAD_LEFT),
+        [0, 1, 2],
+    ));
+
+    expect($strength)->toBeGreaterThan(0)
+        ->and(contrast(tokens()['on-media']['dark'], $behind))->toBeGreaterThanOrEqual(4.5)
+        ->and(contrast(tokens()['gold-bright']['dark'], $behind))->toBeGreaterThanOrEqual(4.5);
+});
