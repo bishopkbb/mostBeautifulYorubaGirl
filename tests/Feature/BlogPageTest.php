@@ -204,3 +204,33 @@ it('gives every article its own cover, so no picture repeats on the page, and ha
         expect(file_exists(public_path("images/$image-sm.webp")))->toBeTrue();
     }
 });
+
+it('shows the camp photographs under the camp article, each described, with its size so the page does not jump', function () {
+    $html = (string) get('/en/blog/inside-the-2026-camp')->assertOk()->getContent();
+
+    expect(substr_count($html, 'images/blog/camp/camp-'))->toBe(4);
+    expect($html)->toContain('alt="Six contestants in a row, their sashes reading Eko, Oyo, Ekiti, Ondo, Kwara and Osun"');
+    expect($html)->toContain('width="900" height="1200"');
+    expect($html)->toContain('six in all');
+
+    foreach (['camp-1', 'camp-2', 'camp-3', 'camp-4'] as $name) {
+        expect(file_exists(public_path("images/blog/camp/$name.webp")))->toBeTrue();
+    }
+    expect(substr_count((string) get('/en/blog/inside-the-ceremonial-experience-2026')->getContent(), 'images/blog/camp/'))->toBe(0);
+});
+
+it('marks a description that is only in English on the Yoruba page, and skips a photograph that is incomplete or has an unsafe name', function () {
+    $yoruba = (string) get('/yo/blog/inside-the-2026-camp')->getContent();
+    expect($yoruba)->toMatch('/<img [^>]*lang="en"/');
+
+    config(['blog.posts.2.photos' => [
+        ['name' => '../../etc/passwd', 'size' => [10, 10], 'alt' => ['en' => 'x']],
+        ['name' => 'camp/camp-1', 'size' => [0, 5], 'alt' => ['en' => 'x']],
+        ['name' => 'camp/camp-1', 'size' => [900, 1200]],
+        ['name' => 'camp/camp-1', 'size' => [900, 1200], 'alt' => ['en' => 'Kept']],
+    ]]);
+
+    $html = (string) get('/en/blog/inside-the-2026-camp')->getContent();
+    expect(substr_count($html, 'images/blog/camp/'))->toBe(1);
+    expect($html)->toContain('alt="Kept"');
+});

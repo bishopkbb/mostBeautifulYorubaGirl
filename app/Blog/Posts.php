@@ -12,7 +12,8 @@ use Carbon\CarbonImmutable;
  * @phpstan-type Link array{label: string, url: string}
  * @phpstan-type Press array{outlet: string, date: string, iso: string, headline: string, summary: string, url: string}
  * @phpstan-type Social array{date: string, iso: string, kind: string, by: string, account: string, platform: string, label: string|null, url: string}
- * @phpstan-type Post array{slug: string, date: string, iso: string, image: string, alt: string, title: string, summary: string, body: list<string>, english: bool, source: Link|null, video: string|null}
+ * @phpstan-type Image array{src: string, alt: string, width: int, height: int, english: bool}
+ * @phpstan-type Post array{slug: string, date: string, iso: string, image: string, alt: string, title: string, summary: string, body: list<string>, photos: list<Image>, english: bool, source: Link|null, video: string|null}
  */
 final class Posts
 {
@@ -167,11 +168,39 @@ final class Posts
             'title' => $title[0],
             'summary' => $summary[0],
             'body' => $paragraphs,
+            'photos' => $this->photos($entry['photos'] ?? null),
             'english' => $title[1] || $summary[1] || $body[1],
             'source' => is_array($source) && is_string($source['label'] ?? null) && is_string($source['url'] ?? null) && str_starts_with($source['url'], 'https://')
                 ? ['label' => $source['label'], 'url' => $source['url']] : null,
             'video' => is_string($video) && str_starts_with($video, 'https://') ? $video : null,
         ];
+    }
+
+    /**
+     * The pictures shown under an article, each with a description in the language of the page or else the English one.
+     *
+     * @return list<Image>
+     */
+    private function photos(mixed $photos): array
+    {
+        $images = [];
+
+        foreach (is_array($photos) ? $photos : [] as $photo) {
+            $size = is_array($photo) ? ($photo['size'] ?? null) : null;
+
+            if (! is_array($photo) || ! is_string($photo['name'] ?? null) || preg_match('#^[a-z0-9/-]+$#', $photo['name']) !== 1
+                || ! is_array($size) || ! is_int($size[0] ?? null) || ! is_int($size[1] ?? null) || $size[0] < 1 || $size[1] < 1) {
+                continue;
+            }
+
+            [$alt, $english] = $this->written($photo['alt'] ?? null);
+
+            if (is_string($alt)) {
+                $images[] = ['src' => asset("images/blog/{$photo['name']}.webp"), 'alt' => $alt, 'width' => $size[0], 'height' => $size[1], 'english' => $english];
+            }
+        }
+
+        return $images;
     }
 
     /**

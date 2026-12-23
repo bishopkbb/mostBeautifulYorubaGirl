@@ -3,7 +3,7 @@
 /*
  * The articles and the press coverage of the Blog page, newest first on the page whatever the order here. Until the admin panel keeps them (F6) they
  * are written here, and only from facts the owner has given: nothing is invented. `title`, `summary` and `body` (a list of
- * paragraphs) are written per language; a language that is missing falls back to English and the page says so. `image` is a
+ * paragraphs) are written per language; `photos` is an optional list of pictures of `public/images/blog` shown under the article, each with its `name`, its pixel `size` and a description `alt` per language; a language that is missing falls back to English and the page says so. `image` is a
  * picture of `public/images` that has a `-sm` size, `source` and `video` are optional links (https only).
  */
 return [
@@ -106,11 +106,17 @@ return [
             'title' => ['en' => 'Before the crown: inside the 2026 camp'],
             'summary' => ['en' => 'Culture, first aid, health and a little fun: how the contestants of the sixth edition spent their camp.'],
             'body' => ['en' => [
-                'Before the finale, the contestants of the sixth edition spent days in camp with the state representatives. The pageant shared reels of their training, of the morning devotion and of a playful election to choose a camp leader.',
+                'Before the finale, the contestants of the sixth edition spent days in camp with the state representatives, six in all, in sashes for Eko, Oyo, Ekiti, Ondo, Kwara and Osun. The pageant shared reels of their training, of the morning devotion and of a playful election to choose a camp leader.',
                 'One session, led by Adigun Oro, was about promoting Yoruba heritage as cultural ambassadors. Another, with Noosi Tiwantiwa and nurse Dejoke Ogunbiyi, covered personal hygiene and healthy living.',
                 'The Oyo State branch of the Nigerian Red Cross taught the contestants CPR.',
                 'Each finalist also made a short video about something distinctive in her state, for the Miss Influential award, which goes to the video with the highest combined engagement. Hours before the finale the contestants took a pampering session at Lush and Bloom.',
             ]],
+            'photos' => [
+                ['name' => 'camp/camp-1', 'size' => [900, 1200], 'alt' => ['en' => 'A contestant in a yellow patterned outfit and an MBYG Miss sash has her sash adjusted while two other contestants sit nearby with papers']],
+                ['name' => 'camp/camp-2', 'size' => [900, 1200], 'alt' => ['en' => 'A contestant in a green and purple dress and a Miss Osun sash stands in front of an Afro Arts Festival banner']],
+                ['name' => 'camp/camp-3', 'size' => [900, 1200], 'alt' => ['en' => 'Six contestants in a row, their sashes reading Eko, Oyo, Ekiti, Ondo, Kwara and Osun']],
+                ['name' => 'camp/camp-4', 'size' => [900, 1200], 'alt' => ['en' => 'The contestants of the six states posing together in front of a Most Beautiful Yoruba Girl banner']],
+            ],
             'source' => ['label' => 'Official MBYG Facebook page', 'url' => 'https://www.facebook.com/officialmbygpageant/posts/pfbid02q9QoLTfLwS7wFHSWkU2n7GdFdGerBZwJhtVywMhvZhcLy2o8tnvVkERmE8SRdbbMl'],
         ],
         [

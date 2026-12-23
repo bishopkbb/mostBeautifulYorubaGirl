@@ -26,6 +26,16 @@
                 @endif
             </div>
 
+            @if ($post['photos'] !== [])
+                <ul class="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-3 md:mt-20 md:grid-cols-4 md:gap-4">
+                    @foreach ($post['photos'] as $photo)
+                        <li data-scroll data-delay="{{ number_format($loop->index * 0.1, 2) }}" class="overflow-hidden bg-panel">
+                            <img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}" @if ($photo['english'] && $locale !== 'en') lang="en" @endif width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" loading="lazy" class="h-auto w-full object-cover">
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
             @if ($more !== [])
                 <section aria-labelledby="more-title" class="mx-auto mt-20 max-w-6xl border-t border-outline/40 pt-14 md:mt-28">
                     <h2 id="more-title" data-scroll="focus" class="text-center font-serif text-[clamp(1.5rem,3vw,2.25rem)] font-light text-heading">{{ __('ui.blog_more') }}</h2>
