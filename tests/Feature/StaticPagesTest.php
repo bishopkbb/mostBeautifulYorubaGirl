@@ -18,6 +18,7 @@ function innerPages(): array
         'Gallery' => ['gallery', 'Gallery', 'Àwọn Àwòrán'],
         'Blog' => ['blog', 'News and stories', 'Ìròyìn àti ìtàn'],
         'Sponsorship' => ['business', 'Partner with us', 'Ẹ darapọ̀ mọ́ wa'],
+        'Services' => ['services', 'What we offer our partners', 'Ohun tí a fi fún àwọn alábàáṣiṣẹ́pọ̀ wa'],
     ];
 }
 

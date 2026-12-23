@@ -18,6 +18,7 @@ final class RouteCatalogue
             'GET /{locale}/about' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/rules' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/business' => ['limit' => 'pages', 'cache' => 'public'],
+            'GET /{locale}/services' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/archive' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/contestants' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/tickets' => ['limit' => 'pages', 'cache' => 'public'],
