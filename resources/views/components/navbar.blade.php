@@ -63,7 +63,7 @@
                 >{{ $languageNames[$locale] }}</a>
             @endforeach
             <x-theme-switch bar />
-            <a href="{{ $contact }}" class="{{ $cta }}">{{ __('ui.nav_contact') }}</a>
+            <a href="{{ $contact }}" @if ($onContact) aria-current="page" @endif class="{{ $cta }} aria-[current=page]:bg-gold aria-[current=page]:text-on-gold">{{ __('ui.nav_contact') }}</a>
         </div>
 
         <div x-data="mobileMenu" class="lg:hidden">
@@ -114,7 +114,7 @@
 
                 <div class="mt-6 flex flex-col gap-3">
                     <a href="{{ $login }}" class="{{ $link }} justify-center">{{ __('ui.nav_login') }}</a>
-                    <a href="{{ $contact }}" class="rounded-full border border-gold px-5 py-2.5 text-center text-[0.75rem] font-bold uppercase tracking-[0.12em] text-gold hover:bg-gold hover:text-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.nav_contact') }}</a>
+                    <a href="{{ $contact }}" @if ($onContact) aria-current="page" @endif class="rounded-full border border-gold px-5 py-2.5 aria-[current=page]:bg-gold aria-[current=page]:text-on-gold text-center text-[0.75rem] font-bold uppercase tracking-[0.12em] text-gold hover:bg-gold hover:text-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.nav_contact') }}</a>
                 </div>
 
                 <div class="mt-6 flex items-center justify-between">

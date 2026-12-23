@@ -81,6 +81,7 @@ final class Navbar extends Component
             'home' => url('/'.app()->getLocale()),
             'login' => url('/account/login'),
             'contact' => url('/'.app()->getLocale().'/contact'),
+            'onContact' => $this->pathWithoutLanguage() === 'contact',
         ]);
     }
 

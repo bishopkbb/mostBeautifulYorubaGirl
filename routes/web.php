@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContestantsController;
 use App\Http\Controllers\EditionController;
 use App\Http\Controllers\GalleryController;
@@ -25,6 +26,7 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
         Route::get('/rules', PageController::class)->defaults('view', 'rules')->name('rules');
         Route::get('/business', PageController::class)->defaults('view', 'business')->name('business');
         Route::get('/services', PageController::class)->defaults('view', 'services')->name('services');
+        Route::get('/contact', ContactController::class)->name('contact');
         Route::get('/archive', ArchiveController::class)->name('archive');
         Route::get('/contestants', ContestantsController::class)->name('contestants');
         Route::get('/tickets', TicketsController::class)->name('tickets');

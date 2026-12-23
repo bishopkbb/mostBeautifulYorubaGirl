@@ -102,7 +102,7 @@ it('names each social link for a screen reader, in both languages', function () 
 
 it('starts clear over a page that has a hero and solid on other pages', function () {
     expect((string) get('/en')->getContent())->toContain('data-overlay="true"')->toContain('data-state="clear"');
-    expect((string) view('components.navbar', ['items' => [], 'languages' => [], 'languageNames' => [], 'socials' => [], 'home' => '/', 'login' => '/', 'contact' => '/', 'overlay' => false])->render())
+    expect((string) view('components.navbar', ['items' => [], 'languages' => [], 'languageNames' => [], 'socials' => [], 'home' => '/', 'login' => '/', 'contact' => '/', 'onContact' => false, 'overlay' => false])->render())
         ->toContain('data-overlay="false"')->toContain('data-state="solid"');
 });
 
