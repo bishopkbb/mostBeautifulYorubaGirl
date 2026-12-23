@@ -188,7 +188,7 @@ function leadsTo(string $folder, string $page, string $address): string
         }
     }
 
-    return implode('/', $parts);
+    return (str_starts_with($folder, '/') ? '/' : '').implode('/', $parts);
 }
 
 it('writes every link from its page when asked, so the folder works in any subfolder or from a disk', function () {
