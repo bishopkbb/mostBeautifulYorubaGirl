@@ -3,6 +3,7 @@
 use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\ContestantsController;
 use App\Http\Controllers\EditionController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\TicketsController;
@@ -24,6 +25,7 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
         Route::get('/archive', ArchiveController::class)->name('archive');
         Route::get('/contestants', ContestantsController::class)->name('contestants');
         Route::get('/tickets', TicketsController::class)->name('tickets');
+        Route::get('/gallery', GalleryController::class)->name('gallery');
     });
 });
 
