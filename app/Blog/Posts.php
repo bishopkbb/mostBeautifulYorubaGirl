@@ -11,7 +11,7 @@ use Carbon\CarbonImmutable;
  *
  * @phpstan-type Link array{label: string, url: string}
  * @phpstan-type Press array{outlet: string, date: string, iso: string, headline: string, summary: string, url: string}
- * @phpstan-type Social array{date: string, iso: string, kind: string, by: string, account: string, url: string}
+ * @phpstan-type Social array{date: string, iso: string, kind: string, by: string, account: string, platform: string, label: string|null, url: string}
  * @phpstan-type Post array{slug: string, date: string, iso: string, image: string, alt: string, title: string, summary: string, body: list<string>, english: bool, source: Link|null, video: string|null}
  */
 final class Posts
@@ -62,7 +62,8 @@ final class Posts
     }
 
     /**
-     * The social media posts, newest first. Only an https address of Instagram is accepted, and the account is read from it.
+     * The social media posts, newest first. Only an https address of Instagram (a post or a reel) or of Facebook (a post of
+     * the pageant's page, or a reel) is accepted. The platform and the account are read from the address.
      *
      * @return list<Social>
      */
@@ -75,18 +76,34 @@ final class Posts
                 continue;
             }
 
-            [$date, $kind, $by, $url] = [$entry['date'] ?? null, $entry['kind'] ?? null, $entry['by'] ?? null, $entry['url'] ?? null];
+            [$date, $kind, $by, $url, $label] = [$entry['date'] ?? null, $entry['kind'] ?? null, $entry['by'] ?? null, $entry['url'] ?? null, $entry['label'] ?? null];
 
-            if (! is_string($date) || ! in_array($kind, ['reel', 'photo', 'carousel'], true) || ! is_string($by) || ! is_string($url)
-                || preg_match('#^https://www\.instagram\.com/([A-Za-z0-9._]+)/(?:reel|p)/[A-Za-z0-9_-]+/$#', $url, $match) !== 1) {
+            if (! is_string($date) || ! in_array($kind, ['reel', 'photo', 'carousel', 'post'], true) || ! is_string($by) || ! is_string($url)) {
+                continue;
+            }
+
+            if (preg_match('#^https://www\.instagram\.com/([A-Za-z0-9._]+)/(?:reel|p)/[A-Za-z0-9_-]+/$#', $url, $match) === 1) {
+                [$platform, $account] = ['instagram', $match[1]];
+            } elseif (preg_match('#^https://www\.facebook\.com/(?:officialmbygpageant/posts/pfbid[A-Za-z0-9]+|reel/[0-9]+/)$#', $url) === 1) {
+                [$platform, $account] = ['facebook', str_contains($url, '/officialmbygpageant/') ? 'officialmbygpageant' : ''];
+            } else {
                 continue;
             }
 
             $day = CarbonImmutable::parse($date, Dates::ZONE);
-            $items[] = ['date' => Dates::readable($day, false), 'iso' => $day->toDateString(), 'kind' => $kind, 'by' => $by, 'account' => $match[1], 'url' => $url];
+            $items[] = [
+                'date' => Dates::readable($day, false),
+                'iso' => $day->toDateString(),
+                'kind' => $kind,
+                'by' => $by,
+                'account' => $account,
+                'platform' => $platform,
+                'label' => is_string($label) && $label !== '' ? $label : null,
+                'url' => $url,
+            ];
         }
 
-        usort($items, fn (array $first, array $second) => $second['iso'] <=> $first['iso']);
+        usort($items, fn (array $first, array $second) => [$second['iso'], $first['url']] <=> [$first['iso'], $second['url']]);
 
         return $items;
     }

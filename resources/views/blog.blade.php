@@ -1,6 +1,7 @@
 @php
     $locale = app()->getLocale();
-    $kinds = ['reel' => __('ui.blog_kind_reel'), 'photo' => __('ui.blog_kind_photo'), 'carousel' => __('ui.blog_kind_carousel')];
+    $kinds = ['reel' => __('ui.blog_kind_reel'), 'photo' => __('ui.blog_kind_photo'), 'carousel' => __('ui.blog_kind_carousel'), 'post' => __('ui.blog_kind_post')];
+    $opens = ['instagram' => __('ui.blog_social_open'), 'facebook' => __('ui.blog_social_open_facebook')];
 @endphp
 <x-page :title="__('ui.blog_meta_title')" :description="__('ui.blog_meta_description')" path="/blog">
     <x-page-hero :eyebrow="__('ui.blog_eyebrow')" :title="__('ui.blog_title')" :intro="__('ui.blog_intro')" />
@@ -46,11 +47,16 @@
                                     <span aria-hidden="true" class="pointer-events-none absolute size-40 rounded-full bg-gold/25 blur-2xl transition-all duration-700 group-hover:scale-150 group-hover:bg-gold/40 {{ ['-right-10 -top-10', '-left-12 top-1/4', '-right-14 top-1/2', 'left-1/4 -top-14'][$loop->index % 4] }}"></span>
                                     <span aria-hidden="true" class="pointer-events-none absolute size-44 rounded-full bg-gold-deep/30 blur-3xl transition-all duration-700 group-hover:scale-125 {{ ['-bottom-16 -left-10', '-bottom-12 right-0', '-bottom-20 left-1/3', '-bottom-14 -left-14'][$loop->index % 4] }}"></span>
                                     <span aria-hidden="true" class="pointer-events-none absolute inset-x-5 top-1/2 h-px origin-left scale-x-0 bg-gold/60 transition-transform duration-700 group-hover:scale-x-100"></span>
-                                    <span class="relative flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold-bright"><x-icon name="instagram" class="size-5" />{{ $kinds[$item['kind']] }}</span>
+                                    <span class="relative flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold-bright"><x-icon :name="$item['platform']" class="size-5" />{{ $kinds[$item['kind']] }}</span>
                                     <span class="relative">
-                                        <span class="block font-serif text-[1.2rem] leading-snug md:text-[1.35rem]">{{ $item['by'] }}</span>
-                                        <span class="mt-1 block text-[0.8rem] text-on-media/75">{{ '@'.$item['account'] }} · <time datetime="{{ $item['iso'] }}">{{ $item['date'] }}</time></span>
-                                        <span class="mt-4 inline-flex border-b border-gold pb-0.5 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-on-media group-hover:text-gold-bright">{{ __('ui.blog_social_open') }}<span class="sr-only"> ({{ $item['by'] }}, {{ $item['date'] }}, {{ __('ui.new_tab') }})</span></span>
+                                        @if ($item['label'])
+                                            <span @if ($locale !== 'en') lang="en" @endif class="block font-serif text-[1.2rem] leading-snug md:text-[1.35rem]">{{ $item['label'] }}</span>
+                                            <span class="mt-2 block text-[0.8rem] text-on-media/75">{{ $item['by'] }} · <time datetime="{{ $item['iso'] }}">{{ $item['date'] }}</time></span>
+                                        @else
+                                            <span class="block font-serif text-[1.2rem] leading-snug md:text-[1.35rem]">{{ $item['by'] }}</span>
+                                            <span class="mt-1 block text-[0.8rem] text-on-media/75">{{ '@'.$item['account'] }} · <time datetime="{{ $item['iso'] }}">{{ $item['date'] }}</time></span>
+                                        @endif
+                                        <span class="mt-4 inline-flex border-b border-gold pb-0.5 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-on-media group-hover:text-gold-bright">{{ $opens[$item['platform']] }}<span class="sr-only"> ({{ $item['label'] ?? $item['by'] }}, {{ $item['date'] }}, {{ __('ui.new_tab') }})</span></span>
                                     </span>
                                 </a>
                             </li>

@@ -103,6 +103,8 @@ return [
      * entry into `archive`, when its album arrives.
      */
     'archive_pending' => [1, 2, 3, 4],
+    // The year of each edition that has a placeholder card, from the pageant's own posts: it began in 2021, and the fifth edition was 2025.
+    'archive_years' => [1 => 2021, 2 => 2022, 3 => 2023, 4 => 2024],
     'archive' => [
         [
             'year' => 2026,
@@ -125,7 +127,7 @@ return [
             'image' => 'archive-2025',
             'alt' => ['en' => 'The 2025 queen, seated with her crown and sceptre, between the first and second runners-up', 'yo' => 'Ayaba 2025, tí ó jókòó pẹ̀lú adé àti ọ̀pá àṣẹ rẹ̀, láàárín àwọn tó tẹ̀lé e àkọ́kọ́ àti ìkejì'],
             'strip' => ['g2', 'g4', 'g6', 'g8'],
-            'finale' => ['venue' => 'Ibadan'],
+            'finale' => ['date' => '2025-11-30', 'venue' => 'Jogor Centre, Ibadan'],
             'video' => null,
             'placings' => [
                 'consent' => true,

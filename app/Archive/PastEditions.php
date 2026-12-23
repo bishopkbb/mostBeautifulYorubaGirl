@@ -16,25 +16,26 @@ use Carbon\CarbonImmutable;
 final class PastEditions
 {
     /**
-     * The numbers of the editions that have no album yet and show as a placeholder, in order, never one that is already in
-     * the archive.
+     * The editions that have no album yet and show as a placeholder, in order, never one that is already in the archive, each
+     * with its year when it is known.
      *
-     * @return list<int>
+     * @return list<array{number: int, year: int|null}>
      */
     public function pending(): array
     {
         $shown = array_column($this->all(), 'number');
-        $pending = [];
+        $years = config()->array('site.archive_years');
+        $numbers = [];
 
         foreach (config()->array('site.archive_pending') as $number) {
             if (is_int($number) && ! in_array($number, $shown, true)) {
-                $pending[] = $number;
+                $numbers[] = $number;
             }
         }
 
-        sort($pending);
+        sort($numbers);
 
-        return $pending;
+        return array_map(fn (int $number) => ['number' => $number, 'year' => is_int($years[$number] ?? null) ? $years[$number] : null], $numbers);
     }
 
     /** @return list<Edition> */

@@ -97,11 +97,11 @@
 
                     @if ($pending !== [])
                         <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                            @foreach ($pending as $number)
+                            @foreach ($pending as $card)
                                 <li data-scroll data-delay="{{ number_format($loop->index * 0.1, 2) }}" class="flex flex-col items-center border border-dashed border-ink-muted/60 px-6 py-10 text-center">
                                     <span class="flex size-16 items-center justify-center rounded-full bg-panel text-accent"><x-icon name="crown" class="size-8" /></span>
-                                    <h3 class="mt-5 font-serif text-2xl font-light text-heading">{{ $ordinals[$number] ?? __('ui.archive_edition_n', ['number' => $number]) }}</h3>
-                                    <p class="mt-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-ink-muted">{{ __('ui.archive_year_tbc') }}</p>
+                                    <h3 class="mt-5 font-serif text-2xl font-light text-heading">{{ $ordinals[$card['number']] ?? __('ui.archive_edition_n', ['number' => $card['number']]) }}</h3>
+                                    <p class="mt-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-ink-muted">{{ $card['year'] ?? __('ui.archive_year_tbc') }}</p>
                                     <p class="mt-4 text-[0.95rem] leading-relaxed text-ink">{{ __('ui.archive_soon') }}</p>
                                 </li>
                             @endforeach

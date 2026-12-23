@@ -1,7 +1,7 @@
 @php
     $locale = app()->getLocale();
     $bullets = [
-        'who' => ['title' => __('ui.rules_s1_title'), 'items' => [__('ui.rules_s1_1'), __('ui.rules_s1_2'), __('ui.rules_s1_3'), __('ui.rules_s1_4')]],
+        'who' => ['title' => __('ui.rules_s1_title'), 'items' => [__('ui.rules_s1_1'), __('ui.rules_s1_2'), __('ui.rules_s1_3'), __('ui.rules_s1_4'), __('ui.rules_s1_5'), __('ui.rules_s1_6'), __('ui.rules_s1_7')]],
         'register' => ['title' => __('ui.rules_s2_title'), 'steps' => [__('ui.rules_s2_1'), __('ui.rules_s2_2'), __('ui.rules_s2_3'), __('ui.rules_s2_4'), __('ui.rules_s2_5')]],
         'number' => ['title' => __('ui.rules_s3_title'), 'items' => [__('ui.rules_s3_1'), __('ui.rules_s3_2'), __('ui.rules_s3_3')]],
         'stages' => ['title' => __('ui.rules_s4_title'), 'text' => __('ui.rules_s4_1'), 'link' => [url("/$locale/edition"), __('ui.rules_s4_link')]],
@@ -10,7 +10,7 @@
         'windows' => ['title' => __('ui.rules_s7_title'), 'items' => [__('ui.rules_s7_1'), __('ui.rules_s7_2'), __('ui.rules_s7_3')]],
         'information' => ['title' => __('ui.rules_s8_title'), 'items' => [__('ui.rules_s8_1'), __('ui.rules_s8_2')], 'link' => [url("/$locale/privacy"), __('ui.rules_s8_link')]],
     ];
-    $pending = [__('ui.rules_s9_1'), __('ui.rules_s9_2'), __('ui.rules_s9_3'), __('ui.rules_s9_4')];
+    $pending = [__('ui.rules_s9_1'), __('ui.rules_s9_2'), __('ui.rules_s9_3'), __('ui.rules_s9_4'), __('ui.rules_s9_5')];
     $contents = array_merge(array_map(fn (array $section) => $section['title'], $bullets), ['tbc' => __('ui.rules_s9_title')]);
 @endphp
 <x-page :title="__('ui.rules_meta_title')" :description="__('ui.rules_meta_description')" path="/rules">

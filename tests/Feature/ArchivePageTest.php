@@ -12,7 +12,7 @@ it('shows the editions newest first, each with its number, year and finale photo
     expect(file_exists(public_path('images/archive-2025-sm.webp')))->toBeTrue();
 });
 
-it('shows four placeholder cards for the editions that have no album yet, in order, with no photograph and no year', function () {
+it('shows four placeholder cards for the editions that have no album yet, in order, with their year and no photograph', function () {
     $html = (string) get('/en/archive')->getContent();
     $section = explode('</section>', explode('aria-labelledby="earlier-title"', $html)[1])[0];
 
@@ -23,13 +23,14 @@ it('shows four placeholder cards for the editions that have no album yet, in ord
         }
     }
     expect(substr_count($section, 'Winners and photographs coming soon.'))->toBe(4);
-    expect(substr_count($section, 'Year to be added'))->toBe(4);
+    expect($section)->not->toContain('Year to be added');
     expect($section)->not->toContain('<img');
-    expect(preg_match('/\b(19|20)\d{2}\b/', strip_tags($section)))->toBe(0);
+    expect(preg_match_all('/\b(19|20)\d{2}\b/', strip_tags($section), $years))->toBe(4);
+    expect($years[0])->toBe(['2021', '2022', '2023', '2024']);
 });
 
 it('speaks Yoruba on the Yoruba page', function () {
-    get('/yo/archive')->assertSee('Ẹ̀dà kẹfà')->assertSee('Ẹ̀dà àkọ́kọ́')->assertSee('A ó fi ọdún kún un')->assertSee('Àwọn olùborí àti àwọn fọ́tò ń bọ̀ láìpẹ́.');
+    get('/yo/archive')->assertSee('Ẹ̀dà kẹfà')->assertSee('Ẹ̀dà àkọ́kọ́')->assertSee('2021')->assertSee('Àwọn olùborí àti àwọn fọ́tò ń bọ̀ láìpẹ́.');
 });
 
 it('takes an edition out of the placeholders once it is in the archive', function () {
@@ -39,7 +40,23 @@ it('takes an edition out of the placeholders once it is in the archive', functio
     $section = explode('</section>', explode('aria-labelledby="earlier-title"', $html)[1])[0];
 
     expect($section)->not->toContain('Fifth edition');
-    expect(substr_count($section, 'Year to be added'))->toBe(4);
+    expect(substr_count($section, 'Year to be added'))->toBe(0);
+});
+
+it('says the year is to be added for a placeholder whose year is not known', function () {
+    config(['site.archive_years' => [1 => 2021, 3 => 2023]]);
+
+    $html = (string) get('/en/archive')->getContent();
+    $section = explode('</section>', explode('aria-labelledby="earlier-title"', $html)[1])[0];
+
+    expect(substr_count($section, 'Year to be added'))->toBe(2);
+    expect($section)->toContain('2021')->toContain('2023');
+    expect($section)->not->toContain('2022');
+    expect($section)->not->toContain('2024');
+});
+
+it('names the place and the date of the 2025 finale', function () {
+    expect((string) get('/en/archive')->getContent())->toContain('30 November 2025 · Jogor Centre, Ibadan');
 });
 
 it('names the queen and the runners-up of 2026 with their titles, and the finale date and place', function () {

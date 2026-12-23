@@ -6,6 +6,7 @@ it('lists the articles newest first, the latest one marked, each with its date, 
     $html = (string) get('/en/blog')->assertOk()->getContent();
 
     expect(strpos($html, 'Esther Akinwale of Lagos'))->toBeLessThan((int) strpos($html, 'Aramide DaSilva of Lagos'));
+    expect(substr_count($html, '<article'))->toBe(8);
     expect(substr_count($html, 'Latest'))->toBe(1);
     expect($html)->toContain('<time datetime="2026-11-15">15 November 2026</time>');
     expect($html)->toContain('href="'.url('/en/blog/esther-akinwale-crowned-2026').'"');
@@ -17,7 +18,7 @@ it('shows an article with its paragraphs, its video and the other article', func
 
     expect($html)->toContain('De Signature Tower, Jericho, Ibadan')->toContain('Miss Ekiti')->toContain('Miss Oyo');
     expect($html)->toContain('href="https://www.facebook.com/watch/?v=1147864077727230" target="_blank" rel="noopener"');
-    expect($html)->toContain('More from the blog')->toContain('href="'.url('/en/blog/aramide-dasilva-crowned-2025').'"');
+    expect($html)->toContain('More from the blog')->toContain('href="'.url('/en/blog/the-pageant-in-dates').'"');
     $more = explode('</section>', explode('aria-labelledby="more-title"', $html)[1])[0];
     expect($more)->not->toContain('esther-akinwale-crowned-2026');
 });
@@ -45,11 +46,12 @@ it('says in Yoruba, on the page and in the language of the text, that an article
 });
 
 it('uses the text of the language of the page when an article has one', function () {
-    config(['blog.posts.1.title.yo' => 'Ayaba tuntun', 'blog.posts.1.summary.yo' => 'Àkótán', 'blog.posts.1.body.yo' => ['Ìpínrọ̀ kan.']]);
+    config(['blog.posts.6.title.yo' => 'Ayaba tuntun', 'blog.posts.6.summary.yo' => 'Àkótán', 'blog.posts.6.body.yo' => ['Ìpínrọ̀ kan.']]);
 
     $html = (string) get('/yo/blog/esther-akinwale-crowned-2026')->getContent();
 
-    expect($html)->toContain('Ayaba tuntun')->toContain('Ìpínrọ̀ kan.');
+    expect($html)->toContain('Ayaba tuntun');
+    expect($html)->toContain('Ìpínrọ̀ kan.');
     expect($html)->not->toContain('Àpilẹ̀kọ yìí wà ní èdè Gẹ̀ẹ́sì nìkan.');
 });
 
@@ -91,7 +93,8 @@ it('shows the social media posts as cards that link to the original, crediting w
     $social = explode('</section>', explode('aria-labelledby="social-title"', $html)[1])[0];
 
     expect(substr_count($social, 'href="https://www.instagram.com/'))->toBe(11);
-    expect(substr_count($social, 'target="_blank" rel="noopener"'))->toBe(11);
+    expect(substr_count($social, 'href="https://www.facebook.com/'))->toBe(15);
+    expect(substr_count($social, 'target="_blank" rel="noopener"'))->toBe(26);
     expect($social)->toContain('href="https://www.instagram.com/mostbeautifulyorubagirl/reel/DhLc43UCkjo/"');
     expect($social)->toContain('FluxITV')->toContain('@fluxitv')->toContain('IBADAN PEOPLE AND LIFESTYLE');
     expect($social)->toContain('<time datetime="2026-12-20">20 December 2026</time>');
@@ -123,4 +126,81 @@ it('has no social section when there is nothing to show, and an article that exp
     $post = (string) get('/en/blog/why-queen-mide-adeleke-created-the-pageant')->assertOk()->getContent();
     expect($post)->toContain('13 November 2022')->toContain('New Telegraph');
     expect($post)->not->toMatch('/CEO/');
+});
+
+it('shows the posts of the official Facebook page with a short label, who posted and when, in the language of the page', function () {
+    $html = (string) get('/en/blog')->getContent();
+    $social = explode('</section>', explode('aria-labelledby="social-title"', $html)[1])[0];
+
+    expect($social)->toContain('Many Seeds, One Forest')->toContain('CPR training at camp')->toContain('Finale tickets');
+    expect($social)->toContain('Most Beautiful Yoruba Girl Pageant · <time datetime="2026-11-15">15 November 2026</time>');
+    expect($social)->toContain('View on Facebook')->toContain('View on Instagram');
+    expect($social)->toContain('href="https://www.facebook.com/reel/2803571333392983/"');
+
+    $yoruba = explode('</section>', explode('aria-labelledby="social-title"', (string) get('/yo/blog')->getContent())[1])[0];
+    expect($yoruba)->toContain('Wo lórí Facebook');
+    expect($yoruba)->toMatch('/<span\s+lang="en"/');
+});
+
+it('accepts only the reels and the posts of the pageant page on Facebook', function () {
+    config(['blog.social' => [
+        ['date' => '2026-12-01', 'kind' => 'reel', 'by' => 'Ok', 'label' => 'Fine', 'url' => 'https://www.facebook.com/reel/1234567890/'],
+        ['date' => '2026-12-02', 'kind' => 'post', 'by' => 'Ok', 'label' => 'Fine post', 'url' => 'https://www.facebook.com/officialmbygpageant/posts/pfbid02AbC'],
+        ['date' => '2026-12-03', 'kind' => 'post', 'by' => 'Else', 'label' => 'Someone else', 'url' => 'https://www.facebook.com/somebody/posts/pfbid02AbC'],
+        ['date' => '2026-12-04', 'kind' => 'reel', 'by' => 'Tricky', 'label' => 'Tricky', 'url' => 'https://www.facebook.com.evil.example/reel/123/'],
+        ['date' => '2026-12-05', 'kind' => 'reel', 'by' => 'Plain', 'label' => 'Plain', 'url' => 'http://www.facebook.com/reel/123/'],
+    ]]);
+
+    $social = explode('</section>', explode('aria-labelledby="social-title"', (string) get('/en/blog')->getContent())[1])[0];
+
+    expect(substr_count($social, 'href="'))->toBe(2);
+    expect($social)->toContain('Fine post');
+    expect($social)->not->toContain('Someone else');
+    expect($social)->not->toContain('evil.example');
+});
+
+it('tells the story of the pageant in dates, only from what the pageant has said', function () {
+    $html = (string) get('/en/blog/the-pageant-in-dates')->assertOk()->getContent();
+
+    foreach (['began in 2021', '13 November 2022', 'December 2023', 'December 2024', '25 September 2025', 'planned for 30 November 2025', '15 November 2026'] as $fact) {
+        expect($html)->toContain($fact);
+    }
+    expect(strpos($html, 'began in 2021'))->toBeLessThan((int) strpos($html, '15 November 2026'));
+    expect($html)->not->toMatch('/\bCEO\b/');
+    expect($html)->not->toContain('mbygpageant.com');
+});
+
+it('has the articles on the finale, the camp, the queens’ projects and the Afro-Arts Gala', function () {
+    foreach ([
+        'inside-the-ceremonial-experience-2026' => ['The Ceremonial Experience', 'Adire carpet at 12 noon', 'Temiloluwa Idowu Daramola'],
+        'inside-the-2026-camp' => ['CPR', 'Adigun Oro', 'Miss Influential'],
+        'beyond-the-crown-the-queens-projects' => ['Many Seeds, One Forest', 'first of its queens in five years', 'Queen Itunu Owoyomi'],
+        'afro-arts-gala-first-edition' => ['The Jagz', 'creatives symposium', '12 September'],
+    ] as $slug => $facts) {
+        $html = (string) get("/en/blog/$slug")->assertOk()->getContent();
+
+        foreach ($facts as $fact) {
+            expect($html)->toContain($fact);
+        }
+        expect($html)->toContain('Official MBYG Facebook page');
+    }
+});
+
+it('puts the newest article first and the latest event of the pageant before older ones', function () {
+    $html = (string) get('/en/blog')->getContent();
+
+    expect(strpos($html, 'The Most Beautiful Yoruba Girl in dates'))->toBeLessThan((int) strpos($html, 'Inside The Ceremonial Experience'));
+    expect(strpos($html, 'Inside The Ceremonial Experience'))->toBeLessThan((int) strpos($html, 'Afro-Arts Gala 1.0'));
+    expect(strpos($html, 'Afro-Arts Gala 1.0'))->toBeLessThan((int) strpos($html, 'Why Queen Mide Adeleke'));
+});
+
+it('gives every article its own cover, so no picture repeats on the page, and has each cover in both sizes', function () {
+    $images = array_values(array_filter(array_column(config()->array('blog.posts'), 'image'), 'is_string'));
+
+    expect($images)->toHaveCount(count(array_unique($images)));
+
+    foreach ($images as $image) {
+        expect(file_exists(public_path("images/$image.webp")))->toBeTrue();
+        expect(file_exists(public_path("images/$image-sm.webp")))->toBeTrue();
+    }
 });
