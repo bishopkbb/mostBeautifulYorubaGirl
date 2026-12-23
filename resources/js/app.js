@@ -1,4 +1,5 @@
 import Alpine from '@alpinejs/csp';
+import account from './account';
 import carousel from './carousel';
 import contestants from './contestants';
 import contact from './contact';
@@ -28,6 +29,7 @@ Alpine.data('toc', toc);
 Alpine.data('contestantFilter', contestants);
 Alpine.data('gallery', gallery);
 Alpine.data('contactForm', contact);
+Alpine.data('accountForm', account);
 Alpine.start();
 scroll();
 parallax();

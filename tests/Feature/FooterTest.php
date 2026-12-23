@@ -25,7 +25,7 @@ it('links to the same addresses as the main menu', function () {
     foreach (['about', 'rules', 'archive', 'edition', 'contestants', 'tickets', 'business', 'services', 'gallery', 'blog', 'privacy', 'terms'] as $page) {
         expect($footer)->toContain('href="'.url("/yo/$page").'"');
     }
-    expect($footer)->toContain('href="'.url('/account/login').'"')->toContain('href="'.url('/account/register').'"');
+    expect($footer)->toContain('href="'.url('/yo/account/login').'"')->toContain('href="'.url('/yo/account/register').'"');
 });
 
 it('gives the contact details, the social links in a new tab, and the year', function () {

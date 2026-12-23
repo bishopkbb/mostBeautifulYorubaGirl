@@ -40,7 +40,7 @@ it('puts only a light fade at the top and one rising from the bottom over the vi
 });
 
 it('offers to register and to meet the contestants, in the language of the page', function () {
-    get('/en')->assertSee('href="'.url('/account/register').'"', false)->assertSee('href="'.url('/en/contestants').'"', false)->assertSee('Meet the contestants');
+    get('/en')->assertSee('href="'.url('/en/account/register').'"', false)->assertSee('href="'.url('/en/contestants').'"', false)->assertSee('Meet the contestants');
     get('/yo')->assertSee('href="'.url('/yo/contestants').'"', false)->assertSee('Pàdé àwọn olùdíje');
 });
 

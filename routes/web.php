@@ -38,6 +38,14 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
     });
 });
 
+// The contestant area: forms that will carry a session and a token, so never shared or kept (4.1). The language is in the address (D-67).
+Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:no_store;private'])
+    ->prefix('{locale}/account')->where(['locale' => collect(config()->array('app.locales'))->join('|')])
+    ->group(function () {
+        Route::get('/register', PageController::class)->defaults('view', 'account.register')->name('register');
+        Route::get('/login', PageController::class)->defaults('view', 'account.login')->name('login');
+    });
+
 // A window can open or close at any second, so this page may be shared for 5 seconds only (7.3).
 Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_maxage=5'])
     ->prefix('{locale}')->where(['locale' => collect(config()->array('app.locales'))->join('|')])

@@ -28,6 +28,8 @@ final class RouteCatalogue
             'GET /{locale}/gallery' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/blog' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/blog/{slug}' => ['limit' => 'pages', 'cache' => 'public'],
+            'GET /{locale}/account/register' => ['limit' => 'pages', 'cache' => 'private'],
+            'GET /{locale}/account/login' => ['limit' => 'pages', 'cache' => 'private'],
             'GET /{locale}/edition' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /health' => ['limit' => null, 'why' => 'It must answer when Redis is down', 'cache' => 'private'],
             'GET /health/scheduler' => ['limit' => null, 'why' => 'It must answer when Redis is down', 'cache' => 'private'],

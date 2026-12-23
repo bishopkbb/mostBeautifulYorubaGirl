@@ -37,7 +37,7 @@ describe('hero', () => {
         assert.ok((await page.locator('section').first().boundingBox()).height >= DESKTOP.height, 'the hero is shorter than the screen');
 
         await page.waitForFunction(() => [...document.querySelectorAll('[data-reveal]')].every((element) => getComputedStyle(element).opacity === '1'), null, { timeout: 5000 });
-        assert.equal(await page.getByRole('link', { name: 'Register now' }).last().getAttribute('href'), `${base}/account/register`);
+        assert.equal(await page.getByRole('link', { name: 'Register now' }).last().getAttribute('href'), `${base}/en/account/register`);
         assert.equal(await page.getByRole('link', { name: 'Meet the contestants' }).getAttribute('href'), `${base}/en/contestants`);
         assert.deepEqual(problems, []);
         await context.close();

@@ -32,7 +32,7 @@ final class Navbar extends Component
                 ['label' => __('ui.nav_edition'), 'path' => 'edition'],
                 ['label' => __('ui.nav_contestants'), 'path' => 'contestants'],
                 ['label' => __('ui.nav_tickets'), 'path' => 'tickets'],
-                ['label' => __('ui.nav_apply'), 'url' => '/account/register'],
+                ['label' => __('ui.nav_apply'), 'path' => 'account/register'],
             ]],
             ['label' => __('ui.nav_business'), 'children' => [
                 ['label' => __('ui.nav_sponsorship'), 'path' => 'business'],
@@ -79,7 +79,7 @@ final class Navbar extends Component
             'languageNames' => self::LANGUAGE_NAMES,
             'socials' => $this->socials(),
             'home' => url('/'.app()->getLocale()),
-            'login' => url('/account/login'),
+            'login' => url('/'.app()->getLocale().'/account/login'),
             'contact' => url('/'.app()->getLocale().'/contact'),
             'onContact' => $this->pathWithoutLanguage() === 'contact',
         ]);

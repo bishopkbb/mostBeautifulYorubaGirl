@@ -72,7 +72,7 @@ describe('navigation bar', () => {
             assert.equal(await nav(page).getByRole('link', { name, exact: true }).isVisible(), true, name);
         }
         assert.equal(await group.getAttribute('aria-expanded'), 'true');
-        assert.equal(await nav(page).getByRole('link', { name: 'Apply', exact: true }).getAttribute('href'), `${base}/account/register`);
+        assert.equal(await nav(page).getByRole('link', { name: 'Apply', exact: true }).getAttribute('href'), `${base}/en/account/register`);
 
         await page.mouse.move(700, 600);
         await page.waitForTimeout(400);

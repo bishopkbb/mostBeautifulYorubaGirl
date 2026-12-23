@@ -24,7 +24,7 @@ final class Hero extends Component
         return view('components.hero', [
             'video' => $this->video(),
             'poster' => asset(config()->string('site.hero.poster')),
-            'register' => url('/account/register'),
+            'register' => url('/'.app()->getLocale().'/account/register'),
             'contestants' => url('/'.app()->getLocale().'/contestants'),
         ]);
     }

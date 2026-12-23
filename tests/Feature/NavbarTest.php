@@ -29,7 +29,7 @@ it('links each page under the language of the visitor, and Apply to the account 
     $menu = menuAt('/yo', 'yo');
 
     expect(array_column($menu[0]['children'], 'url'))->toBe([url('/yo/about'), url('/yo/rules'), url('/yo/archive')])
-        ->and($menu[1]['children'][3]['url'])->toBe(url('/account/register'))
+        ->and($menu[1]['children'][3]['url'])->toBe(url('/yo/account/register'))
         ->and($menu[3]['url'])->toBe(url('/yo/gallery'))
         ->and($menu[4]['url'])->toBe(url('/yo/blog'));
 });
@@ -74,7 +74,7 @@ it('links to each language, marks the one in use, and sends visitors to sign in 
     $html = (string) get($path)->assertOk()->getContent();
 
     expect($html)->toContain('href="'.url('/en').'"')->toContain('href="'.url('/yo').'"')
-        ->toContain('href="'.url('/account/login').'"')->toContain('href="'.url('/account/register').'"')
+        ->toContain('href="'.url("/$current/account/login").'"')->toContain('href="'.url("/$current/account/register").'"')
         ->toMatch("/lang=\"$current\"\\s+hreflang=\"$current\"\\s+aria-current=\"true\"/");
 })->with([
     'the root is English' => ['/', 'en'],
