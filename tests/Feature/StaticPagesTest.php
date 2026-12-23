@@ -16,6 +16,7 @@ function innerPages(): array
         'Contestants' => ['contestants', 'The contestants', 'Àwọn olùdíje'],
         'Tickets' => ['tickets', 'Tickets', 'Tíkẹ́ẹ̀tì'],
         'Gallery' => ['gallery', 'Gallery', 'Àwọn Àwòrán'],
+        'Blog' => ['blog', 'News and stories', 'Ìròyìn àti ìtàn'],
     ];
 }
 

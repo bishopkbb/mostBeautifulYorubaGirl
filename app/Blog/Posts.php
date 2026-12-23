@@ -1,0 +1,175 @@
+<?php
+
+namespace App\Blog;
+
+use App\Time\Dates;
+use Carbon\CarbonImmutable;
+
+/**
+ * The articles of `config/blog.php` in the language of the page, newest first. A text that is not written in the language
+ * of the page falls back to English and the article says so (`english` is true), so the page can mark it `lang="en"`.
+ *
+ * @phpstan-type Link array{label: string, url: string}
+ * @phpstan-type Press array{outlet: string, date: string, iso: string, headline: string, summary: string, url: string}
+ * @phpstan-type Social array{date: string, iso: string, kind: string, by: string, account: string, url: string}
+ * @phpstan-type Post array{slug: string, date: string, iso: string, image: string, alt: string, title: string, summary: string, body: list<string>, english: bool, source: Link|null, video: string|null}
+ */
+final class Posts
+{
+    /** @return list<Post> */
+    public function all(): array
+    {
+        $posts = [];
+
+        foreach (config()->array('blog.posts') as $entry) {
+            $post = is_array($entry) ? $this->post($entry) : null;
+
+            if ($post !== null) {
+                $posts[] = $post;
+            }
+        }
+
+        usort($posts, fn (array $first, array $second) => [$second['iso'], $first['slug']] <=> [$first['iso'], $second['slug']]);
+
+        return $posts;
+    }
+
+    /**
+     * The coverage by other publications, newest first. An entry without an https address is left out.
+     *
+     * @return list<Press>
+     */
+    public function press(): array
+    {
+        $items = [];
+
+        foreach (config()->array('blog.press') as $entry) {
+            if (! is_array($entry)) {
+                continue;
+            }
+
+            [$outlet, $date, $headline, $summary, $url] = [$entry['outlet'] ?? null, $entry['date'] ?? null, $entry['headline'] ?? null, $entry['summary'] ?? null, $entry['url'] ?? null];
+
+            if (is_string($outlet) && is_string($date) && is_string($headline) && is_string($summary) && is_string($url) && str_starts_with($url, 'https://')) {
+                $day = CarbonImmutable::parse($date, Dates::ZONE);
+                $items[] = ['outlet' => $outlet, 'date' => Dates::readable($day, false), 'iso' => $day->toDateString(), 'headline' => $headline, 'summary' => $summary, 'url' => $url];
+            }
+        }
+
+        usort($items, fn (array $first, array $second) => $second['iso'] <=> $first['iso']);
+
+        return $items;
+    }
+
+    /**
+     * The social media posts, newest first. Only an https address of Instagram is accepted, and the account is read from it.
+     *
+     * @return list<Social>
+     */
+    public function social(): array
+    {
+        $items = [];
+
+        foreach (config()->array('blog.social') as $entry) {
+            if (! is_array($entry)) {
+                continue;
+            }
+
+            [$date, $kind, $by, $url] = [$entry['date'] ?? null, $entry['kind'] ?? null, $entry['by'] ?? null, $entry['url'] ?? null];
+
+            if (! is_string($date) || ! in_array($kind, ['reel', 'photo', 'carousel'], true) || ! is_string($by) || ! is_string($url)
+                || preg_match('#^https://www\.instagram\.com/([A-Za-z0-9._]+)/(?:reel|p)/[A-Za-z0-9_-]+/$#', $url, $match) !== 1) {
+                continue;
+            }
+
+            $day = CarbonImmutable::parse($date, Dates::ZONE);
+            $items[] = ['date' => Dates::readable($day, false), 'iso' => $day->toDateString(), 'kind' => $kind, 'by' => $by, 'account' => $match[1], 'url' => $url];
+        }
+
+        usort($items, fn (array $first, array $second) => $second['iso'] <=> $first['iso']);
+
+        return $items;
+    }
+
+    /** @return Post|null */
+    public function find(string $slug): ?array
+    {
+        foreach ($this->all() as $post) {
+            if ($post['slug'] === $slug) {
+                return $post;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The other articles, newest first, at most `$limit`.
+     *
+     * @return list<Post>
+     */
+    public function others(string $slug, int $limit = 2): array
+    {
+        return array_slice(array_values(array_filter($this->all(), fn (array $post) => $post['slug'] !== $slug)), 0, $limit);
+    }
+
+    /**
+     * @param  array<mixed>  $entry
+     * @return Post|null
+     */
+    private function post(array $entry): ?array
+    {
+        $slug = $entry['slug'] ?? null;
+        $date = $entry['date'] ?? null;
+        $image = $entry['image'] ?? null;
+
+        if (! is_string($slug) || preg_match('/^[a-z0-9-]+$/', $slug) !== 1 || ! is_string($date) || ! is_string($image)) {
+            return null;
+        }
+
+        $title = $this->written($entry['title'] ?? null);
+        $summary = $this->written($entry['summary'] ?? null);
+        $body = $this->written($entry['body'] ?? null);
+
+        if (! is_string($title[0]) || ! is_string($summary[0]) || ! is_array($body[0])) {
+            return null;
+        }
+
+        $paragraphs = array_values(array_filter($body[0], 'is_string'));
+        $alt = $this->written($entry['alt'] ?? null)[0];
+        $source = $entry['source'] ?? null;
+        $video = $entry['video'] ?? null;
+        $day = CarbonImmutable::parse($date, Dates::ZONE);
+
+        return [
+            'slug' => $slug,
+            'date' => Dates::readable($day, false),
+            'iso' => $day->toDateString(),
+            'image' => $image,
+            'alt' => is_string($alt) ? $alt : '',
+            'title' => $title[0],
+            'summary' => $summary[0],
+            'body' => $paragraphs,
+            'english' => $title[1] || $summary[1] || $body[1],
+            'source' => is_array($source) && is_string($source['label'] ?? null) && is_string($source['url'] ?? null) && str_starts_with($source['url'], 'https://')
+                ? ['label' => $source['label'], 'url' => $source['url']] : null,
+            'video' => is_string($video) && str_starts_with($video, 'https://') ? $video : null,
+        ];
+    }
+
+    /**
+     * A text of the language of the page, or else the English one, and whether it had to fall back.
+     *
+     * @return array{mixed, bool}
+     */
+    private function written(mixed $texts): array
+    {
+        if (! is_array($texts)) {
+            return [null, false];
+        }
+
+        $locale = app()->getLocale();
+
+        return isset($texts[$locale]) ? [$texts[$locale], false] : [$texts['en'] ?? null, $locale !== 'en'];
+    }
+}
