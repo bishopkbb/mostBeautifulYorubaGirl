@@ -27,6 +27,8 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
         Route::get('/business', PageController::class)->defaults('view', 'business')->name('business');
         Route::get('/services', PageController::class)->defaults('view', 'services')->name('services');
         Route::get('/contact', ContactController::class)->name('contact');
+        Route::get('/privacy', PageController::class)->defaults('view', 'privacy')->name('privacy');
+        Route::get('/terms', PageController::class)->defaults('view', 'terms')->name('terms');
         Route::get('/archive', ArchiveController::class)->name('archive');
         Route::get('/contestants', ContestantsController::class)->name('contestants');
         Route::get('/tickets', TicketsController::class)->name('tickets');

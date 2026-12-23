@@ -58,8 +58,8 @@
 
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <ul class="flex items-center gap-5" aria-label="{{ __('ui.footer_legal') }}">
-                    <li><a href="{{ $privacy }}" class="inline-flex min-h-10 items-center hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.footer_privacy') }}</a></li>
-                    <li><a href="{{ $terms }}" class="inline-flex min-h-10 items-center hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.footer_terms') }}</a></li>
+                    <li><a href="{{ $privacy }}" @if (request()->routeIs('privacy')) aria-current="page" @endif class="inline-flex min-h-10 items-center aria-[current=page]:font-bold aria-[current=page]:text-gold-bright hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.footer_privacy') }}</a></li>
+                    <li><a href="{{ $terms }}" @if (request()->routeIs('terms')) aria-current="page" @endif class="inline-flex min-h-10 items-center aria-[current=page]:font-bold aria-[current=page]:text-gold-bright hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-media-focus">{{ __('ui.footer_terms') }}</a></li>
                 </ul>
                 <ul class="flex items-center gap-1" aria-label="{{ __('ui.language') }}">
                     @foreach ($languages as $locale => $url)

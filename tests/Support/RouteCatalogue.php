@@ -20,6 +20,8 @@ final class RouteCatalogue
             'GET /{locale}/business' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/services' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/contact' => ['limit' => 'pages', 'cache' => 'public'],
+            'GET /{locale}/privacy' => ['limit' => 'pages', 'cache' => 'public'],
+            'GET /{locale}/terms' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/archive' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/contestants' => ['limit' => 'pages', 'cache' => 'public'],
             'GET /{locale}/tickets' => ['limit' => 'pages', 'cache' => 'public'],
