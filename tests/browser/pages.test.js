@@ -3,7 +3,7 @@ import { after, before, describe, it } from 'node:test';
 import { accessibilityIssues, launch, openPage, startServer } from './server.js';
 
 /** Every inner page. Add a page here when it is built and it gets every check below. */
-const PAGES = ['about', 'rules', 'archive', 'contestants', 'tickets', 'gallery', 'blog'];
+const PAGES = ['about', 'rules', 'archive', 'contestants', 'tickets', 'gallery', 'blog', 'business'];
 const WIDTHS = [320, 390, 768, 1024, 1440, 2560];
 
 describe('inner pages', () => {

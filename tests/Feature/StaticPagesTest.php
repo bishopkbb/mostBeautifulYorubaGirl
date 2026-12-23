@@ -17,6 +17,7 @@ function innerPages(): array
         'Tickets' => ['tickets', 'Tickets', 'Tíkẹ́ẹ̀tì'],
         'Gallery' => ['gallery', 'Gallery', 'Àwọn Àwòrán'],
         'Blog' => ['blog', 'News and stories', 'Ìròyìn àti ìtàn'],
+        'Sponsorship' => ['business', 'Partner with us', 'Ẹ darapọ̀ mọ́ wa'],
     ];
 }
 

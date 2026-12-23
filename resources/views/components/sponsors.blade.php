@@ -33,10 +33,12 @@
             </div>
         @endif
 
+        @if ($cta)
         <div data-scroll class="mx-auto mt-14 max-w-xl border border-outline/30 px-8 py-10 text-center md:mt-20">
             <h3 class="font-serif text-2xl font-light text-heading">{{ __('ui.sponsors_cta_title') }}</h3>
             <p class="mt-3 leading-relaxed text-ink-muted">{{ __('ui.sponsors_cta_text') }}</p>
             <a href="{{ $business }}" class="mt-6 inline-flex rounded-sm bg-scrim px-7 py-3 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-on-media hover:bg-gold hover:text-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{{ __('ui.sponsors_cta') }}</a>
         </div>
+        @endif
     </div>
 </section>

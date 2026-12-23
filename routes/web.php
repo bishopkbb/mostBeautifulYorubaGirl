@@ -23,6 +23,7 @@ Route::middleware([SetLocale::class, 'throttle:pages', 'cache.headers:public;s_m
         Route::get('/', PageController::class)->defaults('view', 'welcome')->name('home');
         Route::get('/about', PageController::class)->defaults('view', 'about')->name('about');
         Route::get('/rules', PageController::class)->defaults('view', 'rules')->name('rules');
+        Route::get('/business', PageController::class)->defaults('view', 'business')->name('business');
         Route::get('/archive', ArchiveController::class)->name('archive');
         Route::get('/contestants', ContestantsController::class)->name('contestants');
         Route::get('/tickets', TicketsController::class)->name('tickets');
