@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { after, before, describe, it } from 'node:test';
+import { after, afterEach, before, describe, it } from 'node:test';
 import { accessibilityIssues, launch, openPage, startServer } from './server.js';
 
 const DESKTOP = { width: 1440, height: 800 };
@@ -38,6 +38,12 @@ describe('edition page', () => {
         browser = await launch();
     });
 
+    // A test that fails halfway must not leave its edition behind for the next one.
+    afterEach(() => {
+        clear('browser-edition');
+        clear('browser-soon');
+    });
+
     after(async () => {
         await browser?.close();
         stop?.();
@@ -61,7 +67,8 @@ describe('edition page', () => {
     });
 
     it('counts down by the server clock, one second at a time, even when the visitor clock is five years wrong', async () => {
-        seed('browser-edition', 2099, "[['registration', -3600, 7200]]");
+        // Closes in 1 h 30 min 30 s: the two page loads, a second or two apart, cannot straddle an hour or a minute.
+        seed('browser-edition', 2099, "[['registration', -3600, 5430]]");
         const right = await openPage(browser, '/en/edition', { viewport: DESKTOP, reducedMotion: 'reduce' });
         const wrong = await openPage(browser, '/en/edition', { viewport: DESKTOP, reducedMotion: 'reduce' });
 
