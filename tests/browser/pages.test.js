@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import { accessibilityIssues, launch, openPage, startServer } from './server.js';
 
+/** An address that does not exist, to see the page shown for it as every other page is seen. */
+const MISSING = 'this-page-does-not-exist';
+
 /** Every inner page. Add a page here when it is built and it gets every check below. */
-const PAGES = ['about', 'rules', 'archive', 'contestants', 'tickets', 'gallery', 'blog', 'business', 'services', 'contact', 'privacy', 'terms', 'account/register', 'account/login'];
+const PAGES = ['about', 'rules', 'archive', 'contestants', 'tickets', 'gallery', 'blog', 'business', 'services', 'contact', 'privacy', 'terms', 'account/register', 'account/login', MISSING];
 const WIDTHS = [320, 390, 768, 1024, 1440, 2560];
 
 describe('inner pages', () => {
@@ -30,7 +33,8 @@ describe('inner pages', () => {
                         await page.waitForLoadState('load');
                         assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `${locale} ${colorScheme}`);
                         assert.deepEqual(await accessibilityIssues(page, { overMedia: true }), [], `${colorScheme}, ${locale}, ${width}px`);
-                        assert.deepEqual(problems, [], `${locale} ${colorScheme}`);
+                        // The browser itself logs a 404 for the page that is meant to be missing.
+                        assert.deepEqual(problems.filter((problem) => !(slug === MISSING && /status of 404/.test(problem))), [], `${locale} ${colorScheme}`);
                         await context.close();
                     }
                 }

@@ -5,11 +5,15 @@
 @endphp
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
-<link rel="canonical" href="{{ url('/'.$locale.$path) }}">
-@foreach ($locales as $code => $region)
-    <link rel="alternate" hreflang="{{ $code }}" href="{{ url('/'.$code.$path) }}">
-@endforeach
-<link rel="alternate" hreflang="x-default" href="{{ url('/en'.$path) }}">
+@if ($noindex ?? false)
+    <meta name="robots" content="noindex">
+@else
+    <link rel="canonical" href="{{ url('/'.$locale.$path) }}">
+    @foreach ($locales as $code => $region)
+        <link rel="alternate" hreflang="{{ $code }}" href="{{ url('/'.$code.$path) }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ url('/en'.$path) }}">
+@endif
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ config('app.name') }}">
 <meta property="og:title" content="{{ $title }}">

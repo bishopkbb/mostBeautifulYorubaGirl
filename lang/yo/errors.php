@@ -1,6 +1,19 @@
 <?php
 
 return [
+    'title_bad_request' => 'A kò gbọ́ ìbéèrè náà',
+    'title_unauthenticated' => 'Jọ̀wọ́ wọlé',
+    'title_forbidden' => 'A kò gbà á láyè',
+    'title_not_found' => 'A kò rí ojú ewé náà',
+    'title_method_not_allowed' => 'A kò gba ìgbésẹ̀ náà',
+    'title_page_expired' => 'Ojú ewé ti parí àkókò rẹ̀',
+    'title_validation_failed' => 'Jọ̀wọ́ ṣàyẹ̀wò ohun tí o kọ',
+    'title_too_many_requests' => 'Jọ̀wọ́ rọra',
+    'title_server_error' => 'Nǹkan kan ṣẹlẹ̀',
+    'title_unavailable' => 'A ó padà láìpẹ́',
+    'home' => 'Padà sí ojú ewé àkọ́kọ́',
+    'contact' => 'Kàn sí wa',
+    'lost' => 'Tàbí wo àwọn wọ̀nyí',
     'reference' => 'Ìtọ́kasí',
     'bad_request' => 'Ìbéèrè náà kò yé wa.',
     'unauthenticated' => 'Jọ̀wọ́ wọlé láti tẹ̀síwájú.',

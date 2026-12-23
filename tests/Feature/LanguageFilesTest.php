@@ -33,7 +33,7 @@ function keysUsedInCode(): array
     }
 
     // The error page builds its keys from the error code. The last test below checks every code it can build.
-    return array_values(array_diff($used, ['errors.$code']));
+    return array_values(array_diff($used, ['errors.$code', 'errors.title_$code']));
 }
 
 /** @return list<string> */
@@ -87,5 +87,6 @@ it('defines the message of every error code the error page can build', function 
 
     foreach (array_unique([...ErrorResponse::CODES, 'server_error', 'bad_request']) as $code) {
         expect($defined)->toContain("errors.$code");
+        expect($defined)->toContain("errors.title_$code");
     }
 });

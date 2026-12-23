@@ -1,6 +1,19 @@
 <?php
 
 return [
+    'title_bad_request' => 'Request not understood',
+    'title_unauthenticated' => 'Please sign in',
+    'title_forbidden' => 'Not allowed',
+    'title_not_found' => 'Page not found',
+    'title_method_not_allowed' => 'Action not allowed',
+    'title_page_expired' => 'Page expired',
+    'title_validation_failed' => 'Please check your entries',
+    'title_too_many_requests' => 'Please slow down',
+    'title_server_error' => 'Something went wrong',
+    'title_unavailable' => 'Back soon',
+    'home' => 'Go to the home page',
+    'contact' => 'Contact us',
+    'lost' => 'Or look here',
     'reference' => 'Reference',
     'bad_request' => 'The request could not be understood.',
     'unauthenticated' => 'Please sign in to continue.',

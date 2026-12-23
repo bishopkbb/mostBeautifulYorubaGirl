@@ -73,6 +73,8 @@ describe('contestants page filter', () => {
         await yoruba.context.close();
 
         const plain = await openPage(browser, '/en/contestants', { viewport: DESKTOP, javaScriptEnabled: false });
+        // The styles decide what is visible, so wait until they are in.
+        await plain.page.waitForLoadState('load');
 
         assert.equal((await visible(plain.page)).length, 5);
         assert.equal(await plain.page.locator('[data-state-button]').first().isVisible(), false);

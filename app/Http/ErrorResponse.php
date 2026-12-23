@@ -53,10 +53,13 @@ final class ErrorResponse
             return response()->json($body, $status, $headers);
         }
 
-        return response()->view('errors.page', [
-            'status' => $status,
-            'message' => trans("errors.$code"),
-            'requestId' => $requestId,
-        ], $status, $headers);
+        $data = ['status' => $status, 'title' => trans("errors.title_$code"), 'message' => trans("errors.$code"), 'requestId' => $requestId];
+
+        // The page is made with the layout of the site. If the layout itself is what failed, a plain page still answers.
+        try {
+            return response()->view('errors.page', $data, $status, $headers);
+        } catch (Throwable) {
+            return response()->view('errors.plain', $data, $status, $headers);
+        }
     }
 }
