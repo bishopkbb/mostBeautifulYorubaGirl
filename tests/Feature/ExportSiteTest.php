@@ -6,16 +6,16 @@ use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Artisan;
 
 /** The site saved once for the tests that read it, in a folder removed when the run ends. */
-function savedSite(?string $url = null): string
+function savedSite(?string $url = null, bool $relative = false): string
 {
     /** @var array<string, string> $folders */
     static $folders = [];
 
-    $key = $url ?? 'relative';
+    $key = ($url ?? 'root').($relative ? '-relative' : '');
 
     if (! isset($folders[$key])) {
         $folder = sys_get_temp_dir().DIRECTORY_SEPARATOR.'mbyg-export-'.bin2hex(random_bytes(4));
-        $arguments = ['--to' => $folder] + ($url === null ? [] : ['--url' => $url]);
+        $arguments = ['--to' => $folder] + ($url === null ? [] : ['--url' => $url]) + ($relative ? ['--relative' => true] : []);
 
         expect(Artisan::call('site:export', $arguments))->toBe(0);
         $folders[$key] = $folder;
@@ -134,7 +134,7 @@ it('sends the styles, the scripts, the pictures and the icons, and not the entry
     expect(file_exists("$folder/build/manifest.json"))->toBeTrue();
     expect(file_exists("$folder/images/og.jpg"))->toBeTrue();
     expect(file_exists("$folder/favicon.ico"))->toBeTrue();
-    foreach (['index.php', '.htaccess', 'hot', 'storage'] as $private) {
+    foreach (['index.php', 'hot', 'storage'] as $private) {
         expect(file_exists("$folder/$private"))->toBeFalse($private);
     }
     expect(file_get_contents("$folder/_headers"))->toContain('/build/*')->toContain('immutable');
@@ -174,3 +174,86 @@ it('refuses an address that is not a secure host', function (string $url) {
     expect(Artisan::call('site:export', ['--to' => $folder, '--url' => $url]))->toBe(1);
     expect(is_dir($folder))->toBeFalse();
 })->with(['http://example.com', 'https://example.com/en', 'example.com', 'https://exa mple.com']);
+
+/** Where an address written on a page leads, as a path in the saved folder. */
+function leadsTo(string $folder, string $page, string $address): string
+{
+    $parts = array_values(array_filter(explode('/', $folder.$page), fn (string $part) => $part !== ''));
+
+    foreach (explode('/', $address) as $step) {
+        if ($step === '..') {
+            array_pop($parts);
+        } elseif ($step !== '.' && $step !== '') {
+            $parts[] = $step;
+        }
+    }
+
+    return implode('/', $parts);
+}
+
+it('writes every link from its page when asked, so the folder works in any subfolder or from a disk', function () {
+    $folder = savedSite(relative: true);
+    $missing = [];
+    $fromRoot = [];
+
+    foreach (savedPages($folder) as $page) {
+        $html = (string) file_get_contents("$folder$page/index.html");
+
+        preg_match_all('/\b(?:href|src|data-src)="([^"#?]*)/', $html, $matches);
+
+        foreach (array_unique($matches[1]) as $address) {
+            if ($address === '' || preg_match('#^(https?:|mailto:|tel:|//)#', $address) === 1) {
+                continue;
+            }
+            if (str_starts_with($address, '/')) {
+                $fromRoot[] = "$page -> $address";
+
+                continue;
+            }
+            if (! is_file(str_replace('\\', '/', leadsTo(str_replace('\\', '/', $folder), $page, $address)))) {
+                $missing[] = "$page -> $address";
+            }
+        }
+    }
+
+    expect($fromRoot)->toBe([]);
+    expect($missing)->toBe([]);
+});
+
+it('names the file of every page it links to, and reaches its pictures and styles from any depth', function () {
+    $folder = savedSite(relative: true);
+
+    expect((string) file_get_contents("$folder/index.html"))->toContain('href="./en/about/index.html"')->toContain('./build/assets/');
+    expect((string) file_get_contents("$folder/en/about/index.html"))->toContain('href="../../en/rules/index.html"')->toContain('../../build/assets/')->toContain('../../images/');
+    expect((string) file_get_contents("$folder/yo/blog/inside-the-2026-camp/index.html"))->toContain('../../../images/blog/camp/camp-1.webp');
+    expect((string) file_get_contents("$folder/en/about/index.html"))->toMatch('/srcset="[^"]*\.\.\/\.\.\/images\/[^"]*"/');
+});
+
+it('names the fonts of the styles from their own folder when the links are relative', function () {
+    $folder = savedSite(relative: true);
+    $styles = glob("$folder/build/assets/*.css") ?: [];
+
+    expect($styles)->not->toBe([]);
+    foreach ($styles as $style) {
+        $css = (string) file_get_contents($style);
+
+        expect($css)->not->toContain('url(/build/');
+        expect($css)->toContain('.woff2');
+    }
+    expect(array_sum(array_map(fn (string $style) => substr_count((string) file_get_contents($style), 'url(montserrat'), $styles)))->toBeGreaterThan(0);
+});
+
+it('keeps the root mode as it was, and gives a host that reads it a page for a missing address', function () {
+    $folder = savedSite();
+
+    expect((string) file_get_contents("$folder/en/about/index.html"))->toContain('href="/en/rules"');
+    expect((string) file_get_contents("$folder/.htaccess"))->toContain('ErrorDocument 404 /404.html');
+    expect(file_exists(savedSite(relative: true).'/.htaccess'))->toBeFalse();
+});
+
+it('refuses to make the links both from each page and whole', function () {
+    $folder = sys_get_temp_dir().DIRECTORY_SEPARATOR.'mbyg-both-'.bin2hex(random_bytes(4));
+
+    expect(Artisan::call('site:export', ['--to' => $folder, '--url' => 'https://example.com', '--relative' => true]))->toBe(1);
+    expect(is_dir($folder))->toBeFalse();
+});

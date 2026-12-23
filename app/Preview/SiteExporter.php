@@ -3,10 +3,12 @@
 namespace App\Preview;
 
 use App\Blog\Posts;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route as LaravelRoute;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use RuntimeException;
 
@@ -76,27 +78,55 @@ final class SiteExporter
 
     /**
      * Writes the site into `$folder`. With `$url` the links and the addresses for sharing are whole ones, for the web address
-     * the preview will have; without it every link starts from the root of the host.
+     * the preview will have. With `$relative` every link is written from the page that holds it, so the folder works wherever
+     * it is put: in a subfolder of a host, or opened from a disk. Otherwise every link starts from the root of the host.
      *
      * @return array{pages: int, files: int}
      */
-    public function export(string $folder, ?string $url = null): array
+    public function export(string $folder, ?string $url = null, bool $relative = false): array
+    {
+        // The site limits how fast one visitor may ask for pages. One export is one visitor asking for them all, so the limit
+        // is lifted while it runs and put back after.
+        $limit = RateLimiter::limiter('pages');
+        RateLimiter::for('pages', fn () => Limit::none());
+
+        try {
+            return $this->write($folder, $url, $relative);
+        } finally {
+            if ($limit !== null) {
+                RateLimiter::for('pages', $limit);
+            }
+        }
+    }
+
+    /** @return array{pages: int, files: int} */
+    private function write(string $folder, ?string $url, bool $relative): array
     {
         $this->prepare($folder);
         $origin = $url === null ? '' : rtrim($url, '/');
         $written = 0;
 
         foreach ($this->pages() as $page) {
-            $this->save($folder, $page, $this->render($page, $origin));
+            $this->save($folder, $page, $this->render($page, $origin, $relative));
             $written++;
         }
 
-        $this->save($folder, '', $this->render('/en', $origin));
-        $this->files->put("$folder/404.html", $this->notFound($origin));
+        $this->save($folder, '', $this->render('/en', $origin, $relative, ''));
+        $this->files->put("$folder/404.html", $this->notFound($origin, $relative));
         $this->files->put("$folder/robots.txt", "User-agent: *\nDisallow: /\n");
         $this->files->put("$folder/_headers", "/build/*\n  Cache-Control: public, max-age=31536000, immutable\n");
 
-        return ['pages' => $written + 2, 'files' => $this->copyAssets($folder)];
+        if (! $relative) {
+            $this->files->put("$folder/.htaccess", "ErrorDocument 404 /404.html\nOptions -Indexes\n");
+        }
+
+        $count = $this->copyAssets($folder);
+
+        if ($relative) {
+            $this->relativeStyles($folder);
+        }
+
+        return ['pages' => $written + 2, 'files' => $count];
     }
 
     /** A folder is emptied only if it is new, empty, or one that an earlier export marked. */
@@ -117,11 +147,12 @@ final class SiteExporter
         $this->files->put("$folder/".self::MARKER, "Made by site:export. This folder is emptied each time the export runs.\n");
     }
 
-    private function render(string $page, string $origin): string
+    /** `$saved` is where the page is saved when that is not where it is made, as the English home page is for the root. */
+    private function render(string $page, string $origin, bool $relative, ?string $saved = null): string
     {
-        $html = $this->fetch($page);
+        $html = str_replace(self::ORIGIN, $origin, $this->fetch($page));
 
-        return $this->prepareForPreview(str_replace(self::ORIGIN, $origin, $html));
+        return $this->prepareForPreview($relative ? $this->relative($html, $saved ?? $page) : $html);
     }
 
     /** The page as the site makes it. A page that is not answered with success is a fault in the site, so it stops the export. */
@@ -140,7 +171,7 @@ final class SiteExporter
     }
 
     /** The page a visitor sees for an address that does not exist, without the reference of this one request. */
-    private function notFound(string $origin): string
+    private function notFound(string $origin, bool $relative): string
     {
         $kernel = app(Kernel::class);
         $request = Request::create(self::ORIGIN.'/en/this-page-does-not-exist', 'GET');
@@ -148,8 +179,55 @@ final class SiteExporter
         $kernel->terminate($request, $response);
 
         $html = str_replace(self::ORIGIN, $origin, (string) $response->getContent());
+        $html = (string) preg_replace('#<p class="mt-16[^>]*>.*?</p>#s', '', $html);
 
-        return $this->prepareForPreview((string) preg_replace('#<p class="mt-16[^>]*>.*?</p>#s', '', $html));
+        return $this->prepareForPreview($relative ? $this->relative($html, '') : $html);
+    }
+
+    /** Every address that starts from the root becomes one that starts from the page, and a page address names its file. */
+    private function relative(string $html, string $page): string
+    {
+        $depth = count(array_filter(explode('/', $page), fn (string $part) => $part !== ''));
+        $prefix = $depth === 0 ? './' : str_repeat('../', $depth);
+
+        $html = (string) preg_replace_callback('/\b(href|src|data-src|poster)="(\/[^"]*)"/', fn (array $found) => $found[1].'="'.$this->fromPage($found[2], $prefix).'"', $html);
+
+        return (string) preg_replace_callback('/\bsrcset="([^"]*)"/', function (array $found) use ($prefix): string {
+            $candidates = array_map(function (string $candidate) use ($prefix): string {
+                [$address, $size] = array_pad(preg_split('/\s+/', trim($candidate), 2) ?: [], 2, '');
+
+                return trim($this->fromPage($address, $prefix).' '.$size);
+            }, explode(',', $found[1]));
+
+            return 'srcset="'.implode(', ', $candidates).'"';
+        }, $html);
+    }
+
+    private function fromPage(string $address, string $prefix): string
+    {
+        if (! str_starts_with($address, '/') || str_starts_with($address, '//')) {
+            return $address;
+        }
+
+        preg_match('/^([^?#]*)(.*)$/', $address, $parts);
+        $path = ltrim($parts[1] ?? '', '/');
+        $rest = $parts[2] ?? '';
+
+        if (preg_match('/\.[a-z0-9]+$/i', basename($path)) !== 1) {
+            $path = ($path === '' ? '' : rtrim($path, '/').'/').'index.html';
+        }
+
+        return $prefix.$path.$rest;
+    }
+
+    /** The styles name their fonts from the root of the host; here they name them from their own folder. */
+    private function relativeStyles(string $folder): void
+    {
+        foreach (glob("$folder/build/assets/*.css") ?: [] as $style) {
+            $css = (string) preg_replace('#url\((["\']?)/build/assets/#', 'url($1', (string) file_get_contents($style));
+
+            $this->files->put($style, $css);
+        }
     }
 
     /** Keeps the page from search engines and says on the page that it is a preview. */
