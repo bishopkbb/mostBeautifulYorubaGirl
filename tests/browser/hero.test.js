@@ -95,9 +95,22 @@ describe('hero', () => {
         await context.close();
     });
 
-    it('shows the poster and the buttons, and loads no video, on a phone', async () => {
+    it('plays the video on a phone too, filling the screen, with the buttons still on screen', { skip: !HAS_VIDEO && 'the video file is not on this machine' }, async () => {
         const { page, context } = await openPage(browser, '/en', { viewport: PHONE });
+
+        await page.waitForFunction(() => document.querySelector('section video')?.currentTime > 0, null, { timeout: 30000 });
         await page.waitForTimeout(2500);
+        assert.ok(all(await opacities(page), 1), 'the buttons are not visible');
+        assert.equal(await pause(page).isVisible(), true);
+        const box = await video(page).boundingBox();
+        assert.ok(box.width >= PHONE.width - 1 && box.height >= PHONE.height - 1, 'the video does not fill the screen');
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+        await context.close();
+    });
+
+    it('shows only the poster and the buttons on a phone that saves data or asks for less motion', async () => {
+        const { page, context } = await openPage(browser, '/en', { viewport: PHONE, reducedMotion: 'reduce' });
+        await page.waitForTimeout(1500);
 
         assert.ok(all(await opacities(page), 1), 'the buttons are not visible');
         assert.equal(await video(page).getAttribute('src'), null);

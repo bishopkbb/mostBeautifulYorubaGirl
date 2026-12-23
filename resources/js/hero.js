@@ -1,11 +1,10 @@
 import { gsap } from 'gsap';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-const wide = window.matchMedia('(min-width: 768px)');
 
 /**
- * The words blur in one after another. The video loads only on a wide screen, for a visitor who allows motion
- * and is not saving data, and the visitor can always pause it. Anyone else sees the poster.
+ * The words blur in one after another. The video plays on every screen size, from a phone to a wide monitor, for a
+ * visitor who allows motion and is not saving data, and the visitor can always pause it. Anyone else sees the poster.
  */
 export default () => ({
     active: false,
@@ -44,7 +43,7 @@ export default () => ({
         const video = this.$refs.video;
         const source = video.dataset.src;
 
-        if (!source || !wide.matches || reduced.matches || navigator.connection?.saveData === true) {
+        if (!source || reduced.matches || navigator.connection?.saveData === true) {
             return;
         }
 
